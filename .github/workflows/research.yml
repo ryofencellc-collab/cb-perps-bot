@@ -1,0 +1,25 @@
+name: research
+# Pulls 3 years of Coinbase candles, walk-forward tests every strategy, commits the report.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 0"   # weekly, Sunday
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python scripts/research.py --refresh
+      - name: Commit report
+        run: |
+          git config user.name "research-bot"
+          git config user.email "research-bot@users.noreply.github.com"
+          git add reports/
+          git diff --cached --quiet || git commit -m "Research report $(date -u +%F)"
+          git pull --rebase && git push
