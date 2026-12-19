@@ -77,6 +77,22 @@ The aggressive and max settings were checked after the holdout was seen, so thei
 What did **not** work after costs: 1-week momentum alone (fragile, cost-sensitive), Donchian breakouts,
 RSI mean reversion, and adding SOL/XRP (shorter history, weaker results).
 
+## Scaling to 10 coins ($1,000 each, `scripts/universe_lab.py`)
+
+C5's rules, unchanged, were applied to 10 more Coinbase US perp markets they were never designed on.
+All 12 coins had positive research Sharpe (0.50 to 1.29). Coins picked by market cap, not results.
+
+Same window for everything (Apr 2022 → Dec 2025, a hard period):
+
+| Setup | Capital | Per year | Sharpe | Worst drop | Sharpe at 3x fees |
+|---|---|---|---|---|---|
+| C5, BTC + ETH | $2,000 | 9% | 0.65 | 18% | 0.07 |
+| **C5, 10 coins** | **$10,000** | **10%** | **0.96** | **11%** | **0.58** |
+| C5 at 40% vol, 10 coins | $10,000 | 14% | 0.85 | 20% | 0.48 |
+| Full-size shorts, 10 coins | $10,000 | 8% | 0.56 | 22% | −0.02 |
+
+10 coins: BTC, ETH, XRP, SOL, DOGE, LINK, XLM, BCH, AVAX, LTC. Paper accounts `paper/ten/` and `paper/ten40/`.
+
 ## Meme coins
 
 **Established memes (backtest, `scripts/meme_lab.py`).** 13 Coinbase-listed memes, long only (no US meme perps),

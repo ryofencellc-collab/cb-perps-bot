@@ -28,7 +28,8 @@ def client():
 
 def perp_products(cl):
     prods = cl.get_products(product_type="FUTURE", contract_expiry_type="PERPETUAL").to_dict().get("products", [])
-    return {sym: p["product_id"] for sym, mk in c5.MARKETS.items() for p in prods
+    from bot.trader import markets
+    return {sym: p["product_id"] for sym, mk in markets().items() for p in prods
             if p["product_id"].startswith(mk["perp_prefix"])}
 
 
@@ -62,10 +63,12 @@ def run_live():
     flatten = st["halted"] or equity <= st["day_start"] * (1 - C.DAILY_LOSS_HALT)
     if st["last_decision_day"] != today or flatten:
         daily, hourly = market_data(t)
-        cur = {s: pos.get(ids[s], 0) for s in c5.MARKETS}
-        share = {s: equity / len(c5.MARKETS) for s in c5.MARKETS}
+        from bot.trader import markets
+        mk = markets()
+        cur = {s: pos.get(ids[s], 0) for s in mk}
+        share = {s: equity / len(mk) for s in mk}
         p = plan(daily, hourly, share, cur)
-        for s in c5.MARKETS:
+        for s in mk:
             tgt = 0 if flatten else p[s]["target"]
             if c5.should_trade(cur[s], tgt):
                 print(s, ids[s], cur[s], "->", tgt, order(cl, ids[s], tgt - cur[s]).to_dict())

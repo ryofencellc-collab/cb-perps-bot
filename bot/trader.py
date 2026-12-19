@@ -45,10 +45,15 @@ def approved():
     return a if a.get("strategy") == "C5" and a.get("approved") else None
 
 
-def market_data(t):
+def markets():
+    return {s: c5.ALL_MARKETS[s] for s in c5.PROFILES[PROFILE][1]}
+
+
+def market_data(t, syms=None):
     """Completed daily candles (~420 days) and 32 days of hourly closes per market."""
     daily, hourly = {}, {}
-    for sym, mk in c5.MARKETS.items():
+    for sym in syms or list(markets()):
+        mk = c5.ALL_MARKETS[sym]
         d = floor_daily_index(fetch_candles(mk["product"], 420, granularity=86400))
         daily[sym] = c5.completed_daily(d, t)
         hourly[sym] = fetch_candles(mk["product"], 32).close
@@ -58,23 +63,24 @@ def market_data(t):
 def plan(daily, hourly, equity_by_sym, positions):
     sigs = c5.signals(daily)
     out = {}
-    for sym, mk in c5.MARKETS.items():
+    for sym, mk in markets().items():
         px = float(hourly[sym].iloc[-1])
         vol = c5.realized_vol(hourly[sym])
         sig = float(sigs[sym].iloc[-1])
         cur = positions.get(sym, 0)
-        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol, c5.PROFILES[PROFILE])
+        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol, c5.PROFILES[PROFILE][0])
         out[sym] = {"signal": round(sig, 4), "vol": round(vol, 4), "price": px, "current": cur, "target": tgt,
                     "trade": c5.should_trade(cur, tgt), "signal_day": str(daily[sym].index[-1].date())}
     return out
 
 
 def new_state():
-    share = C.START_EQUITY / len(c5.MARKETS)
+    vol, syms, start = c5.PROFILES[PROFILE]
+    share = start / len(syms)
     t = now().isoformat()
-    return {"strategy": "C5", "profile": PROFILE, "vol_target": c5.PROFILES[PROFILE], "started": t, "last_run": t, "last_decision_day": None, "peak": C.START_EQUITY,
-            "day": t[:10], "day_start_equity": C.START_EQUITY, "halted": False,
-            "legs": {s: {"cash": share, "contracts": 0, "avg": 0.0} for s in c5.MARKETS}}
+    return {"strategy": "C5", "profile": PROFILE, "vol_target": vol, "started": t, "last_run": t,
+            "last_decision_day": None, "peak": start, "day": t[:10], "day_start_equity": start, "halted": False,
+            "legs": {s: {"cash": share, "contracts": 0, "avg": 0.0} for s in syms}}
 
 
 def load_state():
@@ -103,10 +109,12 @@ def paper_cycle(t=None, data=None):
     st = load_state()
     t = t or now()
     daily, hourly = data or market_data(t)
+    daily = {s: daily[s] for s in list(markets()) + ["BTC"] if s in daily}
+    hourly = {s: hourly[s] for s in markets()}
     hours = max((t - datetime.fromisoformat(st["last_run"])).total_seconds() / 3600, 0)
     side_cost = C.FEE_PER_SIDE + C.SLIPPAGE_PER_SIDE
-    px = {s: float(hourly[s].iloc[-1]) for s in c5.MARKETS}
-    cs = {s: mk["contract_size"] for s, mk in c5.MARKETS.items()}
+    px = {s: float(hourly[s].iloc[-1]) for s in markets()}
+    cs = {s: mk["contract_size"] for s, mk in markets().items()}
 
     for s, leg in st["legs"].items():  # funding since last run (conservatively always paid)
         leg["cash"] -= abs(leg["contracts"]) * cs[s] * px[s] * C.FUNDING_APR / 8760 * hours
@@ -143,8 +151,8 @@ def paper_cycle(t=None, data=None):
     total = sum(eq.values())
     st["last_run"] = t.isoformat()
     append_csv(LOG, {"time": t.isoformat(), "equity": round(total, 2), "halted": st["halted"],
-                     "decided": decided, **{f"{s}_contracts": st["legs"][s]["contracts"] for s in c5.MARKETS},
-                     **{f"{s}_price": round(px[s], 2) for s in c5.MARKETS}})
+                     "decided": decided, **{f"{s}_contracts": st["legs"][s]["contracts"] for s in markets()},
+                     **{f"{s}_price": round(px[s], 6) for s in markets()}})
     json.dump(st, open(STATE, "w"), indent=2)
     print(f"Paper equity ${total:.2f}" + (" (rebalanced)" if decided else ""))
     return total
@@ -171,7 +179,7 @@ if __name__ == "__main__":
         run_live()
     else:
         t = now()
-        cached = market_data(t)
+        cached = market_data(t, list(c5.ALL_MARKETS))
         for name in c5.PROFILES:
             use_profile(name)
             print(name, end=": ")

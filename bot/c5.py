@@ -17,8 +17,22 @@ from bot import lab as L
 VOL_TARGET = 0.25
 BAND = 1.0
 MAX_LEVERAGE = 3.0
-MARKETS = {"BTC": {"product": "BTC-USD", "contract_size": 0.01, "perp_prefix": "BIP"},
-           "ETH": {"product": "ETH-USD", "contract_size": 0.10, "perp_prefix": "ETP"}}
+# Coinbase US perp-style futures (contract sizes from Coinbase's spec pages; prefixes are verified only for
+# BIP/ETP/SLP/XPP/DOG — confirm the rest with `python -m bot.live --check` before going live)
+ALL_MARKETS = {
+    "BTC": {"product": "BTC-USD", "contract_size": 0.01, "perp_prefix": "BIP"},
+    "ETH": {"product": "ETH-USD", "contract_size": 0.10, "perp_prefix": "ETP"},
+    "XRP": {"product": "XRP-USD", "contract_size": 500, "perp_prefix": "XPP"},
+    "SOL": {"product": "SOL-USD", "contract_size": 5, "perp_prefix": "SLP"},
+    "DOGE": {"product": "DOGE-USD", "contract_size": 5000, "perp_prefix": "DOG"},
+    "LINK": {"product": "LINK-USD", "contract_size": 50, "perp_prefix": "LNK"},
+    "XLM": {"product": "XLM-USD", "contract_size": 5000, "perp_prefix": "XLP"},
+    "BCH": {"product": "BCH-USD", "contract_size": 1, "perp_prefix": "BCP"},
+    "AVAX": {"product": "AVAX-USD", "contract_size": 10, "perp_prefix": "AVP"},
+    "LTC": {"product": "LTC-USD", "contract_size": 5, "perp_prefix": "LCP"},
+}
+TEN = list(ALL_MARKETS)
+MARKETS = {k: ALL_MARKETS[k] for k in ("BTC", "ETH")}
 
 
 def _c1(d, ref=None):
@@ -55,7 +69,14 @@ def realized_vol(hourly_close):
     return float(hourly_close.pct_change().iloc[-24 * 30:].std() * math.sqrt(8760))
 
 
-PROFILES = {"normal": 0.25, "aggressive": 0.40, "max": 0.60}  # annual vol targets
+# name -> (annual vol target, markets, starting paper equity)
+PROFILES = {
+    "normal": (0.25, ["BTC", "ETH"], 1000.0),
+    "aggressive": (0.40, ["BTC", "ETH"], 1000.0),
+    "max": (0.60, ["BTC", "ETH"], 1000.0),
+    "ten": (0.25, TEN, 10000.0),
+    "ten40": (0.40, TEN, 10000.0),
+}
 
 
 def target_contracts(sig, equity, price, contract_size, vol, vol_target=VOL_TARGET):
