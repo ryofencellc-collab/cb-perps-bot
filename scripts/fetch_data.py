@@ -14,17 +14,31 @@ MEMES = ["DOGE-USD", "SHIB-USD", "PEPE-USD", "BONK-USD", "WIF-USD", "FLOKI-USD",
          "MOG-USD", "PENGU-USD", "TRUMP-USD", "FARTCOIN-USD", "MEW-USD", "PNUT-USD", "TURBO-USD"]
 DAYS = 365 * 10
 
+def update(p):
+    """Incremental: only fetch candles after the last saved one (full history for new markets)."""
+    import pandas as pd
+    path = os.path.join(DATA_DIR, f"{p}_1h.csv.gz")
+    old = pd.read_csv(path, index_col=0, parse_dates=True) if os.path.exists(path) else None
+    if old is not None and len(old):
+        days = (pd.Timestamp.now(tz="UTC") - old.index[-1]).days + 2
+    else:
+        days = DAYS
+    df = fetch_candles(p, days)
+    df = df[df.volume > 0] if len(df) else df
+    if old is not None:
+        df = pd.concat([old, df])
+        df = df[~df.index.duplicated(keep="last")].sort_index()
+    if df.empty:
+        print(p, "no data")
+        return
+    df.to_csv(path)
+    print(p, len(df), df.index.min(), df.index.max(), f"(fetched {days}d)")
+
+
 if __name__ == "__main__":
     os.makedirs(DATA_DIR, exist_ok=True)
     for p in sys.argv[1:] or PRODUCTS + MEMES:
         try:
-            df = fetch_candles(p, DAYS)
+            update(p)
         except Exception as e:  # unknown product etc.
             print(p, "skipped:", str(e)[:120])
-            continue
-        if df.empty:
-            print(p, "no data")
-            continue
-        df = df[df.volume > 0] if len(df) else df
-        df.to_csv(os.path.join(DATA_DIR, f"{p}_1h.csv.gz"))
-        print(p, len(df), df.index.min(), df.index.max())
