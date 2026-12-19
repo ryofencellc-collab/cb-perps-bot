@@ -2,6 +2,9 @@ name: research
 # Pulls 3 years of Coinbase candles, walk-forward tests every strategy, commits the report.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["bot/**", "scripts/**", ".github/workflows/research.yml"]
   schedule:
     - cron: "17 6 * * 0"   # weekly, Sunday
 permissions:
