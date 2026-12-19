@@ -1,0 +1,81 @@
+"""C5: the pre-registered production strategy (see reports/preregistration.md).
+
+Blend of three trend signals, computed once per UTC day from completed daily candles:
+  C1  trend ensemble: mean sign of 7/14/30/60/90/180-day returns, ETH only trades with BTC's
+      trend, short side scaled to 30%
+  C2  moving-average ensemble: share of 10/20/50/100/200-day MAs price is above, long only
+  C3  EWMAC at 5 speeds (Baz et al. style), same overlays as C1
+Final signal = average of the three, in [-1, 1]. Size = signal x min(3, 25% / realized vol).
+"""
+import math
+
+import numpy as np
+import pandas as pd
+
+from bot import lab as L
+
+VOL_TARGET = 0.25
+BAND = 1.0
+MAX_LEVERAGE = 3.0
+MARKETS = {"BTC": {"product": "BTC-USD", "contract_size": 0.01, "perp_prefix": "BIP"},
+           "ETH": {"product": "ETH-USD", "contract_size": 0.10, "perp_prefix": "ETP"}}
+
+
+def _c1(d, ref=None):
+    s = L.s_tsmom_ens(d, d)
+    if ref is not None:
+        s = L.o_agree(s, ref)
+    return L.o_long_bias(s, 0.3)
+
+
+def _c2(d):
+    return L.s_ma_ens(d, d).clip(lower=0)
+
+
+def _c3(d, ref=None):
+    s = L.s_ewmac(d, d, speed="all")
+    if ref is not None:
+        s = L.o_agree(s, ref)
+    return L.o_long_bias(s, 0.3)
+
+
+def signals(daily_by_sym):
+    """daily_by_sym: {sym: daily OHLC DataFrame of COMPLETED days}. Returns {sym: Series in [-1,1]}."""
+    btc = daily_by_sym["BTC"]
+    ref1, ref3 = L.s_tsmom_ens(btc, btc), L.s_ewmac(btc, btc, speed="all")
+    out = {}
+    for sym, d in daily_by_sym.items():
+        alt = sym != "BTC"
+        s = (_c1(d, ref1 if alt else None) + _c2(d) + _c3(d, ref3 if alt else None)) / 3
+        out[sym] = s.clip(-1, 1)
+    return out
+
+
+def realized_vol(hourly_close):
+    return float(hourly_close.pct_change().iloc[-24 * 30:].std() * math.sqrt(8760))
+
+
+def target_contracts(sig, equity, price, contract_size, vol):
+    """Mirror of the backtest engine's sizing (bot/lab.py::_engine)."""
+    if equity <= 0 or sig == 0 or not np.isfinite(sig) or not np.isfinite(vol) or vol <= 0:
+        return 0
+    per = price * contract_size
+    raw = sig * min(MAX_LEVERAGE, VOL_TARGET / vol) * equity / per
+    k = int(round(abs(raw)))
+    if k == 0 and abs(raw) >= 0.35:
+        k = 1
+    k = min(k, int(MAX_LEVERAGE * equity // per))
+    return k if raw > 0 else -k
+
+
+def should_trade(cur, tgt):
+    if tgt == cur:
+        return False
+    flip = (tgt > 0 and cur <= 0) or (tgt < 0 and cur >= 0) or (tgt == 0 and cur != 0)
+    return flip or abs(tgt - cur) >= max(1, BAND * abs(cur))
+
+
+def completed_daily(hourly_or_daily, now):
+    """Drop the current (incomplete) UTC day."""
+    today = pd.Timestamp(now).tz_convert("UTC").floor("1D")
+    return hourly_or_daily[hourly_or_daily.index < today]

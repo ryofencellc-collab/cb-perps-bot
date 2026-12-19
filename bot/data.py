@@ -53,3 +53,8 @@ def load(product: str, days: int, refresh: bool = False) -> pd.DataFrame:
 
 def recent(product: str, bars: int = 400) -> pd.DataFrame:
     return fetch_candles(product, days=bars // 24 + 2).iloc[-bars:]
+
+
+def floor_daily_index(df: pd.DataFrame) -> pd.DataFrame:
+    df.index = df.index.floor("1D")
+    return df

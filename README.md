@@ -1,60 +1,99 @@
 # cb-perps-bot
 
-Systematic trading bot for **Coinbase US perp-style futures** (nano BTC `BIP`, nano ETH `ETP`),
-offered by Coinbase Financial Markets, a CFTC-registered FCM. Chosen because it is legal for a
-New York resident; Kraken, Binance.US and Hyperliquid are not.
+Systematic trend-following bot for **Coinbase US perp-style futures** (nano BTC `BIP`, nano ETH `ETP`),
+offered by Coinbase Financial Markets, a CFTC-registered FCM. Picked because it is open to a US
+green card holder with a NY address and gets 60/40 futures tax treatment.
 
-**Rule: no real money until a strategy passes research AND 30 days of paper trading.**
+**Status: strategy C5 is paper trading hourly on GitHub Actions. No real money until 30+ days of paper trading.**
+
+## The strategy (C5)
+
+Once a day (00:00 UTC) it blends three trend signals per coin into a position from −1 to +1:
+
+1. **Trend ensemble**: the average direction of the 7, 14, 30, 60, 90 and 180-day returns
+2. **Moving-average ensemble**: how many of the 10/20/50/100/200-day averages price is above (long only)
+3. **EWMAC**: exponential moving-average crossovers at 5 speeds (the managed-futures standard)
+
+Rules on top: shorts are held at 30% size (crypto drifts up over time), ETH only trades in the
+direction of BTC's trend, and position size targets 25% annual volatility, capped at 3x leverage.
+No parameters are fitted: every number above was fixed in advance.
+
+## Results
+
+All results are net of 0.10% fees + 0.03% slippage per fill and 10%/yr funding always charged against
+us, with whole contracts only and a $1,000 account split across BTC and ETH.
+
+**Research period, Jul 2017 → Dec 2025 (8.5 years)**
+
+| | C5 | Buy & hold (same risk sizing) |
+|---|---|---|
+| Annual return | 27% | 32% |
+| Sharpe | 1.31 | 0.83 |
+| Worst drop | 21% | 67% |
+| Sharpe at 3x fees | 1.01 | |
+
+Year by year (C5): 2017 +39% (half year), 2018 +11%, 2019 +20%, 2020 +82%, 2021 +45%,
+2022 −2%, 2023 +24%, 2024 +25%, 2025 0%.
+
+**Holdout year, Dec 2025 → Dec 2026 (never used for any decision; BTC −47%, ETH −48%)**
+
+| | Return | Worst drop |
+|---|---|---|
+| **C5** | **−4.3%** | 12% |
+| Buy & hold (same risk sizing) | −30% | 43% |
+
+The finalists and the pass/fail rule were committed to `reports/preregistration.md` before the
+holdout was run. C5 met the rule.
+
+## How it was tested
+
+- 10 years of hourly Coinbase candles for BTC/ETH (+ SOL, XRP), refreshed daily by `.github/workflows/data.yml`
+- 248 configurations across 6 strategy families and 6 overlays (`reports/lab_trials.csv`)
+- Robustness: nearby settings, rebalance hour, short size, 3x costs, each coin alone (`reports/lab_robust.csv`)
+- Deflated Sharpe ratio to account for trying many variants
+- Last 12 months held out and evaluated once
+- The production code (`bot/c5.py`) reproduces the research signal exactly, and an hour-by-hour
+  replay of the paper trader matches the backtest
+
+What did **not** work after costs: 1-week momentum alone (fragile, cost-sensitive), Donchian breakouts,
+RSI mean reversion, and adding SOL/XRP (shorter history, weaker results).
 
 ## Pipeline
 
-1. **Research** (`.github/workflows/research.yml`, manual or weekly).
-   Pulls 3 years of hourly Coinbase candles. Runs walk-forward tests on 4 strategies × 2 markets:
-   parameters are picked on 12 months, then traded blind on the next 3 months, repeated.
-   Only the blind (out-of-sample) months count. Writes `reports/research.md` and `reports/gate.json`.
-2. **Gate**: a strategy passes only if, out-of-sample:
-   60+ trades, profit factor ≥ 1.30, Sharpe ≥ 1.0, max drawdown ≤ 30%,
-   positive in ≥ 60% of 3-month folds, and still profitable with **double** the assumed costs.
-3. **Paper trading** (`.github/workflows/paper.yml`, hourly). Trades only gate-passed strategies,
-   with the same costs as the backtest. State and every fill are committed to `paper/`.
-4. **Live** (later, on Railway): `LIVE_TRADING=yes` plus API keys. The code refuses to run live unless
-   the gate passed and paper trading shows 30+ days, a profit, and drawdown under 30%.
-
-## Cost model (conservative, in `bot/config.py`)
-
-- 0.10% fee + 0.03% slippage per fill
-- 10%/yr funding always charged against us
-- Whole contracts only (0.01 BTC, 0.10 ETH). A $1,000 account holds roughly 1–3 BTC contracts.
-
-Confirm the real fee per contract in your Coinbase derivatives account and update `FEE_PER_SIDE`.
+| Workflow | When | What |
+|---|---|---|
+| `data.yml` | daily | refresh price history in `data/` |
+| `paper.yml` | hourly | one C5 paper cycle, state in `paper/` |
+| `research.yml` | manual | rerun the lab sweep (never changes the approved strategy) |
+| `tests.yml` | every push | engine, sizing parity, no-lookahead tests |
 
 ## Safety rails
 
-- Max 3x leverage, vol-targeted sizing (40% annual vol)
-- Daily loss halt −10% (paper), total drawdown halt −50% from peak
-- API key must have **trade** permission only, never withdraw
+- Max 3x leverage, 25% vol target, whole contracts
+- Daily loss halt −10%, total drawdown halt −50% from peak
+- Live trading refuses to start unless `reports/approved.json` approves C5 and paper trading shows 30+ days within the 30% drawdown limit
+- API key: **trade** permission only, never withdraw
 
-## Taxes (NY resident)
+## Taxes
 
-US regulated futures get Section 1256 treatment: 60% long-term / 40% short-term regardless of
-holding period, marked to market at year end, reported on Form 6781. NY State and NYC tax the
-gains as ordinary income. Keep `paper/` and Coinbase statements; talk to a tax pro before filing.
+US regulated futures: Section 1256, 60% long-term / 40% short-term, Form 6781. As a green card holder
+you're a US tax resident on worldwide income; if you're also a Trinidad tax resident, check treaty and
+foreign-tax-credit handling with a tax pro who knows both.
 
-## Before going live (checklist)
+## Before going live
 
-- [ ] A strategy passes `reports/gate.json` on real data
-- [ ] 30+ days of paper trading, profitable
-- [ ] Coinbase derivatives account approved, fee tier confirmed, `FEE_PER_SIDE` updated
-- [ ] `python -m bot.live --check` lists the correct perp product IDs
-- [ ] 1-contract manual open/close test through `bot/live.py`
-- [ ] Add daily-loss halt to `bot/live.py` (paper has it; live has drawdown halt only)
-- [ ] Deploy to Railway with `LIVE_TRADING=yes`
+- [ ] 30+ days of paper trading (`paper/log.csv`)
+- [ ] Coinbase derivatives approved, real fee per contract confirmed, `FEE_PER_SIDE` updated
+- [ ] `python -m bot.live --check` shows the right product IDs
+- [ ] 1-contract manual open/close test
+- [ ] Deploy hourly runner to Railway with `LIVE_TRADING=yes` and secrets
 
 ## Local
 
 ```
 pip install -r requirements-dev.txt
 pytest -q
-python scripts/research.py --refresh
-python -m bot.trader          # one paper cycle
+python scripts/lab_run.py          # full sweep (research period only)
+python scripts/lab_robust.py       # robustness on the shortlist
+python -m bot.trader               # one paper cycle
 ```

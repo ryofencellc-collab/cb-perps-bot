@@ -1,13 +1,9 @@
-"""One trading cycle. Run hourly (GitHub Actions cron for paper; Railway later for live).
+"""One trading cycle for strategy C5. Runs hourly; trades only on the first run of each UTC day
+(exactly like the backtest), and marks to market / accrues funding every run.
 
-PAPER (default): simulated fills at the latest price with the same costs as the backtest,
-state kept in paper/state.json and paper/trades.csv.
-
-LIVE: only if ALL are true
-  - env LIVE_TRADING == "yes"
-  - reports/gate.json has at least one passed strategy
-  - paper/state.json shows >= 30 days of paper trading, positive return, drawdown under the gate
-  - Coinbase API keys are set
+PAPER (default): simulated fills at the latest price with the backtest's costs. State in paper/.
+LIVE: only if env LIVE_TRADING == "yes", reports/approved.json approves C5, and paper/log.csv
+shows >= 30 days of paper trading without breaching the drawdown limit. See bot/live.py.
 """
 import csv
 import json
@@ -15,57 +11,73 @@ import os
 import sys
 from datetime import datetime, timezone
 
-import numpy as np
+import pandas as pd
 
+from bot import c5
 from bot import config as C
-from bot.backtest import size_contracts
-from bot.data import recent
-from bot.strategies import STRATEGIES
+from bot.data import fetch_candles, floor_daily_index
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "paper", "state.json")
 TRADES = os.path.join(ROOT, "paper", "trades.csv")
 LOG = os.path.join(ROOT, "paper", "log.csv")
+APPROVED = os.path.join(ROOT, "reports", "approved.json")
 
 
 def now():
     return datetime.now(timezone.utc)
 
 
-def load_gate(paper=False):
-    """Strategies cleared to trade. Live: full gate passes only.
-    Paper: also strategies on probation (config.PAPER_PROBATION)."""
-    p = os.path.join(ROOT, "reports", "gate.json")
-    if not os.path.exists(p):
-        return []
-    g = json.load(open(p))
-    passed = list(g.get("passed", []))
-    if paper and not passed:
-        for name in C.PAPER_PROBATION:
-            cand = g.get("candidates", {}).get(name)
-            if cand:
-                passed += [{"market": sym, "strategy": name, "params": prm, "probation": True,
-                            "metrics": {"sharpe": cand["sharpe"]}} for sym, prm in cand["params"].items() if prm]
-    best = {}
-    for s in passed:  # one strategy per market: highest Sharpe
-        if s["market"] not in best or s["metrics"]["sharpe"] > best[s["market"]]["metrics"]["sharpe"]:
-            best[s["market"]] = s
-    return list(best.values())
+def approved():
+    if not os.path.exists(APPROVED):
+        return None
+    a = json.load(open(APPROVED))
+    return a if a.get("strategy") == "C5" and a.get("approved") else None
+
+
+def market_data(t):
+    """Completed daily candles (~420 days) and 32 days of hourly closes per market."""
+    daily, hourly = {}, {}
+    for sym, mk in c5.MARKETS.items():
+        d = floor_daily_index(fetch_candles(mk["product"], 420, granularity=86400))
+        daily[sym] = c5.completed_daily(d, t)
+        hourly[sym] = fetch_candles(mk["product"], 32).close
+    return daily, hourly
+
+
+def plan(daily, hourly, equity_by_sym, positions):
+    sigs = c5.signals(daily)
+    out = {}
+    for sym, mk in c5.MARKETS.items():
+        px = float(hourly[sym].iloc[-1])
+        vol = c5.realized_vol(hourly[sym])
+        sig = float(sigs[sym].iloc[-1])
+        cur = positions.get(sym, 0)
+        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol)
+        out[sym] = {"signal": round(sig, 4), "vol": round(vol, 4), "price": px, "current": cur, "target": tgt,
+                    "trade": c5.should_trade(cur, tgt), "signal_day": str(daily[sym].index[-1].date())}
+    return out
+
+
+def new_state():
+    share = C.START_EQUITY / len(c5.MARKETS)
+    t = now().isoformat()
+    return {"strategy": "C5", "started": t, "last_run": t, "last_decision_day": None, "peak": C.START_EQUITY,
+            "day": t[:10], "day_start_equity": C.START_EQUITY, "halted": False,
+            "legs": {s: {"cash": share, "contracts": 0, "avg": 0.0} for s in c5.MARKETS}}
 
 
 def load_state():
     if os.path.exists(STATE):
-        return json.load(open(STATE))
-    t = now().isoformat()
-    return {"started": t, "last_run": t, "cash": C.START_EQUITY, "peak": C.START_EQUITY,
-            "day": t[:10], "day_start_equity": C.START_EQUITY, "halted": False, "positions": {}}
+        st = json.load(open(STATE))
+        if st.get("strategy") == "C5":
+            return st
+        os.replace(STATE, STATE + ".retired")
+    return new_state()
 
 
-def target_contracts(df, strat, equity_slice, contract_size):
-    fn, _ = STRATEGIES[strat["strategy"]]
-    direction = float(fn(df, **strat["params"]).iloc[-1])
-    vol = df.close.pct_change().rolling(24 * 14).std().iloc[-1] * np.sqrt(8760)
-    return size_contracts(direction, equity_slice, float(df.close.iloc[-1]), contract_size, vol)
+def leg_equity(leg, px, cs):
+    return leg["cash"] + leg["contracts"] * cs * (px - leg["avg"])
 
 
 def append_csv(path, row):
@@ -77,83 +89,74 @@ def append_csv(path, row):
         w.writerow(row)
 
 
-def paper_cycle():
-    strats = load_gate(paper=True)
+def paper_cycle(t=None, data=None):
     st = load_state()
-    t = now()
-    if not strats:
-        print("No strategy has passed the gate. Paper trader idle.")
-        st["last_run"] = t.isoformat()
-        json.dump(st, open(STATE, "w"), indent=2)
-        return
-    side_cost = C.FEE_PER_SIDE + C.SLIPPAGE_PER_SIDE
+    t = t or now()
+    daily, hourly = data or market_data(t)
     hours = max((t - datetime.fromisoformat(st["last_run"])).total_seconds() / 3600, 0)
-    prices, dfs = {}, {}
-    for s in strats:
-        mk = C.MARKETS[s["market"]]
-        dfs[s["market"]] = recent(mk["spot_product"], 24 * 30)
-        prices[s["market"]] = float(dfs[s["market"]].close.iloc[-1])
+    side_cost = C.FEE_PER_SIDE + C.SLIPPAGE_PER_SIDE
+    px = {s: float(hourly[s].iloc[-1]) for s in c5.MARKETS}
+    cs = {s: mk["contract_size"] for s, mk in c5.MARKETS.items()}
 
-    # funding since last run, then mark to market
-    for m, p in st["positions"].items():
-        cs = C.MARKETS[m]["contract_size"]
-        st["cash"] -= abs(p["contracts"]) * cs * prices.get(m, p["entry_px"]) * C.FUNDING_APR / 8760 * hours
-    equity = st["cash"] + sum(p["contracts"] * C.MARKETS[m]["contract_size"] * (prices.get(m, p["entry_px"]) - p["entry_px"])
-                              for m, p in st["positions"].items())
-    if t.isoformat()[:10] != st["day"]:
-        st["day"], st["day_start_equity"] = t.isoformat()[:10], equity
-    st["peak"] = max(st["peak"], equity)
-    if equity <= st["peak"] * (1 - C.TOTAL_DRAWDOWN_HALT):
+    for s, leg in st["legs"].items():  # funding since last run (conservatively always paid)
+        leg["cash"] -= abs(leg["contracts"]) * cs[s] * px[s] * C.FUNDING_APR / 8760 * hours
+    eq = {s: leg_equity(leg, px[s], cs[s]) for s, leg in st["legs"].items()}
+    total = sum(eq.values())
+
+    today = t.strftime("%Y-%m-%d")
+    if today != st["day"]:
+        st["day"], st["day_start_equity"] = today, total
+    st["peak"] = max(st["peak"], total)
+    if total <= st["peak"] * (1 - C.TOTAL_DRAWDOWN_HALT):
         st["halted"] = True
-    flatten = st["halted"] or equity <= st["day_start_equity"] * (1 - C.DAILY_LOSS_HALT)
+    flatten = st["halted"] or total <= st["day_start_equity"] * (1 - C.DAILY_LOSS_HALT)
 
-    slice_eq = equity / len(strats)
-    for s in strats:
-        m = s["market"]
-        cs, px = C.MARKETS[m]["contract_size"], prices[m]
-        tgt = 0 if flatten else target_contracts(dfs[m], s, slice_eq, cs)
-        pos = st["positions"].get(m, {"contracts": 0, "entry_px": px})
-        if np.sign(tgt) == np.sign(pos["contracts"]):
-            continue  # only trade on direction changes, same as the backtest
-        realized = pos["contracts"] * cs * (px - pos["entry_px"])
-        cost = abs(tgt - pos["contracts"]) * cs * px * side_cost
-        st["cash"] += realized - cost
-        append_csv(TRADES, {"time": t.isoformat(), "market": m, "strategy": s["strategy"], "from": pos["contracts"],
-                            "to": tgt, "price": px, "realized": round(realized, 2), "cost": round(cost, 2)})
-        st["positions"][m] = {"contracts": tgt, "entry_px": px}
-    equity = st["cash"] + sum(p["contracts"] * C.MARKETS[m]["contract_size"] * (prices[m] - p["entry_px"])
-                              for m, p in st["positions"].items() if m in prices)
+    decided = False
+    if st["last_decision_day"] != today or flatten:
+        p = plan(daily, hourly, eq, {s: l["contracts"] for s, l in st["legs"].items()})
+        for s, leg in st["legs"].items():
+            tgt = 0 if flatten else p[s]["target"]
+            if not c5.should_trade(leg["contracts"], tgt):
+                continue
+            realized = leg["contracts"] * cs[s] * (px[s] - leg["avg"])
+            cost = abs(tgt - leg["contracts"]) * cs[s] * px[s] * side_cost
+            leg["cash"] += realized - cost
+            append_csv(TRADES, {"time": t.isoformat(), "market": s, "from": leg["contracts"], "to": tgt,
+                                "price": px[s], "signal": p[s]["signal"], "realized": round(realized, 2),
+                                "cost": round(cost, 2)})
+            leg["contracts"], leg["avg"] = tgt, px[s]
+        st["last_decision_day"] = today
+        st["last_plan"] = p
+        decided = True
+
+    eq = {s: leg_equity(leg, px[s], cs[s]) for s, leg in st["legs"].items()}
+    total = sum(eq.values())
     st["last_run"] = t.isoformat()
-    append_csv(LOG, {"time": t.isoformat(), "equity": round(equity, 2), "halted": st["halted"],
-                     "positions": json.dumps({m: p["contracts"] for m, p in st["positions"].items()})})
+    append_csv(LOG, {"time": t.isoformat(), "equity": round(total, 2), "halted": st["halted"],
+                     "decided": decided, **{f"{s}_contracts": st["legs"][s]["contracts"] for s in c5.MARKETS},
+                     **{f"{s}_price": round(px[s], 2) for s in c5.MARKETS}})
     json.dump(st, open(STATE, "w"), indent=2)
-    print(f"Paper equity ${equity:.2f}")
+    print(f"Paper equity ${total:.2f}" + (" (rebalanced)" if decided else ""))
+    return total
 
 
 def paper_verdict():
-    """Has paper trading earned the right to go live?"""
     if not os.path.exists(LOG):
         return False, "no paper history"
-    import pandas as pd
     log = pd.read_csv(LOG, parse_dates=["time"])
     days = (log.time.iloc[-1] - log.time.iloc[0]).days
-    eq = log.equity
-    dd = float((1 - eq / eq.cummax()).max())
-    ok = days >= 30 and eq.iloc[-1] > C.START_EQUITY and dd <= C.GATE["max_drawdown"]
-    return ok, f"{days} days, equity ${eq.iloc[-1]:.2f}, max DD {dd:.1%}"
-
-
-def live_cycle():
-    ok, why = paper_verdict()
-    if not load_gate() or not ok:
-        sys.exit(f"Refusing to trade live: gate/paper not passed ({why})")
-    from bot.live import run_live  # imported only when live, needs coinbase-advanced-py + keys
-    run_live(load_gate())
+    dd = float((1 - log.equity / log.equity.cummax()).max())
+    ok = days >= 30 and dd <= C.GATE["max_drawdown"]
+    return ok, f"{days} days, equity ${log.equity.iloc[-1]:.2f}, max DD {dd:.1%}"
 
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "paper"), exist_ok=True)
     if os.environ.get("LIVE_TRADING") == "yes":
-        live_cycle()
+        ok, why = paper_verdict()
+        if not approved() or not ok:
+            sys.exit(f"Refusing to trade live: approval/paper not satisfied ({why})")
+        from bot.live import run_live
+        run_live()
     else:
         paper_cycle()

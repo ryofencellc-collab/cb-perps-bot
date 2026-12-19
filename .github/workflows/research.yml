@@ -1,16 +1,10 @@
 name: research
-# Pulls 3 years of Coinbase candles, walk-forward tests every strategy, commits the report.
+# Manual only. Re-runs the full lab sweep on research data and uploads the trial table.
+# It never changes reports/approved.json: approving a strategy is a deliberate, committed decision.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["bot/**", "scripts/**", ".github/workflows/research.yml"]
-  schedule:
-    - cron: "17 6 * * 0"   # weekly, Sunday
-permissions:
-  contents: write
 jobs:
-  research:
+  lab:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -18,11 +12,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - run: python scripts/research.py --refresh
-      - name: Commit report
-        run: |
-          git config user.name "research-bot"
-          git config user.email "research-bot@users.noreply.github.com"
-          git add reports/
-          git diff --cached --quiet || git commit -m "Research report $(date -u +%F)"
-          git pull --rebase && git push
+      - run: python scripts/lab_run.py
+      - uses: actions/upload-artifact@v4
+        with: {name: lab-trials, path: reports/lab_trials.csv}

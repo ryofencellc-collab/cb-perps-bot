@@ -25,7 +25,7 @@ WARMUP_DAYS = 220
 
 DATA = {s: load(PRODUCT[s], 4000) for s in CS}
 END = min(df.index[-1] for df in DATA.values())
-HOLDOUT_START = END - pd.Timedelta(days=365)
+HOLDOUT_START = pd.Timestamp("2025-12-19 20:00", tz="UTC")  # fixed by pre-registration
 DAILY = {s: L.daily(df) for s, df in DATA.items()}
 
 
