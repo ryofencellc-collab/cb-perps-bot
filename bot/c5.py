@@ -69,26 +69,28 @@ def realized_vol(hourly_close):
     return float(hourly_close.pct_change().iloc[-24 * 30:].std() * math.sqrt(8760))
 
 
-# name -> (annual vol target, markets, starting paper equity)
+# name -> (annual vol target, markets, starting paper equity, max leverage)
 PROFILES = {
-    "normal": (0.25, ["BTC", "ETH"], 1000.0),
-    "aggressive": (0.40, ["BTC", "ETH"], 1000.0),
-    "max": (0.60, ["BTC", "ETH"], 1000.0),
-    "ten": (0.25, TEN, 10000.0),
-    "ten40": (0.40, TEN, 10000.0),
+    "normal": (0.25, ["BTC", "ETH"], 1000.0, 3.0),
+    "aggressive": (0.40, ["BTC", "ETH"], 1000.0, 3.0),
+    "max": (0.60, ["BTC", "ETH"], 1000.0, 3.0),
+    "ten": (0.25, TEN, 10000.0, 3.0),
+    "ten40": (0.40, TEN, 10000.0, 3.0),
+    # "go wild": highest-growth setting found in scripts/frontier.py (100% vol, up to 5x). Expect ~45% drops.
+    "wild": (1.00, TEN, 10000.0, 5.0),
 }
 
 
-def target_contracts(sig, equity, price, contract_size, vol, vol_target=VOL_TARGET):
+def target_contracts(sig, equity, price, contract_size, vol, vol_target=VOL_TARGET, max_lev=MAX_LEVERAGE):
     """Mirror of the backtest engine's sizing (bot/lab.py::_engine)."""
     if equity <= 0 or sig == 0 or not np.isfinite(sig) or not np.isfinite(vol) or vol <= 0:
         return 0
     per = price * contract_size
-    raw = sig * min(MAX_LEVERAGE, vol_target / vol) * equity / per
+    raw = sig * min(max_lev, vol_target / vol) * equity / per
     k = int(round(abs(raw)))
     if k == 0 and abs(raw) >= 0.35:
         k = 1
-    k = min(k, int(MAX_LEVERAGE * equity // per))
+    k = min(k, int(max_lev * equity // per))
     return k if raw > 0 else -k
 
 

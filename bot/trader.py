@@ -68,14 +68,15 @@ def plan(daily, hourly, equity_by_sym, positions):
         vol = c5.realized_vol(hourly[sym])
         sig = float(sigs[sym].iloc[-1])
         cur = positions.get(sym, 0)
-        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol, c5.PROFILES[PROFILE][0])
+        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol, c5.PROFILES[PROFILE][0],
+                                     c5.PROFILES[PROFILE][3])
         out[sym] = {"signal": round(sig, 4), "vol": round(vol, 4), "price": px, "current": cur, "target": tgt,
                     "trade": c5.should_trade(cur, tgt), "signal_day": str(daily[sym].index[-1].date())}
     return out
 
 
 def new_state():
-    vol, syms, start = c5.PROFILES[PROFILE]
+    vol, syms, start, _ = c5.PROFILES[PROFILE]
     share = start / len(syms)
     t = now().isoformat()
     return {"strategy": "C5", "profile": PROFILE, "vol_target": vol, "started": t, "last_run": t,
