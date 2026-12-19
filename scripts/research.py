@@ -27,6 +27,8 @@ def main(refresh=False, loader=load):
     for name in STRATEGIES:
         m, _ = evaluate_portfolio(data, name)
         port_rows.append((name, m))
+        gate.setdefault("candidates", {})[name] = {"params": m["params"], "passed": m["passed"],
+                                                   "sharpe": m["sharpe"], "max_drawdown": m["max_drawdown"]}
         if m["passed"]:
             for sym, prm in m["params"].items():
                 gate["passed"].append({"market": sym, "strategy": name, "params": prm, "portfolio": True,

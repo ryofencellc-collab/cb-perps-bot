@@ -32,11 +32,20 @@ def now():
     return datetime.now(timezone.utc)
 
 
-def load_gate():
+def load_gate(paper=False):
+    """Strategies cleared to trade. Live: full gate passes only.
+    Paper: also strategies on probation (config.PAPER_PROBATION)."""
     p = os.path.join(ROOT, "reports", "gate.json")
     if not os.path.exists(p):
         return []
-    passed = json.load(open(p)).get("passed", [])
+    g = json.load(open(p))
+    passed = list(g.get("passed", []))
+    if paper and not passed:
+        for name in C.PAPER_PROBATION:
+            cand = g.get("candidates", {}).get(name)
+            if cand:
+                passed += [{"market": sym, "strategy": name, "params": prm, "probation": True,
+                            "metrics": {"sharpe": cand["sharpe"]}} for sym, prm in cand["params"].items() if prm]
     best = {}
     for s in passed:  # one strategy per market: highest Sharpe
         if s["market"] not in best or s["metrics"]["sharpe"] > best[s["market"]]["metrics"]["sharpe"]:
@@ -69,7 +78,7 @@ def append_csv(path, row):
 
 
 def paper_cycle():
-    strats = load_gate()
+    strats = load_gate(paper=True)
     st = load_state()
     t = now()
     if not strats:

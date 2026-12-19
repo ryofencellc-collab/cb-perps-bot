@@ -33,3 +33,7 @@ GATE = {
 # --- Live safety rails ---
 DAILY_LOSS_HALT = 0.10        # stop trading for the day after -10%
 TOTAL_DRAWDOWN_HALT = 0.50    # stop the bot entirely after -50% from peak
+
+# --- Paper probation ---
+# A near-miss strategy may paper trade (no money at risk). Live trading still requires a full gate pass.
+PAPER_PROBATION = ["tsmom"]

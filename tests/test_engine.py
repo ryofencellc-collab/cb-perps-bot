@@ -83,3 +83,16 @@ def test_portfolio_gate_rejects_random_walk():
         m, eq = evaluate_portfolio(mk, name)
         assert not m["passed"], name
         assert eq.iloc[0] == pytest.approx(C.START_EQUITY)
+
+
+def test_probation_is_paper_only(tmp_path, monkeypatch):
+    import json
+    import bot.trader as T
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "gate.json").write_text(json.dumps({"passed": [], "candidates": {
+        "tsmom": {"params": {"BTC": {"lookback": 168}, "ETH": {"lookback": 336}}, "passed": False,
+                  "sharpe": 1.2, "max_drawdown": 0.32}}}))
+    monkeypatch.setattr(T, "ROOT", str(tmp_path))
+    assert T.load_gate() == []                       # live sees nothing
+    paper = T.load_gate(paper=True)
+    assert {s["market"] for s in paper} == {"BTC", "ETH"}
