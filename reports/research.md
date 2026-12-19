@@ -1,6 +1,6 @@
 # Research report
 
-Generated 2026-12-19T20:04:31.991143+00:00
+Generated 2026-12-19T20:15:30.532194+00:00
 
 Out-of-sample walk-forward, 1095 days of 1h data, $1000 start, costs 0.1%/side + 10.0%/yr funding.
 
