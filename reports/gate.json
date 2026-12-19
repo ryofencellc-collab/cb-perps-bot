@@ -1,4 +1,66 @@
 {
-  "generated": "2026-12-19T19:39:53.571627+00:00",
-  "passed": []
+  "generated": "2026-12-19T19:47:29.169707+00:00",
+  "passed": [],
+  "candidates": {
+    "donchian": {
+      "params": {
+        "BTC": {
+          "entry": 72,
+          "exit": 48
+        },
+        "ETH": {
+          "entry": 168,
+          "exit": 24
+        }
+      },
+      "passed": false,
+      "sharpe": -0.6076504546633713,
+      "max_drawdown": 0.4257687994570697
+    },
+    "ema_trend": {
+      "params": {
+        "BTC": {
+          "fast": 48,
+          "slow": 336
+        },
+        "ETH": {
+          "fast": 48,
+          "slow": 336
+        }
+      },
+      "passed": false,
+      "sharpe": 0.33780402870068715,
+      "max_drawdown": 0.4918516962057702
+    },
+    "tsmom": {
+      "params": {
+        "BTC": {
+          "lookback": 168
+        },
+        "ETH": {
+          "lookback": 720
+        }
+      },
+      "passed": false,
+      "sharpe": 1.1879929982660904,
+      "max_drawdown": 0.31984259348236166
+    },
+    "rsi_reversion": {
+      "params": {
+        "BTC": {
+          "low": 30,
+          "high": 70,
+          "trend": 400
+        },
+        "ETH": {
+          "low": 25,
+          "high": 75,
+          "trend": 400
+        }
+      },
+      "passed": false,
+      "sharpe": 0.14768577686137183,
+      "max_drawdown": 0.16131544384519259
+    }
+  }
 }
