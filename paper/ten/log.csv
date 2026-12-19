@@ -1,2 +1,3 @@
 time,equity,halted,decided,BTC_contracts,ETH_contracts,XRP_contracts,SOL_contracts,DOGE_contracts,LINK_contracts,XLM_contracts,BCH_contracts,AVAX_contracts,LTC_contracts,BTC_price,ETH_price,XRP_price,SOL_price,DOGE_price,LINK_price,XLM_price,BCH_price,AVAX_price,LTC_price
 2026-12-19T21:40:50.528234+00:00,9999.92,False,True,0,0,0,0,0,0,0,0,-1,0,47169.72,1559.31,0.7926,60.2,0.04979,7.906,0.11945,183.07,6.13,43.944
+2026-12-19T21:46:54.805438+00:00,9999.8,False,False,0,0,0,0,0,0,0,0,-1,0,47264.72,1564.42,0.7954,60.42,0.05,7.927,0.120684,183.84,6.142,44.055
