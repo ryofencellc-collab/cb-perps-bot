@@ -1,0 +1,41 @@
+name: meme-paper
+# Forward paper trading of Solana meme coins with real Jupiter quotes. State lives on the meme-data branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["bot/meme/**", ".github/workflows/meme.yml"]
+  schedule:
+    - cron: "*/10 * * * *"
+permissions:
+  contents: write
+concurrency: meme
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - name: Attach state branch
+        run: |
+          git config user.name "meme-bot"
+          git config user.email "meme-bot@users.noreply.github.com"
+          if git fetch origin meme-data:meme-data --depth=1; then
+            git worktree add meme_state meme-data
+          else
+            git worktree add --orphan -b meme-data meme_state
+          fi
+      - name: Scan
+        env:
+          MEME_STATE_DIR: meme_state
+          JUP_API_KEY: ${{ secrets.JUP_API_KEY }}
+        run: python -m bot.meme.scanner
+      - name: Commit state
+        run: |
+          cd meme_state
+          git add -A
+          git diff --cached --quiet || git commit -qm "Meme scan $(date -u +%FT%H:%MZ)"
+          git push -q origin meme-data
