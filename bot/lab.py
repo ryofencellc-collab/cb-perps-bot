@@ -242,3 +242,65 @@ def deflated_sharpe(sr_ann, n_trials, sr_ann_std, days, skew, kurt):
     sr0 = sd * ((1 - g) * _norm_ppf(1 - 1 / n_trials) + g * _norm_ppf(1 - 1 / (n_trials * math.e)))
     denom = math.sqrt(max(1 - skew * sr + (kurt - 1) / 4 * sr * sr, 1e-9))
     return _norm_cdf((sr - sr0) * math.sqrt(days - 1) / denom)
+
+
+# ----------------------------------------------------------------------------- leveraged engine with liquidation
+
+@njit(cache=True)
+def _engine_liq(o, h, lo, c, frac, decide, cs, eq0, side_cost, fund_bar, band, max_lev, maint):
+    """Like _engine, but checks intrabar worst case (low for longs, high for shorts) and liquidates
+    the account when equity falls below maint x notional, as an exchange would."""
+    n = len(o)
+    eq = np.empty(n)
+    eq[0] = eq0
+    cash = eq0
+    pos = 0
+    avg = 0.0
+    liquidated = False
+    for i in range(1, n):
+        if liquidated:
+            eq[i] = 0.0
+            continue
+        if decide[i]:
+            px = o[i]
+            e = cash + pos * cs * (px - avg)
+            tgt = 0
+            per = px * cs
+            f = frac[i - 1]
+            if e > 0 and f == f and f != 0.0:
+                raw = f * e / per
+                k = int(round(abs(raw)))
+                if k == 0 and abs(raw) >= 0.35:
+                    k = 1
+                cap = int(max_lev * e // per)
+                if k > cap:
+                    k = cap
+                tgt = k if raw > 0 else -k
+            d = tgt - pos
+            flip = (tgt > 0 and pos <= 0) or (tgt < 0 and pos >= 0) or (tgt == 0 and pos != 0)
+            big = abs(d) >= max(1.0, band * abs(pos))
+            if d != 0 and (flip or big):
+                cash += pos * cs * (px - avg) - abs(d) * per * side_cost
+                pos = tgt
+                avg = px
+        if pos != 0:
+            worst = lo[i] if pos > 0 else h[i]
+            e_worst = cash + pos * cs * (worst - avg)
+            if e_worst <= maint * abs(pos) * cs * worst:
+                liquidated = True
+                eq[i] = 0.0
+                continue
+            cash -= abs(pos) * cs * c[i] * fund_bar
+        eq[i] = cash + pos * cs * (c[i] - avg)
+    return eq
+
+
+def simulate_liq(df, signal, cs, eq0, target_vol, max_lev, cost_mult=1.0, band=0.5, decide=None, maint=0.05):
+    vol = df.close.pct_change().rolling(24 * 30, min_periods=24 * 10).std() * math.sqrt(8760)
+    frac = (signal.reindex(df.index).fillna(0) * np.minimum(max_lev, target_vol / vol)).values
+    if decide is None:
+        decide = np.ones(len(df), dtype=np.bool_)
+    eq = _engine_liq(df.open.values, df.high.values, df.low.values, df.close.values, frac.astype(np.float64),
+                     decide, float(cs), float(eq0), (C.FEE_PER_SIDE + C.SLIPPAGE_PER_SIDE) * cost_mult,
+                     C.FUNDING_APR * cost_mult / 8760, float(band), float(max_lev), float(maint))
+    return pd.Series(eq, index=df.index)

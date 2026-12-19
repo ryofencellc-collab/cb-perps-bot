@@ -93,6 +93,20 @@ Same window for everything (Apr 2022 → Dec 2025, a hard period):
 
 10 coins: BTC, ETH, XRP, SOL, DOGE, LINK, XLM, BCH, AVAX, LTC. Paper accounts `paper/ten/` and `paper/ten40/`.
 
+## "Go wild": the growth frontier (`scripts/frontier.py`)
+
+Target was $100/day on $10k (~365%/yr). Tested 8 strategy families x 5 leverage settings with intrabar
+liquidation (5% maintenance). Cross-coin momentum, 24h breakouts and 1-day reversal all lost money even
+unleveraged. Only C5 scales; growth peaks around 100% vol / 5x and collapses beyond (liquidations).
+
+| C5 at 100% vol, max 5x | Per year | Worst drop | Liquidated |
+|---|---|---|---|
+| BTC + ETH, Jul 2017 → Dec 2025 | 80% | 45% | no |
+| 10 coins, Apr 2022 → Dec 2025 | 25% | 34% | no |
+| 10 coins, holdout 2026 | +11% | 16% | no |
+
+Paper account `paper/wild/`. Nothing tested reaches $100/day from $10k without compounding or added capital.
+
 ## Meme coins
 
 **Established memes (backtest, `scripts/meme_lab.py`).** 13 Coinbase-listed memes, long only (no US meme perps),
