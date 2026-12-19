@@ -7,7 +7,10 @@ import pandas as pd
 import requests
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-TICKERS = {"SPY": "spy.us", "QQQ": "qqq.us", "IWM": "iwm.us", "^VIX": None, "^VIX1D": None, "^VIX9D": None}
+TICKERS = {"SPY": "spy.us", "QQQ": "qqq.us", "IWM": "iwm.us", "^VIX": None, "^VIX1D": None, "^VIX9D": None,
+           "^VIX3M": None, "SVXY": "svxy.us", "VIXY": "vixy.us", "TLT": "tlt.us", "GLD": "gld.us", "IEF": "ief.us",
+           "XLK": "xlk.us", "XLF": "xlf.us", "XLE": "xle.us", "XLV": "xlv.us", "XLI": "xli.us", "XLY": "xly.us",
+           "XLP": "xlp.us", "XLU": "xlu.us", "XLB": "xlb.us", "BIL": "bil.us"}
 
 
 def yahoo(t):
