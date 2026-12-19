@@ -7,7 +7,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from bot.data import DATA_DIR, fetch_candles  # noqa: E402
 
-PRODUCTS = ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD"]
+PRODUCTS = ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "LTC-USD", "BCH-USD", "AVAX-USD", "LINK-USD", "DOT-USD",
+            "XLM-USD"]
 # established meme coins listed on Coinbase (any that don't exist are skipped)
 MEMES = ["DOGE-USD", "SHIB-USD", "PEPE-USD", "BONK-USD", "WIF-USD", "FLOKI-USD", "POPCAT-USD",
          "MOG-USD", "PENGU-USD", "TRUMP-USD", "FARTCOIN-USD", "MEW-USD", "PNUT-USD", "TURBO-USD"]
