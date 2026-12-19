@@ -107,6 +107,20 @@ unleveraged. Only C5 scales; growth peaks around 100% vol / 5x and collapses bey
 
 Paper account `paper/wild/`. Nothing tested reaches $100/day from $10k without compounding or added capital.
 
+## The $100/day search, final answer (`scripts/one_year_odds.py`)
+
+Also tested and rejected: SPY/QQQ (best 13%/yr), 0DTE options on SPY/QQQ/IWM ($210k across 21 accounts → $58k),
+SVXY volatility selling, sector rotation, managed-futures trend (Sharpe 0.49), multi-strategy blends (worse than crypto alone).
+
+One year from $10,000, 10,000 simulated paths, liquidation-aware:
+
+| C5 risk setting | History | Chance of averaging $100+/day | Chance of losing >25% | Chance of losing >50% |
+|---|---|---|---|---|
+| 100% vol, 5x | 2017–2025 (bull-heavy) | 7% | 7% | 0.4% |
+| 150% vol, 10x | 2017–2025 (bull-heavy) | 21% | 12% | 4% |
+| 100% vol, 5x | 2022–2025 (hard market) | 1% | 13% | 0.6% |
+| 150% vol, 10x | 2022–2025 (hard market) | 6% | 20% | 5% |
+
 ## Meme coins
 
 **Established memes (backtest, `scripts/meme_lab.py`).** 13 Coinbase-listed memes, long only (no US meme perps),
