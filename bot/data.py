@@ -39,6 +39,10 @@ def fetch_candles(product: str, days: int, granularity: int = 3600) -> pd.DataFr
 
 def load(product: str, days: int, refresh: bool = False) -> pd.DataFrame:
     os.makedirs(DATA_DIR, exist_ok=True)
+    gz = os.path.join(DATA_DIR, f"{product}_1h.csv.gz")
+    if os.path.exists(gz) and not refresh:
+        df = pd.read_csv(gz, index_col=0, parse_dates=True)
+        return df[df.index >= df.index[-1] - pd.Timedelta(days=days)]
     path = os.path.join(DATA_DIR, f"{product}_1h.csv")
     if os.path.exists(path) and not refresh:
         return pd.read_csv(path, index_col=0, parse_dates=True)
