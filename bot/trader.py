@@ -18,9 +18,19 @@ from bot import config as C
 from bot.data import fetch_candles, floor_daily_index
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROFILE = "normal"
 STATE = os.path.join(ROOT, "paper", "state.json")
 TRADES = os.path.join(ROOT, "paper", "trades.csv")
 LOG = os.path.join(ROOT, "paper", "log.csv")
+
+
+def use_profile(name):
+    """normal keeps paper/ (history continuity); other risk profiles live in paper/<name>/."""
+    global PROFILE, STATE, TRADES, LOG
+    PROFILE = name
+    base = os.path.join(ROOT, "paper") if name == "normal" else os.path.join(ROOT, "paper", name)
+    os.makedirs(base, exist_ok=True)
+    STATE, TRADES, LOG = (os.path.join(base, f) for f in ("state.json", "trades.csv", "log.csv"))
 APPROVED = os.path.join(ROOT, "reports", "approved.json")
 
 
@@ -53,7 +63,7 @@ def plan(daily, hourly, equity_by_sym, positions):
         vol = c5.realized_vol(hourly[sym])
         sig = float(sigs[sym].iloc[-1])
         cur = positions.get(sym, 0)
-        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol)
+        tgt = c5.target_contracts(sig, equity_by_sym[sym], px, mk["contract_size"], vol, c5.PROFILES[PROFILE])
         out[sym] = {"signal": round(sig, 4), "vol": round(vol, 4), "price": px, "current": cur, "target": tgt,
                     "trade": c5.should_trade(cur, tgt), "signal_day": str(daily[sym].index[-1].date())}
     return out
@@ -62,7 +72,7 @@ def plan(daily, hourly, equity_by_sym, positions):
 def new_state():
     share = C.START_EQUITY / len(c5.MARKETS)
     t = now().isoformat()
-    return {"strategy": "C5", "started": t, "last_run": t, "last_decision_day": None, "peak": C.START_EQUITY,
+    return {"strategy": "C5", "profile": PROFILE, "vol_target": c5.PROFILES[PROFILE], "started": t, "last_run": t, "last_decision_day": None, "peak": C.START_EQUITY,
             "day": t[:10], "day_start_equity": C.START_EQUITY, "halted": False,
             "legs": {s: {"cash": share, "contracts": 0, "avg": 0.0} for s in c5.MARKETS}}
 
@@ -157,6 +167,12 @@ if __name__ == "__main__":
         if not approved() or not ok:
             sys.exit(f"Refusing to trade live: approval/paper not satisfied ({why})")
         from bot.live import run_live
+        use_profile(os.environ.get("LIVE_PROFILE", "normal"))
         run_live()
     else:
-        paper_cycle()
+        t = now()
+        cached = market_data(t)
+        for name in c5.PROFILES:
+            use_profile(name)
+            print(name, end=": ")
+            paper_cycle(t, cached)

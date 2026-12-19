@@ -46,7 +46,7 @@ def order(cl, product_id, delta):
 
 
 def run_live():
-    from bot.trader import market_data, plan
+    from bot.trader import market_data, plan  # plan() uses the active trader profile
     t = datetime.now(timezone.utc)
     today = t.strftime("%Y-%m-%d")
     st = json.load(open(STATE)) if os.path.exists(STATE) else {"peak": 0, "day": None, "day_start": 0,

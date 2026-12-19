@@ -54,6 +54,16 @@ holdout was run. C5 met the rule.
 | $2,500 | 30% | +2.5% |
 | $5,000 | 29% | +6.0% |
 
+**Risk settings** (same signals, different position size; all three paper trade side by side):
+
+| Profile | Vol target | Research CAGR | Worst drop | Worst year | Holdout | Paper folder |
+|---|---|---|---|---|---|---|
+| normal | 25% | 27% | 21% | −2% | −4.3% | `paper/` |
+| aggressive | 40% | 40% | 28% | −9% | +5.6% | `paper/aggressive/` |
+| max | 60% | 56% | 33% | −14% | +2.5% | `paper/max/` |
+
+The aggressive and max settings were checked after the holdout was seen, so their holdout numbers are informational, not a clean test.
+
 ## How it was tested
 
 - 10 years of hourly Coinbase candles for BTC/ETH (+ SOL, XRP), refreshed daily by `.github/workflows/data.yml`
