@@ -77,6 +77,27 @@ The aggressive and max settings were checked after the holdout was seen, so thei
 What did **not** work after costs: 1-week momentum alone (fragile, cost-sensitive), Donchian breakouts,
 RSI mean reversion, and adding SOL/XRP (shorter history, weaker results).
 
+## Meme coins
+
+**Established memes (backtest, `scripts/meme_lab.py`).** 13 Coinbase-listed memes, long only (no US meme perps),
+DEX-level costs (0.3% fee + 0.2% slippage per swap). Equal-weight portfolio:
+
+| | Research Sharpe | Research worst drop | Last 12 months |
+|---|---|---|---|
+| Hold | 0.35 | 56% | −38% |
+| Fast EWMAC trend (best) | 0.83 | 20% | −8.5% |
+
+Trend rules beat holding, but are weaker than C5 and fail the gate (Sharpe < 1). Adding a 20% meme sleeve to C5
+since 2021 nudged Sharpe from 0.76 to 0.84 (correlation 0.36). Not worth the self-custody wallet, DEX execution
+and tax complexity at $1,000. Survivorship bias flatters these numbers: dead memes never got listed.
+
+**New Solana memes (forward paper trading, `bot/meme/scanner.py`, state on the `meme-data` branch).**
+Every ~10 min: trending Solana pools from GeckoTerminal → safety filters ($100k+ liquidity, 1–120 days old,
+RugCheck score ≤ 30, no danger flags) → three $100 paper accounts (momentum, dip-buy, and a random-pick control) →
+every fill and mark priced with a real Jupiter quote for the actual $20 size, plus 1% latency haircut and $0.10
+network fee. Exits: +40% / −20% / 24h. Rejected coins are tracked for 24h to measure what the filters avoided.
+Judge it with the top-3-trades-removed check: one published 15-day memecoin paper bot went from +118% to −51% without its 3 best trades.
+
 ## Pipeline
 
 | Workflow | When | What |
@@ -84,6 +105,7 @@ RSI mean reversion, and adding SOL/XRP (shorter history, weaker results).
 | `data.yml` | daily | refresh price history in `data/` |
 | `paper.yml` | hourly | one C5 paper cycle, state in `paper/` |
 | `research.yml` | manual | rerun the lab sweep (never changes the approved strategy) |
+| `meme.yml` | every 10 min | one meme paper scan, state on `meme-data` branch |
 | `tests.yml` | every push | engine, sizing parity, no-lookahead tests |
 
 ## Safety rails
