@@ -1,6 +1,6 @@
 # Research report
 
-Generated 2026-12-19T19:36:50.657613+00:00
+Generated 2026-12-19T19:39:53.571627+00:00
 
 Out-of-sample walk-forward, 1095 days of 1h data, $1000 start, costs 0.1%/side + 10.0%/yr funding.
 
@@ -15,4 +15,13 @@ Out-of-sample walk-forward, 1095 days of 1h data, $1000 start, costs 0.1%/side +
 | ETH | tsmom | 159.1% | 1.39 | 33.9% | 1.84 | 85 | 38.8% | 62.5% | 112.2% | fail: drawdown |
 | ETH | rsi_reversion | -10.8% | -0.94 | 16.3% | 0.55 | 35 | 40.0% | 50.0% | -16.0% | fail: trades, profit_factor, sharpe, consistency, double_costs |
 
-**Strategies cleared for paper trading: 0**
+## Portfolio (what the bot actually trades: BTC + ETH, $500 each)
+
+| Strategy | Return | Sharpe | Max DD | PF | Trades | +Folds | 2x costs | Gate |
+|---|---|---|---|---|---|---|---|---|
+| donchian | -37.3% | -0.61 | 42.6% | 0.72 | 145 | 37.5% | -43.6% | fail: profit_factor, sharpe, drawdown, consistency, double_costs |
+| ema_trend | 10.1% | 0.34 | 49.2% | 1.08 | 132 | 75.0% | -10.2% | fail: profit_factor, sharpe, drawdown, double_costs |
+| tsmom | 130.6% | 1.19 | 32.0% | 1.63 | 165 | 75.0% | 80.5% | fail: drawdown |
+| rsi_reversion | 1.9% | 0.15 | 16.1% | 1.05 | 88 | 50.0% | -13.6% | fail: profit_factor, sharpe, consistency, double_costs |
+
+**Strategies cleared for paper trading: 0 market legs**
