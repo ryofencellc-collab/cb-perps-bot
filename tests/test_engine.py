@@ -72,3 +72,14 @@ def test_gate_rejects_random_walk():
     for name in STRATEGIES:
         m, _ = evaluate(df, name, 0.01)
         assert not m["passed"], name
+
+
+def test_portfolio_gate_rejects_random_walk():
+    from bot.gate import evaluate_portfolio
+    mk = {"BTC": (random_walk(24 * 365 * 2, seed=6), 0.01),
+          "ETH": (random_walk(24 * 365 * 2, seed=7, vol=0.008).assign(
+              **{c: lambda d, c=c: d[c] / 20 for c in ["open", "high", "low", "close"]}), 0.10)}
+    for name in STRATEGIES:
+        m, eq = evaluate_portfolio(mk, name)
+        assert not m["passed"], name
+        assert eq.iloc[0] == pytest.approx(C.START_EQUITY)
