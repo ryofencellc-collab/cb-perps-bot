@@ -45,6 +45,15 @@ Year by year (C5): 2017 +39% (half year), 2018 +11%, 2019 +20%, 2020 +82%, 2021 
 The finalists and the pass/fail rule were committed to `reports/preregistration.md` before the
 holdout was run. C5 met the rule.
 
+**Account size** (whole contracts make small accounts coarse):
+
+| Start | Research CAGR | Holdout return |
+|---|---|---|
+| $500 | 24% | −4.5% |
+| $1,000 | 27% | −4.3% |
+| $2,500 | 30% | +2.5% |
+| $5,000 | 29% | +6.0% |
+
 ## How it was tested
 
 - 10 years of hourly Coinbase candles for BTC/ETH (+ SOL, XRP), refreshed daily by `.github/workflows/data.yml`
