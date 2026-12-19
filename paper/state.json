@@ -1,0 +1,42 @@
+{
+  "strategy": "C5",
+  "started": "2026-12-19T20:19:16.844868+00:00",
+  "last_run": "2026-12-19T20:19:16.844884+00:00",
+  "last_decision_day": "2026-12-19",
+  "peak": 1000.0,
+  "day": "2026-12-19",
+  "day_start_equity": 1000.0,
+  "halted": false,
+  "legs": {
+    "BTC": {
+      "cash": 500.0,
+      "contracts": 0,
+      "avg": 0.0
+    },
+    "ETH": {
+      "cash": 500.0,
+      "contracts": 0,
+      "avg": 0.0
+    }
+  },
+  "last_plan": {
+    "BTC": {
+      "signal": -0.1462,
+      "vol": 0.8219,
+      "price": 46901.44,
+      "current": 0,
+      "target": 0,
+      "trade": false,
+      "signal_day": "2026-12-18"
+    },
+    "ETH": {
+      "signal": -0.0806,
+      "vol": 0.8604,
+      "price": 1543.4,
+      "current": 0,
+      "target": 0,
+      "trade": false,
+      "signal_day": "2026-12-18"
+    }
+  }
+}
