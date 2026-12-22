@@ -241,3 +241,11 @@ moving-average distance, volume, BTC lead, VIX term structure) on 11 coins, gold
   +5.2%/yr, Sharpe 1.25. After full-size GC costs: +0.3%/yr. After micro (MGC) costs: -3.6%/yr.
 - SPY overnight/next-day signals clear costs but net Sharpe is only ~0.2-0.25.
 Conclusion: the math finds real effects, but each is smaller than the cost of trading it.
+
+### Prop firms ranked, zero edge (`scripts/prop_rank.py`, `reports/prop_rank.csv`)
+Same coin-flip model, each firm's 50K rules and list prices (Dec 2026; assumptions noted in the script).
+Best plan was $600 risk at 2:1 for every firm. Expected value per attempt, list price:
+Topstep consistency +$120, Topstep standard +$119, MyFundedFutures Rapid EOD +$51, LucidFlex +$48,
+Take Profit Trader +$6. Only Topstep stays positive if costs double. Topstep wins on price ($49/month,
+and most attempts end inside a month). Apex and Tradeify not modeled: 2026 rule overhauls left
+prices/caps unclear.

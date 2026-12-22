@@ -1,0 +1,6 @@
+firm,rc,rrc,rx,rrx,pass_rate,fees,payout,ev,paid_any,ev_at_10pct_cost,ev_per_fee_dollar,note
+Topstep 50K consistency,600,2.0,600,2.0,0.26999,89.9934,210.4521075,120.45870750000002,0.07183,57.43319875,1.3385282420710856,official help center
+Topstep 50K standard,600,2.0,600,2.0,0.26984,89.96958,208.62187453125,118.65229453125,0.08615,52.50180375000001,1.3188045840744174,official help center
+MyFundedFutures Rapid EOD 50K,600,2.0,600,2.0,0.26411,157.0,207.7002,50.700199999999995,0.05523,-21.96544,0.3229312101910828,eval consistency assumed 50%; 30% applied to payouts
+LucidFlex 50K,600,2.0,600,2.0,0.26991,149.0,197.388613125,48.388613125000006,0.08597,-14.822914999999995,0.3247557927852349,profit-day threshold assumed $150; stops after 5 payouts (then live review)
+Take Profit Trader 50K,600,2.0,600,2.0,0.26374,206.9569,212.88424,5.927340000000015,0.10118,-55.80912000000001,0.028640456056309382,eval consistency/min days assumed; PRO intraday trail ~ EOD for 1 trade/day
