@@ -266,3 +266,12 @@ portfolio at 15% target vol, costs included. Non-crypto markets are fully out of
   portfolio Sharpe 0.90 (2008-2026), 1.17 (2015-2026), 0.98 (2023-2026); ~13-17%/yr at 15% vol;
   worst drawdown 24%; down years 2008, 2011, 2012, 2015 (-20%), 2022.
 - Scale: ~15%/yr means ~$1,500/yr on $10k. Not $100/day without far more capital or dangerous leverage.
+
+## Million-strategy search (`scripts/million.py`, `scripts/million_judge.py`, plan in `reports/million_prereg.md`)
+1,083,600 strategies: 42 base signals, alone or two that must agree, flipped or not, held 1-10 days,
+long/short/both, on 25 markets, costs included. One strategy checked by hand (exact match).
+- 838 passed a 5% false-discovery correction on 2015-2022 (or earlier): 765 of them on BTC/ETH.
+- 341 also had holdout Sharpe > 0.5 and beat buy-and-hold on 2023-2026: 336 on BTC/ETH, 5 on sector ETFs.
+- Nearly all are the same idea: be long BTC/ETH when price is above its averages or rising over 3-120 days
+  (including "RSI(14) above 70 = buy"). That is crypto trend following, which C5 already trades.
+- Decay: survivors' Sharpe 1.65 in training -> 0.46 on holdout; naive top 1,000 by training -> 0.36.
