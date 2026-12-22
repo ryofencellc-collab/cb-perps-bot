@@ -1,0 +1,69 @@
+name: gold-data
+
+# Downloads XAUUSD (spot gold, tracks GC/MGC futures) 1-minute bid candles
+# from Dukascopy, one gzipped CSV per year, onto the gold-data branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/gold-data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gold-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install downloader
+        run: |
+          npm i -g dukascopy-node@latest
+          dukascopy-node --install-browser || true
+      - name: Prepare gold-data branch
+        run: |
+          git config user.name "Dillon Harry"
+          git config user.email "ryofencellc-collab@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gold-data; then
+            git worktree add gd origin/gold-data
+            cd gd && git checkout -B gold-data
+          else
+            git worktree add --detach gd
+            cd gd && git checkout --orphan gold-data && git rm -rfq . || true
+          fi
+      - name: Download per year
+        run: |
+          cd gd
+          mkdir -p gold
+          THIS=$(date -u +%Y)
+          for Y in $(seq 2015 $THIS); do
+            F=gold/xauusd_m1_$Y.csv.gz
+            if [ -f "$F" ] && [ "$Y" != "$THIS" ]; then echo "have $Y"; continue; fi
+            TO="$((Y+1))-01-01"; [ "$Y" = "$THIS" ] && TO=now
+            ok=0
+            for attempt in 1 2 3; do
+              rm -rf dl
+              if dukascopy-node -i xauusd -from $Y-01-01 -to $TO -t m1 -f csv -v \
+                   -dir dl -fn y$Y -bs 8 -bp 800 -r 5 -rp 2000 --rate-limit-retries 8 -s; then
+                ok=1; break
+              fi
+              sleep 30
+            done
+            [ $ok = 1 ] || { echo "FAILED $Y"; continue; }
+            gzip -c dl/y$Y.csv > $F
+            echo "$Y rows: $(zcat $F | wc -l)"
+            git add $F
+            git commit -qm "Gold m1 $Y" || true
+            git push -q origin gold-data || true
+          done
+          ls -la gold
