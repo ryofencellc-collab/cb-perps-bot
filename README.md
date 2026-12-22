@@ -249,3 +249,10 @@ Topstep consistency +$120, Topstep standard +$119, MyFundedFutures Rapid EOD +$5
 Take Profit Trader +$6. Only Topstep stays positive if costs double. Topstep wins on price ($49/month,
 and most attempts end inside a month). Apex and Tradeify not modeled: 2026 rule overhauls left
 prices/caps unclear.
+
+### Fixed-hour bracket entries on gold (`scripts/gold_tilt.py`, `scripts/gold_6pm.py`)
+276 rules (entry hour x direction x stop size x target), one trade a day, picked on 2015-2022.
+Top pick: buy at the 6pm ET reopen, stop = 1x 14-day average daily range, 1R or 2R target, out by 4:55pm.
++0.04R per trade over 12 years, positive 8 of 12 years, max drawdown ~17R. But 76-88% of trades end on the
+time exit, and a plain hold from 6pm to 4:55pm gives nearly the same numbers year by year: it is gold's
+own up-trend (gold roughly tripled 2015-2026), not a timing edge. Down years for gold are down years for it.
