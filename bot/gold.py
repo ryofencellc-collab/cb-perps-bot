@@ -72,6 +72,19 @@ def daily_trend(m1, n=50):
     return sign  # index: session end date
 
 
+def daily_regimes(m1):
+    """Per session-end date, known before the session: 20d realized vol rank and |60d return| rank,
+    each ranked against the prior 252 sessions (0..1)."""
+    et = m1["et"]
+    sess = (et - pd.Timedelta(hours=18)).dt.normalize() + pd.Timedelta(days=1)
+    closes = m1.groupby(sess.to_numpy())["c"].last()
+    lr = np.log(closes).diff()
+    vol = lr.rolling(20).std()
+    tr60 = np.log(closes).diff(60).abs()
+    rank = lambda x: x.rolling(252, min_periods=120).apply(lambda w: (w[:-1] < w[-1]).mean(), raw=True)
+    return pd.DataFrame({"volrank": rank(vol).shift(1), "trendrank": rank(tr60).shift(1)})
+
+
 def session_ids(times, start_min):
     """Session id = ET date of the session start for each bar time."""
     t = pd.DatetimeIndex(times)
@@ -221,6 +234,7 @@ class Lab:
         self._bars = {}
         self._sig = {}
         self.trend = daily_trend(m1)
+        self.regime = daily_regimes(m1)
         # deadline: next 16:55 ET at or after each minute
         etv = self.et
         day = etv.normalize()
@@ -261,6 +275,8 @@ class Lab:
         # trend sign known before the session (indexed by session end date)
         tkey = (pd.DatetimeIndex(res["entry_time"]) - pd.Timedelta(hours=18)).normalize() + pd.Timedelta(days=1)
         res["trend"] = self.trend.reindex(tkey).to_numpy()
+        reg = self.regime.reindex(tkey)
+        res["volrank"] = reg["volrank"].to_numpy(); res["trendrank"] = reg["trendrank"].to_numpy()
         self._sig[key] = res
         return res
 
@@ -282,7 +298,7 @@ class Lab:
             R, ex, oc = _simulate_all(self.mo, self.mh, self.ml, self.mc, ei.astype(np.int64), dl.astype(np.int64),
                                       dd.astype(np.int64), en.astype(float), st.astype(float), float(rr),
                                       float(be_frac))
-        out = s[["session", "entry_time", "dir", "entry", "stop"]].copy()
+        out = s[["session", "entry_time", "dir", "entry", "stop", "volrank", "trendrank"]].copy()
         out["R"] = R; out["outcome"] = oc
         out["risk"] = np.abs(en - st)
         out["exit_time"] = self.et[ex] if n else pd.DatetimeIndex([])

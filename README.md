@@ -206,3 +206,14 @@ fails the pre-registered bar. The best single training variant: -0.08R on holdou
 
 **TopStep 50K, his rules, starting on every day:** at $500 risk per trade, 8.5% pass when starting in
 2015-2025, 50% when starting in 2026. The strategy works in this year's gold market, not in general.
+
+### Regime switches (pre-registered in `reports/gold_regime_prereg.md`)
+Past results barely predict future ones (month-to-month correlation 0.05 on 2015-2022). 21 switches
+(recent performance, volatility rank, trend-strength rank) x 8,640 variants = 185,064 combinations.
+Only "trade when gold's 60-day move is unusually large" helped most variants, and only by ~0.02R.
+Best training combination: t = 3.1, below the ~4.7 that luck alone produces over 59k tries.
+Holdout 2023-2026: top pick -0.04R per trade; top-10 portfolio -0.02R. Both fail.
+
+Closest thing to an edge (exploratory, not a pre-registered pick): his exact rules, but skip any trade
+whose stop is under 0.2% of price. +0.056R per trade on 2015-2022 (302 trades) and +0.053R on 2023-2026
+(334 trades, 3 of 4 years positive, profit factor 1.11). Consistent but tiny: about 2.5R a year.
