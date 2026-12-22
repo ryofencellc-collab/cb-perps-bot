@@ -217,3 +217,14 @@ Holdout 2023-2026: top pick -0.04R per trade; top-10 portfolio -0.02R. Both fail
 Closest thing to an edge (exploratory, not a pre-registered pick): his exact rules, but skip any trade
 whose stop is under 0.2% of price. +0.056R per trade on 2015-2022 (302 trades) and +0.053R on 2023-2026
 (334 trades, 3 of 4 years positive, profit factor 1.11). Consistent but tiny: about 2.5R a year.
+
+## Prop-firm math: zero edge, TopStep 50K (`scripts/prop_math.py`)
+Model: one coin-flip trade a day (win chance = 1/(1+RR), so zero edge), costs 5% of risk, TopStep 50K
+combine and Express Funded rules as published Dec 2026, trader keeps 90% of payouts.
+- Best of 680 sizing plans: risk $600 a day at 2:1 in both stages. Passes 27%, ever paid 8.6%,
+  fees ~$90 per attempt, payouts ~$220 per attempt: **about +$120 per attempt with no edge**.
+- Lumpy: 10 attempts break even half the time; 50 attempts profit 81% of the time (median +$4.6k);
+  100 attempts 92% (median +$10.7k).
+- Still positive at 10% costs, or with a 1-point-lower win rate; negative at 15% costs.
+- Risks not in the model: Topstep can act on "excessive purchases" of combines and on gambling-style
+  sizing ($600 is 30% of the max loss), and it changed payout caps in 2026.
