@@ -182,3 +182,27 @@ python scripts/lab_run.py          # full sweep (research period only)
 python scripts/lab_robust.py       # robustness on the shortlist
 python -m bot.trader               # one paper cycle
 ```
+
+## Gold IFVG study (Reddit "first 15-minute IFVG after 6pm" strategy), Dec 2026
+
+Data: Dukascopy spot gold, 1-minute candles, 2015 to 2026-12-22 (4.24M minutes, `gold-data` branch,
+pulled by `.github/workflows/gold-data.yml`). Engine: `bot/gold.py` (tests in `tests/test_gold.py`).
+Costs on an MGC basis: 0.1 entry slippage + 0.15 commission, +0.2 on stop exits. Plan written first:
+`reports/gold_prereg.md`.
+
+**Replica check.** The coded rules reproduce his December: losses Dec 14, 15, 16 (his $6.4k drawdown),
+then wins Dec 17, 20, 21 (his posted short).
+
+**His exact rules, 3,009 trades over 12 years:** 51% wins, -0.20R per trade after costs, +0.025R before
+costs. Negative in 11 of 12 years. 2026 is the only positive year (+0.12R, 58% wins); Oct-Dec 2026 was
+57 trades at 65% wins, the stretch he has been posting.
+
+**8,640 variations** (session, timeframe, stop type, target, breakeven, window, trend filter, minimum stop
+size): 2% were positive on 2015-2022; best t-stat 1.18, which is noise for this many tries. Helpful
+parts: bigger minimum stop, wick stop, no breakeven. Session and target size barely matter.
+
+**Frankenstein** (best part in every category, picked on 2015-2022): -0.03R per trade on 2023-2026,
+fails the pre-registered bar. The best single training variant: -0.08R on holdout. Not tradeable.
+
+**TopStep 50K, his rules, starting on every day:** at $500 risk per trade, 8.5% pass when starting in
+2015-2025, 50% when starting in 2026. The strategy works in this year's gold market, not in general.
