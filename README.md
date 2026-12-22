@@ -256,3 +256,13 @@ Top pick: buy at the 6pm ET reopen, stop = 1x 14-day average daily range, 1R or 
 +0.04R per trade over 12 years, positive 8 of 12 years, max drawdown ~17R. But 76-88% of trades end on the
 time exit, and a plain hold from 6pm to 4:55pm gives nearly the same numbers year by year: it is gold's
 own up-trend (gold roughly tripled 2015-2026), not a timing edge. Down years for gold are down years for it.
+
+## Trend everywhere: C5's frozen rules on new markets (`scripts/trend_everywhere.py`)
+C5's rules, unchanged, on 14 ETFs (2005+), spot gold (2015+) and 10 coins. Sleeves equal-risk,
+portfolio at 15% target vol, costs included. Non-crypto markets are fully out of sample for these rules.
+- Works best on crypto (sleeve Sharpe 1.4, partly in-sample) and gold (0.73, but gold buy-and-hold was 0.64).
+- Weak on stocks, sectors and bonds (Sharpe 0.1-0.4, below buy-and-hold for stocks).
+- Sleeves barely move together (correlations -0.1 to 0.2, except stocks vs sectors), so the mix helps:
+  portfolio Sharpe 0.90 (2008-2026), 1.17 (2015-2026), 0.98 (2023-2026); ~13-17%/yr at 15% vol;
+  worst drawdown 24%; down years 2008, 2011, 2012, 2015 (-20%), 2022.
+- Scale: ~15%/yr means ~$1,500/yr on $10k. Not $100/day without far more capital or dangerous leverage.
