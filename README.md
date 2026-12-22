@@ -228,3 +228,16 @@ combine and Express Funded rules as published Dec 2026, trader keeps 90% of payo
 - Still positive at 10% costs, or with a 1-point-lower win rate; negative at 15% costs.
 - Risks not in the model: Topstep can act on "excessive purchases" of combines and on gambling-style
   sizing ($600 is 30% of the max loss), and it changed payout caps in 2026.
+
+## Variable screen, "straight math" (`scripts/feature_screen.py`, plan in `reports/feature_prereg.md`)
+1,328 tests of simple variables (time of day, day of week, past returns, volatility, range position,
+moving-average distance, volume, BTC lead, VIX term structure) on 11 coins, gold and SPY.
+- 171 passed a 5% false-discovery test on 2015-2022; 146 kept the same sign on 2023-2026. The
+  patterns are real (mostly short-term snapback, plus gold's time of day).
+- Every strategy built from them loses after costs. Crypto signals are ~7x too small for Coinbase fees
+  (`reports/feature_breakeven.csv`).
+- Strongest single pattern: gold falls in the last hour before the 5pm ET close (t = -9.5 on training,
+  still negative on holdout) and rises at 7pm ET. Worth ~1-2 basis points per hour. Holdout before costs:
+  +5.2%/yr, Sharpe 1.25. After full-size GC costs: +0.3%/yr. After micro (MGC) costs: -3.6%/yr.
+- SPY overnight/next-day signals clear costs but net Sharpe is only ~0.2-0.25.
+Conclusion: the math finds real effects, but each is smaller than the cost of trading it.
