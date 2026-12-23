@@ -275,3 +275,10 @@ long/short/both, on 25 markets, costs included. One strategy checked by hand (ex
 - Nearly all are the same idea: be long BTC/ETH when price is above its averages or rising over 3-120 days
   (including "RSI(14) above 70 = buy"). That is crypto trend following, which C5 already trades.
 - Decay: survivors' Sharpe 1.65 in training -> 0.46 on holdout; naive top 1,000 by training -> 0.36.
+
+### Meta-labeling the gold IFVG (`scripts/gold_metalabel.py`)
+Scored every setup with 15 variables known at entry (direction, time, day, stop size vs price and vs
+daily range, recent moves with/against the trade, distance from the 20-day average, volatility and trend
+ranks, with-trend flag; plus session for the pooled set). Logistic regression and gradient boosting trained
+on 2015-2022; take the top 40% of scores. Holdout AUC 0.49-0.52 (coin flip). The boosting filter looked
+great in training (+0.25R per trade) and lost on 2023-2026 (-0.05 to -0.06R): textbook overfitting.
