@@ -282,3 +282,10 @@ daily range, recent moves with/against the trade, distance from the 20-day avera
 ranks, with-trend flag; plus session for the pooled set). Logistic regression and gradient boosting trained
 on 2015-2022; take the top 40% of scores. Holdout AUC 0.49-0.52 (coin flip). The boosting filter looked
 great in training (+0.25R per trade) and lost on 2023-2026 (-0.05 to -0.06R): textbook overfitting.
+
+### Gold time-of-day with cheap execution (`scripts/gold_hours_exec.py`)
+Short 16:00-16:59 ET + long 19:00-19:59 ET (hours picked on 2015-2022), one full-size GC on TopStep fees
+($4.32 round trip), with realistic fills. Market orders: -$1,719/yr per GC on 2015-2022, +$5,918/yr on
+2023-2026, carried by 2026 alone (+$30,920; 2024 was -$18,222). Limit orders that must be traded through:
+-$287/yr and +$2,769/yr, also 2026-driven. Once you enter at a price you can actually get, the hourly
+pattern mostly disappears: part of it happens in the first minute, before an order can fill.
