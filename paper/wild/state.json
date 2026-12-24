@@ -3,11 +3,11 @@
   "profile": "wild",
   "vol_target": 1.0,
   "started": "2026-12-19T21:57:37.639312+00:00",
-  "last_run": "2026-12-23T20:34:09.464590+00:00",
-  "last_decision_day": "2026-12-23",
+  "last_run": "2026-12-24T01:19:48.344465+00:00",
+  "last_decision_day": "2026-12-24",
   "peak": 10093.296656694098,
-  "day": "2026-12-23",
-  "day_start_equity": 9981.951196072027,
+  "day": "2026-12-24",
+  "day_start_equity": 9983.683553675679,
   "halted": false,
   "legs": {
     "BTC": {
@@ -16,19 +16,19 @@
       "avg": 47784.73
     },
     "ETH": {
-      "cash": 999.6341035108487,
+      "cash": 999.6257989583431,
       "contracts": -1,
       "avg": 1560.5
     },
     "XRP": {
-      "cash": 1004.3723856438602,
+      "cash": 1004.3513479079405,
       "contracts": -1,
       "avg": 0.7679
     },
     "SOL": {
-      "cash": 998.7823860264054,
-      "contracts": 0,
-      "avg": 60.0
+      "cash": 998.3984960264055,
+      "contracts": -1,
+      "avg": 59.06
     },
     "DOGE": {
       "cash": 988.2733055665191,
@@ -41,17 +41,17 @@
       "avg": 0.0
     },
     "XLM": {
-      "cash": 998.8518488289252,
-      "contracts": -1,
-      "avg": 0.114221
+      "cash": 996.4461668818007,
+      "contracts": 0,
+      "avg": 0.114547
     },
     "BCH": {
-      "cash": 999.5664287981748,
+      "cash": 999.5565110083841,
       "contracts": -1,
       "avg": 183.73
     },
     "AVAX": {
-      "cash": 1003.646243453481,
+      "cash": 1003.639904415719,
       "contracts": -2,
       "avg": 5.749
     },
@@ -63,94 +63,94 @@
   },
   "last_plan": {
     "BTC": {
-      "signal": -0.0874,
-      "vol": 0.8024,
-      "price": 47784.73,
-      "current": -1,
-      "target": 0,
-      "trade": true,
-      "signal_day": "2026-12-22"
-    },
-    "ETH": {
-      "signal": -0.0641,
-      "vol": 0.8334,
-      "price": 1536.59,
-      "current": -1,
-      "target": -1,
-      "trade": false,
-      "signal_day": "2026-12-22"
-    },
-    "XRP": {
-      "signal": -0.1276,
-      "vol": 0.7407,
-      "price": 0.7747,
-      "current": -1,
-      "target": -1,
-      "trade": false,
-      "signal_day": "2026-12-22"
-    },
-    "SOL": {
-      "signal": -0.0787,
-      "vol": 0.8436,
-      "price": 60.0,
-      "current": -1,
-      "target": 0,
-      "trade": true,
-      "signal_day": "2026-12-22"
-    },
-    "DOGE": {
-      "signal": -0.0645,
-      "vol": 0.8831,
-      "price": 0.05086,
-      "current": -1,
-      "target": 0,
-      "trade": true,
-      "signal_day": "2026-12-22"
-    },
-    "LINK": {
-      "signal": -0.0332,
-      "vol": 0.8002,
-      "price": 7.845,
+      "signal": -0.1211,
+      "vol": 0.7874,
+      "price": 47120.88,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-22"
+      "signal_day": "2026-12-23"
+    },
+    "ETH": {
+      "signal": -0.0663,
+      "vol": 0.8099,
+      "price": 1528.06,
+      "current": -1,
+      "target": -1,
+      "trade": false,
+      "signal_day": "2026-12-23"
+    },
+    "XRP": {
+      "signal": -0.1262,
+      "vol": 0.7125,
+      "price": 0.7742,
+      "current": -1,
+      "target": -1,
+      "trade": false,
+      "signal_day": "2026-12-23"
+    },
+    "SOL": {
+      "signal": -0.115,
+      "vol": 0.8153,
+      "price": 59.06,
+      "current": 0,
+      "target": -1,
+      "trade": true,
+      "signal_day": "2026-12-23"
+    },
+    "DOGE": {
+      "signal": -0.0662,
+      "vol": 0.865,
+      "price": 0.04966,
+      "current": 0,
+      "target": 0,
+      "trade": false,
+      "signal_day": "2026-12-23"
+    },
+    "LINK": {
+      "signal": -0.0398,
+      "vol": 0.7813,
+      "price": 7.727,
+      "current": 0,
+      "target": 0,
+      "trade": false,
+      "signal_day": "2026-12-23"
     },
     "XLM": {
-      "signal": -0.1751,
-      "vol": 0.7894,
-      "price": 0.114951,
+      "signal": -0.1382,
+      "vol": 0.7725,
+      "price": 0.114547,
       "current": -1,
-      "target": -1,
-      "trade": false,
-      "signal_day": "2026-12-22"
+      "target": 0,
+      "trade": true,
+      "signal_day": "2026-12-23"
     },
     "BCH": {
-      "signal": -0.1167,
-      "vol": 0.8343,
-      "price": 183.34,
+      "signal": -0.1156,
+      "vol": 0.8145,
+      "price": 182.49,
       "current": -1,
       "target": -1,
       "trade": false,
-      "signal_day": "2026-12-22"
+      "signal_day": "2026-12-23"
     },
     "AVAX": {
-      "signal": -0.0919,
-      "vol": 0.7723,
-      "price": 5.807,
+      "signal": -0.0895,
+      "vol": 0.7542,
+      "price": 5.832,
       "current": -2,
       "target": -2,
       "trade": false,
-      "signal_day": "2026-12-22"
+      "signal_day": "2026-12-23"
     },
     "LTC": {
-      "signal": -0.0089,
-      "vol": 0.8358,
-      "price": 42.178,
+      "signal": -0.0112,
+      "vol": 0.8237,
+      "price": 42.144,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-22"
+      "signal_day": "2026-12-23"
     }
   }
 }
