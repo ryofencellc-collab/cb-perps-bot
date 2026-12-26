@@ -388,3 +388,8 @@ Run once each, `scripts/gold_reasons.py`, results in `reports/gold_reasons.csv`.
 2. News follow-through at 8:30 / 14:00 ET: failed (negative 2023-26).
 3. 60-day trend, long/short on daily closes: passed. Positive both periods, 9 of 12 years, 2026 +$5,695 per MGC
    while buy-and-hold lost. But worst drawdown on 1 MGC was $11,485, and 2015-22 was weak (+$3,600 over 8 years).
+
+## Last 60 days dissected (Oct 16 - Dec 24 2026), `scripts/gold_60d_dissect.py`, `scripts/gold_60d_clues.py`
+Gold fell 4174 -> 3636 in 22 swings of 2%+ (11 down, 11 up). 19 variables measured before each hour's next-4h move: none had a link above 0.06.
+Clues tested in real time: RSI extremes (made $1,696/MGC in the 60 days, lost in 12 of 12 years); 10-11am ET with trend ($3,280 in the 60 days, positive 2 of 12 years).
+Learn-on-60-days, trade-the-next-60, repeated 60 times since 2015: next window positive 9 of 60, -0.45 pts/trade.
