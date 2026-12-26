@@ -324,3 +324,13 @@ BTC funding rates (2019+), crypto Fear & Greed (2018+). Each shifted by its publ
   high BTC funding (crowded longs) -> lower next-month BTC returns. None strong enough alone.
 - A macro timing signal for SPY beat buy-and-hold in 1994-2012 (Sharpe 0.92 vs 0.47, it dodged 2000-02 and
   2008) and lagged it in 2013-2026, exactly like the 200-day rule. It adds nothing beyond the 200-day rule.
+
+### Fakeout test (`scripts/gold_fakeout.py`)
+Is the first IFVG of the session a stop-hunt fake and the next one real? Gold sessions have 4.25 setups on
+average (94% have 2+); the first trade stops out 49% of the time. Policies: first only, second only, second
+chance after a stop-out, up to 2/3/all per day, and fading the first trade after it stops out.
+- His exact rules: every policy loses every year 2015-2024; more trades per day = bigger losses
+  (first -0.20R/day, all setups -0.40R/day). Fading the failed first trade: -0.11R/day.
+- Skipping stops under 0.2% of price: all policies near flat on 2015-2022 (-0.02 to -0.05R/day) and positive
+  on 2023-2026 (gold's rally). Second-only did worse than first-only on 2023-2026. No sign the first setup
+  is a fake or that the move after a stop-out is more reliable.
