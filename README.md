@@ -381,3 +381,10 @@ Six setups traders post for gold, coded as described and run on 2015-2026 spot g
 Asian range breakout at London, Judas swing (Asian sweep reversal), NY opening range (15/30/60m from 08:20 ET), the 8PM range breakout, ICT Silver Bullet (10-11 ET sweep + FVG), prior-day high/low sweep.
 Best: Asian range breakout, stop at the other side, 2R: +0.009R per trade, 7 of 12 years positive (break-even). All others negative; Judas swing -0.37R, 8PM -0.21R (0 of 12 years).
 Tweaks (`scripts/gold_trader_setups_tweak.py`): 55 filters (range size, side, weekday). 1 passed both periods (ARB wide range: +0.07R train, +0.002R holdout) - what chance alone gives.
+
+## Three ideas with a reason first (Dec 26, pre-registered in reports/gold_reasons_prereg.md)
+Run once each, `scripts/gold_reasons.py`, results in `reports/gold_reasons.csv`.
+1. London fix fade: failed (PM fix 0 of 12 years positive; AM fix negative 2015-22).
+2. News follow-through at 8:30 / 14:00 ET: failed (negative 2023-26).
+3. 60-day trend, long/short on daily closes: passed. Positive both periods, 9 of 12 years, 2026 +$5,695 per MGC
+   while buy-and-hold lost. But worst drawdown on 1 MGC was $11,485, and 2015-22 was weak (+$3,600 over 8 years).
