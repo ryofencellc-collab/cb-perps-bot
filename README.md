@@ -342,3 +342,13 @@ evening entries + stop >= 0.19% of price + stop >= 0.15x the 14-day range. 759 t
 +0.134R per trade after costs, 11 of 12 years positive, max drawdown 11.5R, longs and shorts equal.
 Nudging every threshold: 65% of nearby settings positive in both periods; nearly all with the stop >= 0.19%
 condition. Frozen for a forward test in reports/gold_gate_frozen.md.
+
+### Out-of-market test: frozen gold gates on BTC/ETH (`scripts/crypto_gates.py`)
+Coinbase 5-minute candles 2017-2026, same IFVG rules and ET sessions, gates transferred as crypto-training
+top-third cutoffs, nothing re-optimized, Coinbase perp costs (0.13%/side).
+- Gates cut losses a lot versus all setups (BTC A: -0.80R -> -0.24R per trade) but every gated set loses
+  after costs, 0-2 positive years of 10.
+- Before costs: BTC A -0.02R, BTC B +0.02R, ETH A +0.06R, ETH B -0.00R: about zero. Fees cost 0.11-0.22R
+  per trade because crypto stops are 1-2.5% and fees 0.26% round trip.
+- The gold families do not transfer to crypto. Either they are specific to gold's sessions and futures
+  market, or part of their gold result is luck; the forward test decides.
