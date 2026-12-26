@@ -300,3 +300,15 @@ pattern mostly disappears: part of it happens in the first minute, before an ord
 - What each year's top 100 share (hindsight): the year's market direction. Long-only in up years, short in
   down years (2000-02, 2008, 2022; crypto 2018, 2022, 2026). Picking the winner in advance = calling the
   market's direction, which slow multi-market trend following does more robustly.
+
+## Dissecting market direction (`scripts/direction.py`, `scripts/direction_top5.py`)
+41 variables for SPY (trend, volatility, VIX and its term structure, sector breadth, risk-appetite ratios,
+bonds, T-bill rate, gold, bitcoin, month, election cycle) and 31 for BTC (trend, alt breadth, ETH/BTC,
+stocks, VIX, gold, bonds, rates, halving cycle, month, weekday), predicting the next week / month / 3 months.
+Train 1994-2012 (crypto 2017-2022), holdout 2013-2026 (2023-2026).
+- 256 tests, 0 survive a 5% false-discovery correction.
+- Strongest consistent links: SPY next week after a sharp drop (low RSI(2), down 5 days) or with VIX high vs its
+  past year tends to be up (buy-the-dip / fear effect), small: rank correlations -0.04 to -0.10 and +0.08 to +0.11.
+- Trend variables (200-day average, momentum) do not predict SPY's next 1-3 months. Their value in trend
+  following comes from sitting out crashes, not forecasting returns.
+- Timing with the top 5 training variables lost to buy-and-hold and to the 200-day rule in every case on holdout.
