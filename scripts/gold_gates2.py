@@ -27,7 +27,7 @@ SPLIT = np.datetime64("2023-01-01")
 STOPS = {0: "body", 1: "wick", 2: "gap edge"}
 
 
-def build(lab, tf, stop, atr, prev_hi, prev_lo, macro):
+def build(lab, tf, stop, atr, prev_hi, prev_lo, macro, step=1):
     B = lab.bars(tf)
     rows = []
     for sname, smin in G.SESSIONS.items():
@@ -40,7 +40,9 @@ def build(lab, tf, stop, atr, prev_hi, prev_lo, macro):
         skey = (et - pd.Timedelta(hours=18)).normalize()
         a = atr.reindex(skey).to_numpy()
         px = lab.mc[ei - 1]
-        f = pd.DataFrame({"R": tr["R"].to_numpy(), "dir": d, "time": et})
+        f = pd.DataFrame({"R": tr["R"].to_numpy(), "dir": d, "time": et, "risk": tr["risk"].to_numpy(),
+                          "entry": tr["entry"].to_numpy(), "outcome": tr["outcome"].to_numpy(),
+                          "exit_time": pd.DatetimeIndex(tr["exit_time"])})
         f["session"] = sname
         f["hour"] = et.hour + et.minute / 60
         _, mins = gold.session_ids(B["t"][b], smin)
@@ -63,8 +65,8 @@ def build(lab, tf, stop, atr, prev_hi, prev_lo, macro):
         f["room_to_prior_extreme"] = np.where(d == 1, ph - px, px - pl) / a
         c = lab.mc
         for name, m in (("r1h_with", 60), ("r4h_with", 240), ("r1d_with", 1380), ("r5d_with", 6900)):
-            f[name] = d * (px - c[np.maximum(ei - 1 - m, 0)]) / a
-        ma20 = pd.Series(c).rolling(1380 * 20, min_periods=1380 * 5).mean().to_numpy()
+            f[name] = d * (px - c[np.maximum(ei - 1 - m // step, 0)]) / a
+        ma20 = pd.Series(c).rolling(1380 * 20 // step, min_periods=1380 * 5 // step).mean().to_numpy()
         f["dist_ma20_with"] = d * (px - ma20[ei - 1]) / a
         f["with_trend"] = (np.sign(px - ma20[ei - 1]) == d).astype(int)
         # reopen gap: first price of the 18:00 session vs the last price before it
@@ -133,7 +135,7 @@ def main():
         for st in STOPS:
             F = build(lab, tf, st, atr, prev_hi, prev_lo, macro)
             trm = np.asarray(pd.DatetimeIndex(F.time).values < SPLIT)
-            feats = [c for c in F.columns if c not in ("R", "dir", "time")]
+            feats = [c for c in F.columns if c not in ("R", "dir", "time", "risk", "entry", "outcome", "exit_time")]
             conds, names, var = [], [], []
             for vi, col in enumerate(feats):
                 x = F[col]
