@@ -37,6 +37,7 @@ def load_m1(data_dir=DATA_DIR):
     out = pd.DataFrame({
         "o": df["open"].to_numpy(float), "h": df["high"].to_numpy(float),
         "l": df["low"].to_numpy(float), "c": df["close"].to_numpy(float),
+        "v": df["volume"].to_numpy(float) if "volume" in df else np.zeros(len(df)),
     })
     out["utc"] = ts.to_numpy()
     out["et"] = loc.dt.tz_localize(None).to_numpy()  # naive ET wall clock
@@ -57,9 +58,10 @@ def make_bars(m1, tf):
     bh = np.maximum.reduceat(h, starts)
     bl = np.minimum.reduceat(l, starts)
     bt = key.to_numpy()[starts]
+    bv = np.add.reduceat(m1["v"].to_numpy(), starts) if "v" in m1 else np.zeros(len(starts))
     tr = np.maximum(bh - bl, np.maximum(np.abs(bh - np.r_[bc[0], bc[:-1]]), np.abs(bl - np.r_[bc[0], bc[:-1]])))
     atr = pd.Series(tr).rolling(14, min_periods=5).mean().to_numpy()
-    return {"t": bt, "o": bo, "h": bh, "l": bl, "c": bc, "s": starts, "e": ends, "atr": atr}
+    return {"t": bt, "o": bo, "h": bh, "l": bl, "c": bc, "s": starts, "e": ends, "atr": atr, "v": bv}
 
 
 def daily_trend(m1, n=50):
