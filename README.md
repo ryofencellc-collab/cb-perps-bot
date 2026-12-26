@@ -312,3 +312,15 @@ Train 1994-2012 (crypto 2017-2022), holdout 2013-2026 (2023-2026).
 - Trend variables (200-day average, momentum) do not predict SPY's next 1-3 months. Their value in trend
   following comes from sitting out crashes, not forecasting returns.
 - Timing with the top 5 training variables lost to buy-and-hold and to the 200-day rule in every case on holdout.
+
+### Non-price data vs direction (`scripts/fetch_macro.py`, `scripts/direction_macro.py`)
+Fetched via GitHub Actions: 19 FRED series (yield curve, Baa/Aaa credit spreads, NFCI/ANFCI, St. Louis stress,
+jobless claims, real-time Sahm rule, unemployment, fed funds, 10y yield, real yield, inflation expectations,
+dollar, Fed balance sheet, M2, consumer sentiment), Shiller CAPE (extended past Sep 2023 with price), Deribit
+BTC funding rates (2019+), crypto Fear & Greed (2018+). Each shifted by its publication lag.
+- 155 tests (SPY 1/3/12 months, BTC 1/3 months): 1 survives (BTC next month higher when jobless claims are
+  well above their 1-year low; holdout same sign), but as a timing rule it sat in cash all of 2023-2026.
+- Consistent but weak: expensive stocks (high CAPE) and high inflation expectations -> lower returns;
+  high BTC funding (crowded longs) -> lower next-month BTC returns. None strong enough alone.
+- A macro timing signal for SPY beat buy-and-hold in 1994-2012 (Sharpe 0.92 vs 0.47, it dodged 2000-02 and
+  2008) and lagged it in 2013-2026, exactly like the 200-day rule. It adds nothing beyond the 200-day rule.

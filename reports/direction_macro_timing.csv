@@ -1,0 +1,31 @@
+,,ann_return,sharpe,time_in_market,periods,market,horizon,picked_by,vars
+macro signal,train,0.0944741440851165,0.9211231951944862,0.5146443514644351,239.0,SPY,1 month,top 5 training,"inflation_expectations_5y, cape_valuation, unemployment_change_1y, fed_funds_change_1y, ten_year_change_3m"
+macro signal,hold,0.08957072763097004,0.6862421231853423,0.5868263473053892,167.0,SPY,1 month,top 5 training,"inflation_expectations_5y, cape_valuation, unemployment_change_1y, fed_funds_change_1y, ten_year_change_3m"
+200-day rule,train,0.09057565321810976,0.8576880565239604,0.702928870292887,239.0,SPY,1 month,top 5 training,"inflation_expectations_5y, cape_valuation, unemployment_change_1y, fed_funds_change_1y, ten_year_change_3m"
+200-day rule,hold,0.09855172093075004,0.6926913966593213,0.8622754491017964,167.0,SPY,1 month,top 5 training,"inflation_expectations_5y, cape_valuation, unemployment_change_1y, fed_funds_change_1y, ten_year_change_3m"
+buy and hold,train,0.07875337711502758,0.46894951517995376,1.0,239.0,SPY,1 month,top 5 training,"inflation_expectations_5y, cape_valuation, unemployment_change_1y, fed_funds_change_1y, ten_year_change_3m"
+buy and hold,hold,0.12924179834696115,0.8236621108028417,1.0,167.0,SPY,1 month,top 5 training,"inflation_expectations_5y, cape_valuation, unemployment_change_1y, fed_funds_change_1y, ten_year_change_3m"
+macro signal,train,0.08521464110912735,1.0632453170590022,0.55,80.0,SPY,3 months,top 5 training,"inflation_expectations_5y, yield_curve_change_3m, cape_valuation, unemployment_change_1y, fed_funds_change_1y"
+macro signal,hold,0.06693899981210163,0.5728385747426036,0.6,55.0,SPY,3 months,top 5 training,"inflation_expectations_5y, yield_curve_change_3m, cape_valuation, unemployment_change_1y, fed_funds_change_1y"
+200-day rule,train,0.0996045220150878,0.9459364348834354,0.7,80.0,SPY,3 months,top 5 training,"inflation_expectations_5y, yield_curve_change_3m, cape_valuation, unemployment_change_1y, fed_funds_change_1y"
+200-day rule,hold,0.11755923480816458,0.9526688813092827,0.8909090909090909,55.0,SPY,3 months,top 5 training,"inflation_expectations_5y, yield_curve_change_3m, cape_valuation, unemployment_change_1y, fed_funds_change_1y"
+buy and hold,train,0.07971562189489752,0.5245123719685879,1.0,80.0,SPY,3 months,top 5 training,"inflation_expectations_5y, yield_curve_change_3m, cape_valuation, unemployment_change_1y, fed_funds_change_1y"
+buy and hold,hold,0.13490377958926247,1.0124363671862313,1.0,55.0,SPY,3 months,top 5 training,"inflation_expectations_5y, yield_curve_change_3m, cape_valuation, unemployment_change_1y, fed_funds_change_1y"
+macro signal,train,0.09917009415160276,0.8341704691382053,0.65,20.0,SPY,12 months,top 5 training,"cape_valuation, inflation_expectations_5y, credit_spread_baa, cape_vs_its_10y_history, unemployment_change_1y"
+macro signal,hold,0.05071563799746806,0.44768024618881214,0.3076923076923077,13.0,SPY,12 months,top 5 training,"cape_valuation, inflation_expectations_5y, credit_spread_baa, cape_vs_its_10y_history, unemployment_change_1y"
+200-day rule,train,0.09128451600083316,0.8350925476610439,0.7,20.0,SPY,12 months,top 5 training,"cape_valuation, inflation_expectations_5y, credit_spread_baa, cape_vs_its_10y_history, unemployment_change_1y"
+200-day rule,hold,0.11853079598443707,1.0571010791387758,0.9230769230769231,13.0,SPY,12 months,top 5 training,"cape_valuation, inflation_expectations_5y, credit_spread_baa, cape_vs_its_10y_history, unemployment_change_1y"
+buy and hold,train,0.07971562189489752,0.37909911848750366,1.0,20.0,SPY,12 months,top 5 training,"cape_valuation, inflation_expectations_5y, credit_spread_baa, cape_vs_its_10y_history, unemployment_change_1y"
+buy and hold,hold,0.1339679632410033,1.27371741542194,1.0,13.0,SPY,12 months,top 5 training,"cape_valuation, inflation_expectations_5y, credit_spread_baa, cape_vs_its_10y_history, unemployment_change_1y"
+macro signal,train,0.24629308618581883,0.8639615942301868,0.12162162162162163,74.0,BTC,1 month,survivors,jobless_claims_vs_1y_low
+macro signal,hold,0.04415737454722834,0.0,0.0,47.0,BTC,1 month,survivors,jobless_claims_vs_1y_low
+200-day rule,train,0.32910107959665647,0.438866824036465,0.4594594594594595,74.0,BTC,1 month,survivors,jobless_claims_vs_1y_low
+200-day rule,hold,0.19720589261972346,0.3906432806179841,0.6170212765957447,47.0,BTC,1 month,survivors,jobless_claims_vs_1y_low
+buy and hold,train,0.5309677079657988,0.5879332914670565,1.0,74.0,BTC,1 month,survivors,jobless_claims_vs_1y_low
+buy and hold,hold,0.2704621908660077,0.4682457598642217,1.0,47.0,BTC,1 month,survivors,jobless_claims_vs_1y_low
+macro signal,train,0.8082781951336567,0.9774749714074824,0.44,25.0,BTC,3 months,top 5 training,"cape_valuation, credit_spread_aaa, jobless_claims_vs_1y_low, credit_spread_baa, dollar_change_3m"
+macro signal,hold,0.06422278080931777,0.37978989893369086,0.13333333333333333,15.0,BTC,3 months,top 5 training,"cape_valuation, credit_spread_aaa, jobless_claims_vs_1y_low, credit_spread_baa, dollar_change_3m"
+200-day rule,train,0.30823798790030404,0.32733862022084986,0.44,25.0,BTC,3 months,top 5 training,"cape_valuation, credit_spread_aaa, jobless_claims_vs_1y_low, credit_spread_baa, dollar_change_3m"
+200-day rule,hold,0.23097896735306592,0.8214388649416677,0.6,15.0,BTC,3 months,top 5 training,"cape_valuation, credit_spread_aaa, jobless_claims_vs_1y_low, credit_spread_baa, dollar_change_3m"
+buy and hold,train,0.5491450403339141,0.4946683760945713,1.0,25.0,BTC,3 months,top 5 training,"cape_valuation, credit_spread_aaa, jobless_claims_vs_1y_low, credit_spread_baa, dollar_change_3m"
+buy and hold,hold,0.3087434082114138,0.6993103355894927,1.0,15.0,BTC,3 months,top 5 training,"cape_valuation, credit_spread_aaa, jobless_claims_vs_1y_low, credit_spread_baa, dollar_change_3m"
