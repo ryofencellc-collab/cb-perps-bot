@@ -1,0 +1,38 @@
+name: futures-data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 22 * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/futures-data.yml", "scripts/fetch_futures_yahoo.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python scripts/fetch_futures_yahoo.py
+      - name: Save to futures-data branch (keeps history by date)
+        run: |
+          git config user.name "Dillon Harry"
+          git config user.email "ryofencellc-collab@users.noreply.github.com"
+          D=$(date -u +%F)
+          cp -r fut /tmp/fut
+          if git ls-remote --exit-code --heads origin futures-data; then
+            git fetch -q origin futures-data && git checkout -q -B futures-data origin/futures-data
+          else
+            git checkout -q --orphan futures-data && git rm -rfq . || true
+          fi
+          mkdir -p fut/$D && cp /tmp/fut/*.csv fut/$D/
+          git add fut && git commit -qm "Gold futures bars $D" || exit 0
+          git push -q origin futures-data
