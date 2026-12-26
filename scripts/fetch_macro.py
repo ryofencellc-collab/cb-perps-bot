@@ -53,6 +53,19 @@ def main():
     if rows:
         pd.DataFrame(rows)[["timestamp", "fundingRate"]].to_csv(os.path.join(OUT, "bitmex_funding.csv"), index=False)
         status["bitmex_funding"] = len(rows)
+    if not rows:   # BitMEX blocked: Deribit BTC-PERPETUAL hourly funding, paged by 30 days
+        import datetime as dt
+        t = int(dt.datetime(2018, 9, 1).timestamp() * 1000); end = int(time.time() * 1000)
+        out = []
+        while t < end:
+            b = get("https://www.deribit.com/api/v2/public/get_funding_rate_history?instrument_name=BTC-PERPETUAL"
+                    f"&start_timestamp={t}&end_timestamp={min(t + 30*86400000, end)}")
+            if not b:
+                break
+            out += json.loads(b).get("result", []); t += 30 * 86400000; time.sleep(0.3)
+        if out:
+            pd.DataFrame(out)[["timestamp", "interest_8h"]].to_csv(os.path.join(OUT, "deribit_funding.csv"), index=False)
+            status["deribit_funding"] = len(out)
     b = get("https://api.alternative.me/fng/?limit=0&format=json")
     if b:
         d = json.loads(b)["data"]
