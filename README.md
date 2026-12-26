@@ -334,3 +334,11 @@ chance after a stop-out, up to 2/3/all per day, and fading the first trade after
 - Skipping stops under 0.2% of price: all policies near flat on 2015-2022 (-0.02 to -0.05R/day) and positive
   on 2023-2026 (gold's rally). Second-only did worse than first-only on 2023-2026. No sign the first setup
   is a fake or that the move after a stop-out is more reliable.
+
+### Gates (`scripts/gold_gates.py`) -> first lead that survives the correction
+13,642 two- and three-condition gates on 14,878 gold IFVG setups (both directions required). 19 survived a 5%
+false-discovery correction on 2015-2022; as a group they averaged ~0 on 2023-2026, but one family held:
+evening entries + stop >= 0.19% of price + stop >= 0.15x the 14-day range. 759 trades 2015-2026, 59% wins,
++0.134R per trade after costs, 11 of 12 years positive, max drawdown 11.5R, longs and shorts equal.
+Nudging every threshold: 65% of nearby settings positive in both periods; nearly all with the stop >= 0.19%
+condition. Frozen for a forward test in reports/gold_gate_frozen.md.
