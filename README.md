@@ -367,3 +367,11 @@ trade them next month; or keep them until they lose a month ("ride"). 36 variant
 (-0.03R to -0.16R per trade, median -0.085R). Shorter memory was worse (3 months ~-0.12R, 12 months ~-0.06R),
 better than taking every setup (-0.11R to -0.18R) but never positive. What worked last quarter in gold
 setups does not keep working next month.
+
+### Micro gold futures vs spot (`scripts/gold_futures_check.py`)
+Yahoo MGC=F 5-minute bars (Oct 15 - Dec 24 2026) vs Dukascopy spot at the same resolution. Basis $2-25.
+15-minute returns correlate 0.990. IFVG setups: 95% same direction, 88% same direction and entry within 15 min,
+matching trades end the same way 96% of the time. Volume correlates only 0.73 (exchange vs broker tick volume).
+Family A picks nearly the same trades (26 of 28-29); family B overlaps less (27 of 34-41) because it uses volume.
+Spot is a good stand-in for MGC; family B needs real futures volume history to confirm. A daily job now archives
+Yahoo MGC/GC bars so futures history builds up going forward.
