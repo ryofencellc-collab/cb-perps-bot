@@ -375,3 +375,9 @@ matching trades end the same way 96% of the time. Volume correlates only 0.73 (e
 Family A picks nearly the same trades (26 of 28-29); family B overlaps less (27 of 34-41) because it uses volume.
 Spot is a good stand-in for MGC; family B needs real futures volume history to confirm. A daily job now archives
 Yahoo MGC/GC bars so futures history builds up going forward.
+
+## Popular gold-trader setups (Dec 26)
+Six setups traders post for gold, coded as described and run on 2015-2026 spot gold with MGC costs (`scripts/gold_trader_setups.py`):
+Asian range breakout at London, Judas swing (Asian sweep reversal), NY opening range (15/30/60m from 08:20 ET), the 8PM range breakout, ICT Silver Bullet (10-11 ET sweep + FVG), prior-day high/low sweep.
+Best: Asian range breakout, stop at the other side, 2R: +0.009R per trade, 7 of 12 years positive (break-even). All others negative; Judas swing -0.37R, 8PM -0.21R (0 of 12 years).
+Tweaks (`scripts/gold_trader_setups_tweak.py`): 55 filters (range size, side, weekday). 1 passed both periods (ARB wide range: +0.07R train, +0.002R holdout) - what chance alone gives.
