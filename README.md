@@ -289,3 +289,14 @@ Short 16:00-16:59 ET + long 19:00-19:59 ET (hours picked on 2015-2022), one full
 2023-2026, carried by 2026 alone (+$30,920; 2024 was -$18,222). Limit orders that must be traded through:
 -$287/yr and +$2,769/yr, also 2026-driven. Once you enter at a price you can actually get, the hourly
 pattern mostly disappears: part of it happens in the first minute, before an order can fill.
+
+## Ride the money printer: strategy rotation (`scripts/rotation.py`)
+~30k active strategies per market (million-search grammar), 10 coins + 15 ETFs, stocks back to 1993.
+- Winners barely keep winning: rank correlation year-to-next-year 0.03 (crypto), 0.10 (stocks).
+- Trade last year's top 10 next year: crypto -14.9%/yr on average (random strategies -2.6%): crypto winners
+  tend to reverse. Stocks +1.2%/yr (random -0.3%), beat random in 59% of market-years; buy-and-hold +9.8%.
+- Ride the best until its last 3 months turn negative: crypto +2.4%/yr (Sharpe -0.04), stocks +1.3%/yr
+  (Sharpe 0.12), vs buy-and-hold 41% / 9%. Median ride: 3 months.
+- What each year's top 100 share (hindsight): the year's market direction. Long-only in up years, short in
+  down years (2000-02, 2008, 2022; crypto 2018, 2022, 2026). Picking the winner in advance = calling the
+  market's direction, which slow multi-market trend following does more robustly.
