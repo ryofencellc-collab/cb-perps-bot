@@ -1,0 +1,52 @@
+name: crypto-5m
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/crypto5m.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      max-parallel: 2
+      matrix:
+        product: [BTC-USD, ETH-USD]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - name: Download
+        run: |
+          for Y in $(seq 2017 $(date -u +%Y)); do python scripts/fetch_crypto5m.py ${{ matrix.product }} $Y; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c5m-${{ matrix.product }}
+          path: c5m/
+  commit:
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Commit to crypto-5m branch
+        run: |
+          git config user.name "Dillon Harry"
+          git config user.email "ryofencellc-collab@users.noreply.github.com"
+          mkdir -p /tmp/c5m && find dl -name '*.csv.gz' -exec cp {} /tmp/c5m/ \;
+          git checkout --orphan crypto-5m
+          git rm -rfq . || true
+          mkdir -p c5m && cp /tmp/c5m/* c5m/
+          git add c5m && git commit -qm "Coinbase 5-minute candles BTC/ETH"
+          git push -f -q origin crypto-5m
