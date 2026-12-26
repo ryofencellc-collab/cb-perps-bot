@@ -360,3 +360,10 @@ Each year 2018-2026, cutoffs and the 75k-gate search use only earlier years; sel
 - So the gate METHOD, run as it would be in real time, did not produce an edge. Families A and B were
   picked from the 2015-2022 survivors partly BECAUSE they held up on 2023-2026 (the survivors as a group
   averaged ~0 there), so their 2023-2026 result is not a clean test. Only forward data can confirm them.
+
+### Adaptive gates, short memory (`scripts/gold_adaptive.py`)
+Each month 2016-2026: pick the top 1/5/10 gates using only the last 3/6/12 months of gold setups (both sides),
+trade them next month; or keep them until they lose a month ("ride"). 36 variants: all negative
+(-0.03R to -0.16R per trade, median -0.085R). Shorter memory was worse (3 months ~-0.12R, 12 months ~-0.06R),
+better than taking every setup (-0.11R to -0.18R) but never positive. What worked last quarter in gold
+setups does not keep working next month.
