@@ -20,8 +20,8 @@ STOP_SLIP = 0.20
 TICK = 0.10
 
 
-def load_m1(data_dir=DATA_DIR):
-    files = sorted(glob.glob(os.path.join(data_dir, "xauusd_m1_*.csv.gz")))
+def load_m1(data_dir=DATA_DIR, pattern="xauusd_m1_*.csv.gz"):
+    files = sorted(glob.glob(os.path.join(data_dir, pattern)))
     if not files:
         raise FileNotFoundError(f"no gold files in {data_dir}")
     parts = []

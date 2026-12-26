@@ -352,3 +352,11 @@ top-third cutoffs, nothing re-optimized, Coinbase perp costs (0.13%/side).
   per trade because crypto stops are 1-2.5% and fees 0.26% round trip.
 - The gold families do not transfer to crypto. Either they are specific to gold's sessions and futures
   market, or part of their gold result is luck; the forward test decides.
+
+### Walk-forward gate selection on gold (`scripts/gold_gates_wf.py`)
+Each year 2018-2026, cutoffs and the 75k-gate search use only earlier years; selected gates trade that year.
+- Strict rule (gates passing the correction): no survivors in any year until 2026 (63 trades, +0.10R).
+- Loose rule (top 10 by t-stat): 3,697 trades, -0.032R per trade, positive 2 of 9 years.
+- So the gate METHOD, run as it would be in real time, did not produce an edge. Families A and B were
+  picked from the 2015-2022 survivors partly BECAUSE they held up on 2023-2026 (the survivors as a group
+  averaged ~0 there), so their 2023-2026 result is not a clean test. Only forward data can confirm them.
