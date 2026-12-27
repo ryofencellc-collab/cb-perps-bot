@@ -1,0 +1,41 @@
+== GLD: 2005-11-16 to 2026-12-24 (5309 days)
+  hold gold                ROI   9.8%  per-risk +0.50  worst drop -46%
+  rule 2x                  ROI  12.8%  per-risk +0.64  worst drop -43%
+  rule 1x                  ROI   8.3%  per-risk +0.54  worst drop -28%
+  long/short               ROI  11.0%  per-risk +0.52  worst drop -42%
+  trend only (1x or cash)  ROI   8.4%  per-risk +0.53  worst drop -29%
+  sizing only              ROI  13.3%  per-risk +0.55  worst drop -67%
+  cash                     ROI   1.9%
+  timing test rule 2x: beats 99.5% of random dates (real +0.66, random +0.40)
+  timing test rule 1x: beats 93.3% of random dates (real +0.55, random +0.42)
+  timing test long/short: beats 99.7% of random dates (real +0.57, random +0.15)
+  random settings beating hold per unit of risk: 96% (middle +0.57, hold +0.50)
+  extra beyond holding, rule 2x: +4.3%/yr, t 1.86, gold share 0.83
+  extra beyond holding, rule 1x: +1.5%/yr, t 1.09, gold share 0.60
+  extra beyond holding, long/short: +6.7%/yr, t 1.60, gold share 0.45
+== Daily gold 1975-2004, untouched: 1975-12-18 to 2004-11-17 (7524 days)
+  hold gold                ROI   4.0%  per-risk -0.05  worst drop -70%
+  rule 2x                  ROI   9.0%  per-risk +0.20  worst drop -36%
+  rule 1x                  ROI   8.3%  per-risk +0.17  worst drop -18%
+  long/short               ROI   9.1%  per-risk +0.20  worst drop -58%
+  trend only (1x or cash)  ROI   8.1%  per-risk +0.15  worst drop -37%
+  sizing only              ROI  -0.3%  per-risk -0.18  worst drop -94%
+  cash                     ROI   7.0%
+  timing test rule 2x: beats 99.2% of random dates (real +0.24, random -0.06)
+  timing test rule 1x: beats 98.8% of random dates (real +0.19, random -0.06)
+  timing test long/short: beats 99.7% of random dates (real +0.50, random -0.04)
+  random settings beating hold per unit of risk: 100% (middle +0.20, hold -0.05)
+  1975-1980: hold gold 32.0%, rule 2x 39.9%, rule 1x 32.5%, long/short 38.9%, cash 8.2%
+  1981-2000: hold gold -3.6%, rule 2x 0.7%, rule 1x 2.8%, long/short 3.0%, cash 7.2%
+  2001-2004: hold gold 12.6%, rule 2x 18.5%, rule 1x 8.7%, long/short 7.1%, cash 2.0%
+  extra beyond holding, rule 2x: +3.7%/yr, t 1.92, gold share 0.61
+  JOINED 1976-2026, rule 2x: extra +4.5%/yr, t 2.98; ROI 10.5% vs hold 6.3%
+  extra beyond holding, rule 1x: +2.3%/yr, t 1.92, gold share 0.47
+  JOINED 1976-2026, rule 1x: extra +2.3%/yr, t 2.53; ROI 8.3% vs hold 6.3%
+  extra beyond holding, long/short: +4.1%/yr, t 1.08, gold share 0.17
+  JOINED 1976-2026, long/short: extra +5.9%/yr, t 2.06; ROI 9.9% vs hold 6.3%
+== $10,000 account, whole shares, next-open fills
+  hold gold    $10,000 -> $68,494  ROI 9.6%  worst drop -46%  2025 +64% 2026 -16%  fills 0 a year
+  rule 2x      $10,000 -> $120,524  ROI 12.6%  worst drop -41%  2025 +107% 2026 +1%  fills 201 a year
+  rule 1x      $10,000 -> $52,342  ROI 8.2%  worst drop -26%  2025 +56% 2026 -1%  fills 89 a year
+  long/short   $10,000 -> $87,194  ROI 10.8%  worst drop -41%  2025 +105% 2026 +7%  fills 222 a year

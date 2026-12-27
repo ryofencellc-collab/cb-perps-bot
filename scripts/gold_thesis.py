@@ -1,4 +1,4 @@
-"""Run the thesis exam. `python gold_thesis.py old` runs inside GitHub Actions: LBMA daily prices are read in memory, never saved."""
+"""Run the thesis exam. `python gold_thesis.py old` <csv>` uses github.com/rundef/daily-gold-prices, downloaded locally, not stored here."""
 import os, sys, json, urllib.request
 import numpy as np, pandas as pd
 ROOT=os.path.join(os.path.dirname(__file__),".."); sys.path.insert(0,ROOT)
@@ -41,13 +41,12 @@ if __name__=="__main__":
     D,rate,o1=era("GLD",g.close); lines=o1; dump={}
     for k in ("rule 2x","rule 1x","long/short"): lines.append("  extra beyond holding, %s: %+.1f%%/yr, t %.2f, gold share %.2f"%((k,)+alpha(D[k],D["hold gold"],rate)))
     if mode=="old":
-        raw=json.load(urllib.request.urlopen(urllib.request.Request("https://prices.lbma.org.uk/json/gold_pm.json",headers={"User-Agent":"Mozilla/5.0"}),timeout=120))
-        p=pd.Series({pd.Timestamp(x["d"]):x["v"][0] for x in raw}).astype(float).sort_index(); p=p[p>0]["1970":"2004-11-17"]; p=p[(p.pct_change().abs()<.25)|p.pct_change().isna()]
-        D2,r2,o2=era("London daily, untouched",p); lines+=o2
-        for a,b in (("1971","1980"),("1981","2000"),("2001","2004")): lines.append(f"  {a}-{b}: "+", ".join(f"{k} {roi(D2[k][a:b]):.1f}%" for k in ("hold gold","rule 2x","rule 1x","long/short"))+f", cash {(r2[a:b].mean())*100:.1f}%")
+        p=pd.read_csv(sys.argv[2]); p=pd.Series(p.price.values,index=pd.to_datetime(p.date)).astype(float).sort_index(); p=p[:"2004-11-17"]
+        D2,r2,o2=era("Daily gold 1975-2004, untouched",p); lines+=o2
+        for a,b in (("1975","1980"),("1981","2000"),("2001","2004")): lines.append(f"  {a}-{b}: "+", ".join(f"{k} {roi(D2[k][a:b]):.1f}%" for k in ("hold gold","rule 2x","rule 1x","long/short"))+f", cash {(r2[a:b].mean())*100:.1f}%")
         for k in ("rule 2x","rule 1x","long/short"):
             lines.append("  extra beyond holding, %s: %+.1f%%/yr, t %.2f, gold share %.2f"%((k,)+alpha(D2[k],D2["hold gold"],r2)))
-            q=pd.concat([D2[k],D[k]]); h=pd.concat([D2["hold gold"],D["hold gold"]]); R=pd.concat([r2[D2[k].index[0]:],rate[D[k].index[0]:]]); lines.append("  JOINED 1971-2026, %s: extra %+.1f%%/yr, t %.2f; ROI %.1f%% vs hold %.1f%%"%((k,)+alpha(q,h,R)[:2]+(roi(q),roi(h))))
+            q=pd.concat([D2[k],D[k]]); h=pd.concat([D2["hold gold"],D["hold gold"]]); R=pd.concat([r2[D2[k].index[0]:],rate[D[k].index[0]:]]); lines.append("  JOINED 1976-2026, %s: extra %+.1f%%/yr, t %.2f; ROI %.1f%% vs hold %.1f%%"%((k,)+alpha(q,h,R)[:2]+(roi(q),roi(h))))
     st="2005-11-18"; lines.append("== $10,000 account, whole shares, next-open fills")
     for nm,w in (("hold gold",pd.Series(1.,index=g.index)),("rule 2x",target(g.close)),("rule 1x",target(g.close,cap=1.)),("long/short",target(g.close,LS_LOOKS,2.,True))):
         e,fl=replay(g,rate,w if nm!="hold gold" else w,st); q=e.equity.pct_change().dropna(); y=e.equity.groupby(e.index.year).last().pct_change()*100

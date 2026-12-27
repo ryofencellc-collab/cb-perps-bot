@@ -13,3 +13,6 @@ What would be true if the claim is false: the timing is no better than the same 
 | 7 | Each part alone: trend only, sizing only | both parts help per unit of risk |
 Verdict: proven = all 7. Supported = 1, 2, 4 and 6. Otherwise not supported.
 Known weakness: the rule was picked after many failed ideas on 2005-2026, so tests 2 and the 1971-2004 half of 3-5 count most.
+
+Change before the old half ran: the London price site refused access, so tests 2-5 use a public daily file (github.com/rundef/daily-gold-prices)
+from 1975, trading from 1976. Checked against World Bank monthly prices: median gap 0.13%, 3 of 360 months off by more than 2%. Marks unchanged.

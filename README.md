@@ -413,3 +413,9 @@ Nothing passed. Scripts: `gold_structural.py`, `gold_miners.py`, `gold_puts.py`.
 ## Best return on capital in gold (Dec 26), rule in `reports/gold_sized_trend_rule.md`
 - Works better than holding: long-or-cash gold sized by swings and by share of 20/60/120/250-day trends up. 12.7%/yr vs 9.8% (2005-26), and 7.3% vs 3.0% on untouched 1975-2004, where cash made 6.9%.
 - Failed: buying options with the trend (t 0.1), selling at-the-money spreads with the trend (t 0.2), 66 daily patterns (2 of 132 passed, about luck), January effect (3.7% avg since 2005, but up only 13 of 30 in 1975-2004).
+
+## Thesis exam of the sized gold rule (Dec 26): 6 of 7 marks, verdict "supported", not "proven"
+Marks `reports/gold_thesis_prereg.md`, results `reports/gold_thesis_results.txt`. Untouched daily prices 1976-2004: rule 9.0%/yr, hold 4.0%, cash 7.0%;
+timing beat 99.2% of random dates (99.5% on 2005-26). Joined 1976-2026: +4.5%/yr that holding gold cannot explain, t 2.98.
+Failed mark 7: sizing alone is worse than holding in 1976-2004 (-0.3%/yr). The trend brake does the work. Costs of 0.1% a side cut the old result below cash.
+Paper run: `paper/gold/README.md`, marks `reports/gold_paper_marks.md`.
