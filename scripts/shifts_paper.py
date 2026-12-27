@@ -6,6 +6,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__)); from two_shifts import run, lev
 R=os.path.join(os.path.dirname(__file__),".."); P=f"{R}/paper/shifts"; START="2026-12-28"; NY=ZoneInfo("America/New_York")
 def fetch():
+    os.makedirs(f"{P}/min",exist_ok=True)
     import yfinance as yf
     now=dt.datetime.now(NY); new=0
     for k in range(4):
