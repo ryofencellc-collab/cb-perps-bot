@@ -1,0 +1,23 @@
+name: causes-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_causes.py", ".github/workflows/causes-data.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: git clone -q --depth 1 https://github.com/fja05680/sp500 sp500
+      - run: pip install yfinance pandas lxml html5lib && python scripts/fetch_causes.py
+      - run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          rm -rf sp500 && cp -r out /tmp/out && git checkout --orphan causes-data && git rm -rfq . || true
+          mkdir -p cd && cp /tmp/out/* cd/ && git add cd && git commit -qm "causes data" && git push -f -q origin causes-data
