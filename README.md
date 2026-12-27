@@ -455,3 +455,10 @@ Plan `reports/shifts_million_prereg.md`, results `reports/shifts_million_results
 - The day rule fails off the Nasdaq: basket of 6 funds and 8 stocks -0.53 per risk in 2023-25. Night baskets add nothing beyond QQQ. (SMH was left out: early files missing.)
 - Adding half the gold rule: higher return but weaker in 2026 (17% vs 21%), not adopted.
 - Size: day 3x / night 1.5x gives 47%/yr with a 25% drop ($78 a week per $10,000, $51 in 2026). Paper traded next to the original.
+
+## Keep looking (Dec 26): 13 new ideas and 8 foreign markets, none passed
+Plan `reports/new_payers_prereg.md`; code `scripts/new_payers.py`, `scripts/world_shifts.py`, `scripts/shifts_netting.py`.
+- S&P 500 stocks (true members): night winners, tug of war, gap flips, one-day flips: all fail at 2 bp a side, collapse at 5 bp. Turn of month QQQ +4%/yr (t 1.5), Fed days about zero.
+- Crypto weekend trend 23%/yr since 2017 (t 2.8), fading: 0.34 per risk in 2024-26, -13.5% in 2025. 21-23 UTC hours lose after fees. Noise area on crypto loses.
+- Frozen day rule in Germany, UK, France, Euro 50, Japan, Hong Kong, Australia, China: basket 0.69 per risk BEFORE costs, negative at 1 bp a side. Supports the pattern being real; only the Nasdaq version clears its costs.
+- Netting the 16:00 trade when the day shift ends long: small free saving, see script.
