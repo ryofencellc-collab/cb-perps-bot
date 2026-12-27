@@ -419,3 +419,10 @@ Marks `reports/gold_thesis_prereg.md`, results `reports/gold_thesis_results.txt`
 timing beat 99.2% of random dates (99.5% on 2005-26). Joined 1976-2026: +4.5%/yr that holding gold cannot explain, t 2.98.
 Failed mark 7: sizing alone is worse than holding in 1976-2004 (-0.3%/yr). The trend brake does the work. Costs of 0.1% a side cut the old result below cash.
 Paper run: `paper/gold/README.md`, marks `reports/gold_paper_marks.md`.
+
+## One million tweaks of the sized gold rule (Dec 26): none adopted
+Marks `reports/gold_million_prereg.md`, results `reports/gold_million_results.txt`, code `scripts/gold_million.py`. All three marks failed.
+- Best 1,000 picked on 1976-2004 and judged on 2006-2026: 9.2%/yr at holding's risk, current rule 11.1%. Reverse direction: 6.9% vs 9.0%.
+- Re-picking the best 1,000 every January, 1996-2026: 8.2% vs 9.3% for leaving the rule alone.
+- Rank link between eras -0.11: what tuned well in one era did not tune well in the other. 1.1% beat the rule in both eras, no more than chance.
+- On 2006-2026 the best version (+0.85 of 100k) is no better than the best found on scrambled gold (+0.62 to +0.89).
