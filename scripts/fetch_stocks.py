@@ -1,9 +1,7 @@
 """Every stock that was in the S&P 500 at any time since 2015 (point-in-time list from github.com/fja05680/sp500). Runs on GitHub Actions."""
 import os, json, time, urllib.request, urllib.parse, io, numpy as np, pandas as pd, yfinance as yf
-get=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"gha"}),timeout=60).read()
-n=[x["name"] for x in json.loads(get("https://api.github.com/repos/fja05680/sp500/contents"))]; f=sorted(x for x in n if "Historical Components" in x and x.endswith(".csv"))[-1]
-m=pd.read_csv(io.BytesIO(get("https://raw.githubusercontent.com/fja05680/sp500/master/"+urllib.parse.quote(f))),parse_dates=["date"]).sort_values("date"); i=max(0,(m.date<"2015-01-01").sum()-1); m=m.iloc[i:]
-T=sorted({t for x in m.tickers for t in x.split(",")}); print(f,len(T)); os.makedirs("out",exist_ok=True); m.to_csv("out/members.csv.gz",index=False); P={k:{} for k in("Open","Close","Adj Close","Volume")}
+m=pd.read_csv("sp500/S&P 500 Historical Components.csv",parse_dates=["date"]).sort_values("date"); i=max(0,(m.date<"2015-01-01").sum()-1); m=m.iloc[i:]
+T=sorted({t for x in m.tickers for t in x.split(",")}); print("tickers",len(T)); os.makedirs("out",exist_ok=True); m.to_csv("out/members.csv.gz",index=False); P={k:{} for k in("Open","Close","Adj Close","Volume")}
 def pull(ts):
     d=yf.download([t.replace(".","-") for t in ts],start="2014-01-01",auto_adjust=False,progress=False,group_by="column",threads=True)
     for t in ts:
