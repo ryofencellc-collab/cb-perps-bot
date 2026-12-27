@@ -10,3 +10,8 @@ B. MORE SHIFTS. The frozen day rule, unchanged, on other funds (IWM DIA SMH XLK 
 C. NIGHT SHIFT WIDER. Close to 09:31 on the same funds, unchanged rule, equal risk basket.
 D. MORE SIZE. Day max 4x and night max 2x with borrowing at Fed funds + 1.5%: income against worst drop.
 The paper run stays frozen whatever happens.
+
+## After A-D (before running)
+A failed all three. B and C failed (day rule is Nasdaq only). THREE SHIFTS = Two Shifts + the frozen gold rule (no-borrowing version) at half size, both already frozen, borrowing charged on everything above 1x overnight.
+Shown at three sizes: base (day 2x, night 1x, 2%), bigger (3x, 1.5x, 3%), max (4x, 2x, 4%). Each also with double cost and one minute late.
+Adopt if per risk beats Two Shifts in 2017-22, 2023-25 and 2026, in both cost cases. Night total capped at 2x.

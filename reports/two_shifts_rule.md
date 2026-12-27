@@ -15,3 +15,8 @@ extra beyond QQQ since publication t 1.9; needs a margin account that allows int
 ## Paper marks (set before day 1, Dec 28 2026, 60 trading days, $10,000)
 PASS: ends above -4.1% (the 1-in-20 bad 60-day result in the test) and no missed day. STOP: down 20% from its high, or two days of missing data in a row.
 Sixty days cannot prove the return: the test itself lost money in 17% of 60-day stretches.
+
+## Bigger size, paper traded alongside (added Dec 26 2026, before day 1)
+Same signals. Day size 3% / volatility, max 3x. Night 3% / volatility, max 1.5x, borrowing at Fed funds + 1.5%.
+Test on real QQQ 2017-2026: 47%/yr, worst drop 25%, average week $78 per $10,000 (2026: $51). Double cost and a minute late: 31%/yr, drop 29%, $56 (2026: $40).
+PASS above -7% after 60 days. STOP: down 30% from its high.

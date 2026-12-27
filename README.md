@@ -448,3 +448,10 @@ Rule `reports/two_shifts_rule.md`, plan `reports/daily_printers_prereg.md`, code
 - Day shift (noise area, long/short) and night shift (close to 09:31) have a link of 0.00. Real QQQ since 2017: 31.8%/yr, drop 17%, 62% of weeks up, $54 average week per $10,000, 2026 +21%. Double cost and a minute late: 22%/yr, $40 a week.
 - Failed on both indices: 5-minute opening range, last half hour, big-day chase, VWAP rider, gap fade. Stocks-in-play breakout not run here: others' 2026 tests lose after costs, so the download was cancelled.
 - The live Yahoo feed matched the test data on the 3 comparable days to within 0.04 points.
+
+## One million tweaks of Two Shifts, and more shifts (Dec 26)
+Plan `reports/shifts_million_prereg.md`, results `reports/shifts_million_results.txt`, code `scripts/shifts_million.py`, `more_shifts.py`, `three_shifts.py`.
+- Million tweaks: none adopted. Best 1,000 of 2015-20 on 2021-26: per risk 0.65 vs 1.29 for the frozen rule; reverse 1.13 vs 1.40; re-picked yearly 1.16 vs 1.49. Rank link -0.02. The middle random version scored 0.72 on 2021-26, so the frozen rule may be partly lucky.
+- The day rule fails off the Nasdaq: basket of 6 funds and 8 stocks -0.53 per risk in 2023-25. Night baskets add nothing beyond QQQ. (SMH was left out: early files missing.)
+- Adding half the gold rule: higher return but weaker in 2026 (17% vs 21%), not adopted.
+- Size: day 3x / night 1.5x gives 47%/yr with a 25% drop ($78 a week per $10,000, $51 in 2026). Paper traded next to the original.

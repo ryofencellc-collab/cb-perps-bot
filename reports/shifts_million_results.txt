@@ -1,0 +1,34 @@
+ran 1000000 in 137 s
+frozen rule rebuilt: link 1.0000, biggest daily gap 2.2e-16
+frozen 1.40 / 1.29; versions middle 0.87/0.72, best 2.42/1.94; beat frozen: early 9.9%, late 2.7%, both 0.17%; rank link -0.02
+1. picked 2015-2020, judged 2021-2026
+  frozen rule                    per-risk +1.29 ROI  23.9% drop -16% avg week $43 weeks up 59% | at 16% swings: avg week $39
+  best single                    per-risk +0.48 ROI   3.7% drop -18% avg week $8 weeks up 45% | at 16% swings: avg week $14
+  best 1,000 averaged            per-risk +0.65 ROI   4.4% drop -12% avg week $9 weeks up 50% | at 16% swings: avg week $20
+2. picked 2021-2026, judged 2015-2020
+  frozen rule                    per-risk +1.40 ROI  23.8% drop -20% avg week $42 weeks up 59% | at 16% swings: avg week $42
+  best single                    per-risk +1.12 ROI  11.8% drop -14% avg week $22 weeks up 54% | at 16% swings: avg week $34
+  best 1,000 averaged            per-risk +1.13 ROI   9.6% drop -9% avg week $18 weeks up 59% | at 16% swings: avg week $34
+3. re-picked every January, 2018-2026
+  frozen rule                    per-risk +1.49 ROI  28.4% drop -20% avg week $50 weeks up 61% | at 16% swings: avg week $45
+  best 1,000 re-picked           per-risk +1.16 ROI  10.6% drop -10% avg week $20 weeks up 58% | at 16% swings: avg week $35
+   frozen {2018: 65, 2019: 11, 2020: 40, 2021: 32, 2022: -5, 2023: 36, 2024: 52, 2025: 15, 2026: 20}
+   repick {2018: 19, 2019: 10, 2020: 22, 2021: 3, 2022: -4, 2023: 15, 2024: 25, 2025: 9, 2026: -1}
+knobs, average per-risk early/late:
+   look {0: '0.82/0.75', 1: '0.82/0.73', 2: '0.83/0.73', 3: '0.82/0.72', 4: '0.87/0.72', 5: '0.90/0.69', 6: '0.92/0.69', 7: '0.88/0.68', 8: '0.90/0.67'}
+   up band {0: '0.80/0.70', 1: '0.82/0.73', 2: '0.84/0.74', 3: '0.86/0.75', 4: '0.87/0.75', 5: '0.88/0.75', 6: '0.90/0.75', 7: '0.90/0.72', 8: '0.89/0.69', 9: '0.88/0.64', 10: '0.86/0.58'}
+   low band {0: '0.78/0.65', 1: '0.79/0.66', 2: '0.79/0.68', 3: '0.79/0.70', 4: '0.82/0.71', 5: '0.84/0.72', 6: '0.88/0.73', 7: '0.91/0.75', 8: '0.95/0.76', 9: '0.97/0.74', 10: '0.97/0.70'}
+   vwap use {0: '0.94/0.70', 1: '0.88/0.71', 2: '0.77/0.71'}
+   first {0: '0.87/0.62', 1: '0.85/0.76', 2: '0.93/0.65', 3: '0.85/0.71', 4: '0.86/0.76', 5: '0.83/0.75'}
+   last {0: '0.87/0.64', 1: '0.89/0.66', 2: '0.84/0.72', 3: '0.86/0.76', 4: '0.87/0.77'}
+   every {0: '0.86/0.69', 1: '0.87/0.70', 2: '0.86/0.73'}
+   exit {0: '1.03/0.69', 1: '0.89/0.71', 2: '0.66/0.72'}
+   day trend {0: '0.88/0.70', 1: '0.82/0.86', 2: '0.90/0.75', 3: '0.80/0.56'}
+   day vol {0: '0.86/0.78', 1: '1.01/0.59', 2: '0.73/0.62'}
+   side {0: '0.87/0.76', 1: '0.98/0.69', 2: '0.72/0.50'}
+   night trend {0: '0.90/0.68', 1: '0.93/0.61', 2: '0.73/0.71', 3: '0.90/0.83'}
+   night after {0: '1.01/0.75', 1: '0.57/0.77', 2: '0.96/0.60'}
+   night close spot {0: '0.96/0.74', 1: '0.64/0.76', 2: '0.82/0.61', 3: '0.76/0.82', 4: '0.84/0.50'}
+   night weekend skip {0: '0.85/0.75', 1: '0.88/0.67'}
+   night calm only {0: '0.86/0.70', 1: '0.87/0.72'}
+total 148 s
