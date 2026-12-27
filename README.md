@@ -468,3 +468,11 @@ Rule `reports/snapback_rule.md`, plan `reports/forced_flows_prereg.md`, code `sc
 - Pension month-end rebalancing (SPY vs IEF, last 5 days): positive in every period since 2003, t 3.4, but only about 4%/yr since 2023. Riding 2x funds into the close: loses.
 - Odd-lot tenders: real and small. SEC search refused our download (403), so no own history. On Dec 24: GTE $9.95 = its floor, BARK $9.49 vs $9.50, SEER $1.95 vs $2.05 closing Dec 29.
 - Bitcoin cash-and-carry pays about 3% in 2026 by published figures, below Treasury bills: skipped.
+
+## Big movers and stacking (Dec 26): nothing new passed
+Plan `reports/movers_prereg.md`; code `scripts/movers.py`, `movers_snap.py`, `fund_markets.py`, `full_stack.py`; search `reports/movers_search.csv`.
+- 280 ride/fade versions through the day on big movers: 1 passed step one, 0 on fresh stocks. (Two of the 24 chosen fresh stocks had no data.)
+- Snapback on 22 fresh ordinary stocks fails; on 10 leveraged-fund markets about zero. Snapback stays limited to its 13 stocks.
+- Skipping the QQQ night after a late rise on big days: better in 3 of 4 periods, mark was 4.
+- Adding the month-end trade: $81 to $84 a week, but not better in 2026 or 2017-22: not adopted.
+- Two Shifts + Snapback, average profit cut in half: about $42 a week per $10,000, 13% chance of a losing year.

@@ -15,3 +15,6 @@ late moves against the day snap back too. Found after about 60 ideas tonight. Ov
 In all these tests the "09:31" morning exit is the first price after the second minute, about 09:32.
 ## Paper marks (set before day 1, Dec 28 2026, 60 trading days)
 Two Shifts + snapback at half size PASSES above -2.2% (its 1-in-20 bad 60 days since 2024) with the snapback part itself above zero over at least 20 trading nights. STOP: down 20%.
+## Later checks (Dec 26, same night). The rule is unchanged, the confidence is lower
+- 22 other S&P 500 stocks: +0.13% a night since 2023, t 1.4, negative in 2024 and 2025. Fails, so the list stays at 13.
+- Nasdaq, S&P, XLK, IWM, gold miners, oil, silver, BTC, ETH (all with large leveraged funds): about zero. The "2x funds cause it" story is weaker than first thought.
