@@ -11,3 +11,6 @@ $100 a week average needs about $15,000. Taking nothing out until then: middle w
 Audit: chance of a 25% drop in a year 4.8% (days since 2023) and 2.8% (days since 2017), so last round's 4.5% holds. Over three years it is 18%.
 Brake (shrinking after losses): stopped every 25% drop in simulation but raised losing years from 10% to about 15% and lowered return per risk on the real 2017-2026 order (2.07 to 1.95 or less). Failed its mark, not adopted.
 Not in these odds: one crash night (QQQ -10%, snapback stocks -15% while held long) costs about $2,250 on $10,000. Taxes are not included either.
+
+## Correction, Dec 27 2026
+With Snapback's edge cut, taking 75% of new profit averages $53 a week at math sizes (was $67) and $35 with Two Shifts alone.

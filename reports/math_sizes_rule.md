@@ -13,3 +13,7 @@ The top of the curve is flat (middle year 1.41 to 1.43); this mix leans least on
 Yearly check 2020-2026 with sizes from past data only: per risk 1.77 vs 1.70 for base. The signals themselves were still chosen with hindsight.
 Safe weekly spending (90% odds of keeping $9,000+ after a year): $23 at base sizes, $15 at the optimum. Time to be 95% sure from live results alone: about 295 trading days at base sizes.
 Paper: tracked from Dec 28 2026. STOP: down 25%.
+
+## Correction, Dec 27 2026
+Snapback's believed edge was too high (see `snapback_rule.md`). New estimates on $10,000: math sizes $61 a week, not $76; 12% losing years. If Snapback is worth nothing: $42 a week, 22% losing years, 10% chance of a 25% drop.
+Two Shifts alone at base size: $38 a week, middle year $11,940, bad year $9,184, 13% losing years, 1.6% chance of a 25% drop. This is the plan of record. Paper lines stay as they are.

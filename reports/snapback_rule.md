@@ -18,3 +18,7 @@ Two Shifts + snapback at half size PASSES above -2.2% (its 1-in-20 bad 60 days s
 ## Later checks (Dec 26, same night). The rule is unchanged, the confidence is lower
 - 22 other S&P 500 stocks: +0.13% a night since 2023, t 1.4, negative in 2024 and 2025. Fails, so the list stays at 13.
 - Nasdaq, S&P, XLK, IWM, gold miners, oil, silver, BTC, ETH (all with large leveraged funds): about zero. The "2x funds cause it" story is weaker than first thought.
+
+## Downgrade, Dec 27 2026 (rule unchanged, paper run continues)
+Tested on every stock with a 2x fund (166 fresh names, Oct-Dec 2026): fails once the market is hedged out (t -0.7). The forced-flow reason is rejected: trades with and against the day's move earn the same. More than half of the profit on our 13 was market direction.
+Believed edge cut from 6.7 to 3.75 bp a day, and it may be zero. Snapback is now "on trial", not part of the plan. It rejoins only if it passes its paper marks.

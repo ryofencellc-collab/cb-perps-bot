@@ -16,3 +16,16 @@ Cause test. Names of all US-listed 2x single-stock funds come from the exchange 
 Rule, frozen: 5%+ from the prior close at 15:00; at 15:55 take the opposite side of the move since 15:00, filled at the 16:00 close; out at 09:35 (also shown: 09:30 open). 5 bp a side. Gaps over 50% dropped and counted. Night average = equal split over signals.
 Marks: WITH FUND names outside our 13 and the 22 ordinary stocks tried before: above +15 bp a trade after costs, t above 2.5 counted by night, and at least 10 bp better than WITHOUT.
 If the cause is right the effect should also grow with fund size: split by the fund's dollars traded against the stock's dollars traded (top third against bottom third).
+
+## L7 result: FAILS its mark (t 0.4 by night; +48 bp a trade with a fund, +5 bp without, but nights with many signals are one market bet).
+## L8 SNAPBACK, MARKET TAKEN OUT (written before running; the second look at this data, so the bar goes up)
+H: hedge every night's net position with QQQ, using each stock's sensitivity over the past 60 days (daily returns; shrunk halfway to 1.5). QQQ costs 1 bp a side.
+a) 13 stocks, minute prices, 2023-2026: adopt the hedge if return per risk rises in 2023-24 AND in 2025-26.
+b) fresh stocks with a fund, Oct-Dec 2026: hedged, t by night above 3 and above WITHOUT by 10 bp.
+c) forced-flow check: funds must buy at the close when the stock is up on the day and sell when it is down. Split trades into ALIGNED (last hour moved with the day) and AGAINST. If funds are the cause, aligned carries the profit in both sets.
+
+## L8 results
+a) The hedge LOWERS Snapback's return per risk in both halves (1.63 to 1.18, 2.44 to 1.91), so it is not adopted. It cuts the yearly return from 31% to 13%: more than half of Snapback's profit was market direction, not the rule.
+b) Fresh stocks with a 2x fund, hedged: +12 bp a trade, night average -10 bp, t -0.7. FAILS. Without the best 1% of trades it is -17 bp.
+c) Aligned +57 bp, against +56 bp on our 13. Forced fund buying would need aligned to win. The forced-flow reason for Snapback is REJECTED.
+A third of Snapback's profit since 2023 came in Oct-Dec 2026. Before October: 8.0 bp a day (t 3.5), hedged 3.4 bp (t 2.2).
