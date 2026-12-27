@@ -1,0 +1,23 @@
+name: gold-thesis
+# Runs the thesis exam. London prices are read in memory and never stored; only results are saved.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/gold_thesis.py", ".github/workflows/gold-thesis.yml"]
+permissions:
+  contents: write
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy && python -W ignore scripts/gold_thesis.py old
+      - run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add reports/gold_thesis_results.txt && git diff --cached --quiet || git commit -qm "Gold thesis exam results"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
