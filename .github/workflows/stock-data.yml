@@ -1,0 +1,22 @@
+name: stock-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_stocks.py", ".github/workflows/stock-data.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install yfinance pandas && python scripts/fetch_stocks.py
+      - run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          cp -r out /tmp/out && git checkout --orphan stock-data && git rm -rfq . || true
+          mkdir -p sd && cp /tmp/out/* sd/ && git add sd && git commit -qm "wide fund data" && git push -f -q origin stock-data

@@ -15,3 +15,12 @@ P10 Dip buying: QQQ 2x when RSI(2) < 10 and above its 200-day average, sell when
 BLEND: equal risk of all ten, book 25%, max 2x gross of each sleeve as already limited.
 Pass: 2026 above SPY; positive in 2023-25 and 2016-22; return per risk above 0.8 overall; worst drop under 40%.
 Fair-pick check: rank the ten on data to Dec 31 2025, then look at 2026.
+
+## Round 2 (written before the stock data arrived)
+Round 1: none of ten passed. P1 parked in short-bond and currency funds, a design flaw: fixed version F1 excludes bond and currency funds, equal dollars.
+Stocks: only names in the S&P 500 on the day of the decision. Decide at close, trade next open, 5 bp a side, shorts pay 1% a year.
+S1 momentum: 20 strongest over 12 months skipping the last one, monthly. S2 = S1 minus 20 weakest. S3 one-month leaders, weekly, 20 names.
+S4 one-week losers still above their 200-day average, weekly, 20 names. S5 news jumps: open 5%+ above prior close on 2x volume and closing above the open -> hold 20 days.
+S6 same downward, short. S7 = S5 + S6 together. S8 new 52-week highs, 20 strongest, monthly. S9 biggest losers of the month bounce, monthly, 20 names.
+Leverage version: the best idea picked on data to Dec 2025, at 2x with financing. Same pass marks as round 1.
+Fair-pick: chosen on 2016-2025, then judged on 2026 only.
