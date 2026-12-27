@@ -1,0 +1,22 @@
+name: fundlist-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_fundlist.py", ".github/workflows/fundlist-data.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install yfinance pandas pyarrow && python scripts/fetch_fundlist.py
+      - run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          cp -r out /tmp/out && git checkout --orphan fundlist-data && git rm -rfq . || true
+          mkdir -p fl && cp /tmp/out/*  fl/ && git add fl && git commit -qm "fund list" && git push -f -q origin fundlist-data

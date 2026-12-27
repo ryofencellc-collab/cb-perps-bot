@@ -9,3 +9,10 @@ L3 TWINS. Pairs XOM/CVX JPM/BAC JPM/C BAC/C KO/PEP AMAT/LRCX OXY/DVN GDX/GDXJ QQ
 L4 OIL REPORT. Wednesdays 10:30. The move from 10:29 to 10:35 is ridden or faded until 11:30, 13:00 or 14:30. 6 versions on 2015-2020, judged on 2021-2026, t above 2. 1.5 bp a side.
 L5 FUND EXTREMES. Closed-end funds again, at the ORIGINAL 15 bp cost, but only when a fund falls 2, 3 or 4 normal 5-day moves below what its holdings explain; buy a close later, hold 5, 10 or 20 days, hedge with SPY IEF HYG, max 10% a fund, 1x total. 9 versions picked on 2008-2016, judged on 2017-2026: positive 2017-19, 2020-22, 2023-26 and 2026, t above 2.5.
 L6 AUCTION DAY BY THE MINUTE (New York Fed staff report 1188). 10-, 20- and 30-year auctions at 13:00: short TLT 09:35 to 12:58, long 13:03 to 15:58. 1 bp a side. Positive 2017-20, 2021-23, 2024-26, t above 2.5.
+
+## Results: L1 fails (loses before costs on both sets), L2 fails (2025 and 2026 negative), L3 fails, L4 fails, L5 fails (t -0.4), L6 fails (t 2.3, 2024-26 negative).
+## L7 SNAPBACK EVERYWHERE (written before the fund list was fetched and before any overnight number was computed on this data)
+Cause test. Names of all US-listed 2x single-stock funds come from the exchange list; stocks they name are WITH FUND, the rest of the 1,500 are WITHOUT. Oct to Dec 2026, never used for this.
+Rule, frozen: 5%+ from the prior close at 15:00; at 15:55 take the opposite side of the move since 15:00, filled at the 16:00 close; out at 09:35 (also shown: 09:30 open). 5 bp a side. Gaps over 50% dropped and counted. Night average = equal split over signals.
+Marks: WITH FUND names outside our 13 and the 22 ordinary stocks tried before: above +15 bp a trade after costs, t above 2.5 counted by night, and at least 10 bp better than WITHOUT.
+If the cause is right the effect should also grow with fund size: split by the fund's dollars traded against the stock's dollars traded (top third against bottom third).
