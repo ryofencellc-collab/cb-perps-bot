@@ -426,3 +426,12 @@ Marks `reports/gold_million_prereg.md`, results `reports/gold_million_results.tx
 - Re-picking the best 1,000 every January, 1996-2026: 8.2% vs 9.3% for leaving the rule alone.
 - Rank link between eras -0.11: what tuned well in one era did not tune well in the other. 1.1% beat the rule in both eras, no more than chance.
 - On 2006-2026 the best version (+0.85 of 100k) is no better than the best found on scrambled gold (+0.62 to +0.89).
+
+## Printers for 2026: stocks, crypto, leverage (Dec 26): 20 ideas, none passed all marks
+Plan `reports/printers2026_prereg.md`; code `scripts/printers2026.py`, `printers_stocks.py`, `printers_stack.py`. SPY made about 10% in 2026.
+- Biggest 2026 winner: last month's top 20 S&P 500 stocks, weekly, +36%. Per risk 0.10 before 2026, so not pickable in advance.
+- Best pickable: STACK of the five ideas above 0.4 per risk to Dec 2025 (ten-market trend, TQQQ + frozen rule, 12-month momentum, week-loser bounce, fund leaders).
+  At 25% swings: 2026 +18%, 2016-26 18%/yr, worst drop 38%, per risk 0.66 (mark was 0.8). Chosen fresh each January since 2019 it made only 9%/yr.
+- Hedged against the market the stack has no reliable edge (2.7%/yr, t 0.8): most of the return is the stock market plus leverage.
+- Crypto: trend long/short +10% in 2026 with a 72% past drop; leaders minus laggards -46%.
+- Stock tests use true members on each day, but prices are missing for 25% of 2016 members and 1% of 2026 members, so old stock results are flattered.

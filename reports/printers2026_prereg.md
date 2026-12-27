@@ -24,3 +24,9 @@ S4 one-week losers still above their 200-day average, weekly, 20 names. S5 news 
 S6 same downward, short. S7 = S5 + S6 together. S8 new 52-week highs, 20 strongest, monthly. S9 biggest losers of the month bounce, monthly, 20 names.
 Leverage version: the best idea picked on data to Dec 2025, at 2x with financing. Same pass marks as round 1.
 Fair-pick: chosen on 2016-2025, then judged on 2026 only.
+
+## Round 3 (written before running)
+Round 2: none passed alone. S3 made 36% in 2026 but +0.10 per risk before it, so it could not have been picked.
+STACK: every idea from rounds 1-2 with return per risk above 0.4 on data to Dec 2025, equal risk. STACK-WF: the same choice made every January on past data only (from 2019).
+HEDGED: STACK minus its own past-year SPY sensitivity (long the ideas, short SPY). Leverage: scaled to 15, 25 and 40% yearly swings, financing on the extra.
+Pass marks unchanged: 2026 above SPY, positive 2023-25 and 2016-22, per risk above 0.8, worst drop under 40%.
