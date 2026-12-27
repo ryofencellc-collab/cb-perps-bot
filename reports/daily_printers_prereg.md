@@ -8,3 +8,9 @@ S-ORB Opening range on stocks in play (Zarattini, Barbon, Aziz 2024): 80 stocks 
  their own 14-day average (at least 1x); enter on a break of the 5-minute range in the direction of that candle; stop = 10% of 14-day ATR; out at the close;
  risk 1% of the account split over 10 names (0.1% each), each position max 40% of the account; 2 bp a side plus stop slippage of 2 bp. Volume is broker tick count, a proxy.
 Marks: positive 2015-2022, 2023-2025 and 2026; per risk above 0.8; worst drop under 20%; survives double cost. PAYDAY view: share of weeks up, average week on $10,000.
+
+## TWO SHIFTS (written after D1-D8, before running)
+D2, D3, D4, D5, D8 failed. D1 (day) and D6 (night) are both positive with a link of 0.00, and use the money at different hours. Chosen after seeing the index results, so real QQQ is only a partial check.
+Rule: noise area on QQQ, max 2x, flat at 16:00. Then hold QQQ from the close to 09:31, size 2%/14-day volatility, max 1x (no borrowing).
+Real QQQ prices since 2017, 0.5 bp a side, stress 1 bp plus one minute late in the day. Idle cash interest not counted. Marks as above.
+Also reported: with half the gold rule added; share of weeks, months up; average week in dollars; worst week and longest wait to get back to a high.
