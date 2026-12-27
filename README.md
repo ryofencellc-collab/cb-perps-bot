@@ -393,3 +393,11 @@ Run once each, `scripts/gold_reasons.py`, results in `reports/gold_reasons.csv`.
 Gold fell 4174 -> 3636 in 22 swings of 2%+ (11 down, 11 up). 19 variables measured before each hour's next-4h move: none had a link above 0.06.
 Clues tested in real time: RSI extremes (made $1,696/MGC in the 60 days, lost in 12 of 12 years); 10-11am ET with trend ($3,280 in the 60 days, positive 2 of 12 years).
 Learn-on-60-days, trade-the-next-60, repeated 60 times since 2015: next window positive 9 of 60, -0.45 pts/trade.
+
+## Six pre-registered rounds on gold, incl. 22 years of real GLD prices (Dec 26)
+Plan and pass rules: `reports/gold_eastwest_prereg.md`. Scripts: `gold_eastwest`, `gold_round2`, `gold_combo`, `gold_gld`, `gold_nightday`, `gold_final`.
+- REAL EFFECT: GLD gains come while the US market is closed: +4.2 bps a night (t 3.8, 2004-2026, positive in all three periods); day session about 0.
+- No rule passed. "Overnight after a US up day" is no better than random nights on GLD. Night-long/day-short with 60d trend: Sharpe 0.46 vs 0.63-0.67 for sized buy-and-hold.
+- Closest: long GLD nights only while the 60d trend is up: 5.8%/yr after 1 bp per trade, worst drop 33%. At 3 bps it falls to 2.6%/yr.
+- DOWNGRADE of the 60-day long/short trend rule: on 22 years of GLD it made 4.8%/yr with a 47% worst drop; its shorts lost 2.9%/yr. 2015-2026 alone flattered it.
+- CORRECTION: the prior-day sweep test in "Popular gold-trader setups" had a date bug and never traded. Fixed: 1R -0.13R, 2R -0.08R per trade.

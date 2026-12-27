@@ -131,9 +131,9 @@ def main():
                                 add(f"SILVER BULLET {rr:g}R", w.e[k], 1, w.c[k], min(swept_lo, w.l[:k + 1].min()) - 0.1, rr, w.t[k])
                             break
         # 6 prior-session high/low sweep
-        sday = day - pd.Timedelta(days=1)
-        if sday in shi.index:
-            ph, pl = shi[sday], slo[sday]
+        ps = shi.index.searchsorted(day - pd.Timedelta(days=1)) - 1   # session before the one now trading
+        if ps >= 0:
+            ph, pl = shi.iloc[ps], slo.iloc[ps]
             w = d15[(d15.hm >= 500) & (d15.hm < 660)]
             sw = w[((w.h > ph) & (w.c < ph)) | ((w.l < pl) & (w.c > pl))]
             if len(sw):
