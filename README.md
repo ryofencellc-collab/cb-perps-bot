@@ -442,3 +442,9 @@ Marks `reports/github_prereg.md`; code `scripts/noise_area.py`, `scripts/github_
 - Weaker since publication (May 2024): per risk 0.45 to 0.77 depending on size and prices; one minute late plus 1 bp cost it is about zero. S&P faded; fails on gold, silver, oil, copper after costs.
 - COMBO, fixed weights (noise max 2x + half gold rule + half TQQQ rule), real QQQ since 2017: 36%/yr, drop 17%, 2026 +5% (below SPY's 10%).
 - IBS dip buying at 3x: 21%/yr, drop 39%, no better than holding QQQ for the risk. NostalgiaForInfinity and other public crypto bots: only judged from intoApex's forward test.
+
+## Daily and weekly payers (Dec 26): TWO SHIFTS on QQQ passes, paper run live
+Rule `reports/two_shifts_rule.md`, plan `reports/daily_printers_prereg.md`, code `scripts/two_shifts.py`, paper `paper/shifts/README.md`.
+- Day shift (noise area, long/short) and night shift (close to 09:31) have a link of 0.00. Real QQQ since 2017: 31.8%/yr, drop 17%, 62% of weeks up, $54 average week per $10,000, 2026 +21%. Double cost and a minute late: 22%/yr, $40 a week.
+- Failed on both indices: 5-minute opening range, last half hour, big-day chase, VWAP rider, gap fade. Stocks-in-play breakout not run here: others' 2026 tests lose after costs, so the download was cancelled.
+- The live Yahoo feed matched the test data on the 3 comparable days to within 0.04 points.
