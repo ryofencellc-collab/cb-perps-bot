@@ -462,3 +462,9 @@ Plan `reports/new_payers_prereg.md`; code `scripts/new_payers.py`, `scripts/worl
 - Crypto weekend trend 23%/yr since 2017 (t 2.8), fading: 0.34 per risk in 2024-26, -13.5% in 2025. 21-23 UTC hours lose after fees. Noise area on crypto loses.
 - Frozen day rule in Germany, UK, France, Euro 50, Japan, Hong Kong, Australia, China: basket 0.69 per risk BEFORE costs, negative at 1 bp a side. Supports the pattern being real; only the Nasdaq version clears its costs.
 - Netting the 16:00 trade when the day shift ends long: small free saving, see script.
+
+## Forced flows (Dec 26): SNAPBACK passes on fresh stocks, added to the paper run
+Rule `reports/snapback_rule.md`, plan `reports/forced_flows_prereg.md`, code `scripts/snap_real.py`, `scripts/snap_glitch.py`, `scripts/forced_flows.py`.
+- Pension month-end rebalancing (SPY vs IEF, last 5 days): positive in every period since 2003, t 3.4, but only about 4%/yr since 2023. Riding 2x funds into the close: loses.
+- Odd-lot tenders: real and small. SEC search refused our download (403), so no own history. On Dec 24: GTE $9.95 = its floor, BARK $9.49 vs $9.50, SEER $1.95 vs $2.05 closing Dec 29.
+- Bitcoin cash-and-carry pays about 3% in 2026 by published figures, below Treasury bills: skipped.
