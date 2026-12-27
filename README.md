@@ -479,3 +479,6 @@ Plan `reports/movers_prereg.md`; code `scripts/movers.py`, `movers_snap.py`, `fu
 
 ## Strictly math: sizing (Dec 26)
 Plan `reports/sizing_math_prereg.md`, rule `reports/math_sizes_rule.md`, code `scripts/sizing_math.py`, `scripts/sizing_doubt.py`. No new signals. After shrinking every edge for luck and later evidence, the best sizes give about $76 a week per $10,000 against $53 at base sizes, with a 4.5% chance of a 25% drop in a year. Paper traded from day 1.
+
+## Strictly math, part 2: paydays (Dec 26)
+Plan `reports/payout_math_prereg.md`, rule `reports/payday_rule.md`, code `scripts/payout_math.py`, `scripts/payout_days.py`. Taking 75% of new profit averages $67 a week per $10,000 against $22 for a fixed weekly amount at similar safety, but pays in only about 28% of weeks. Shrinking size after losses failed its mark. Payday tracked in the paper run from day 1.

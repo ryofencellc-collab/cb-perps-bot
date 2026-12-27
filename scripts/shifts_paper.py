@@ -63,6 +63,13 @@ def trades(G,i,look=14):
         c=F[i,t]; w=1 if c>max(max(op[i],pc)*(1+sg[t]),vw[i,t]) else -1 if c<min(min(op[i],pc)*(1-sg[t]),vw[i,t]) else 0
         if w!=p: h=570+t+1; o.append(f"{h//60}:{h%60:02d} {('SHORT','FLAT','LONG')[w+1]} at {NX[i,t]:.2f}"); p=w
     return L,o
+def payday(r,share=.75):
+    """Every 5th trading day take a share of profit above the highest balance so far."""
+    v=hw=1e4; paid=0.; days=0
+    for i,x in enumerate(r):
+        v*=1+x
+        if i%5==4 and v>hw: p=share*(v-hw); v-=p; paid+=p; days+=1; hw=v
+    return v,paid,days
 def main(go=True):
     if go: fetch(); fetch_snap()
     G=load(); B=book(G); q,l,A=snap_book(pd.read_csv(SF)) if os.path.exists(SF) else (pd.Series(dtype=float),pd.Series(dtype=float),pd.DataFrame()); f=pd.read_csv(f"{R}/data/macro/fred_DFF.csv").set_axis(["d","r"],axis=1); rf=(pd.to_numeric(f.r,errors="coerce").set_axis(pd.to_datetime(f.d))/100).ffill().shift(2)
@@ -70,6 +77,7 @@ def main(go=True):
     if n:
         c=lambda x:1e4*(1+x).prod(); L,o=trades(G,len(G[0])-1); wk=(eq/eq.shift(1).fillna(1e4)-1).add(1).resample("W-FRI").prod()-1
         t+=[f"Trading day {n} of 60. Last day {s.index[-1].date()}. Started {START} with $10,000.\n","| | Value |","|---|---|",f"| **Two shifts** | **${eq.iloc[-1]:,.0f}** |",f"| **Two shifts + snapback (half size)** | **${c((1+s.night)*(1+s.day)*(1+s.snap)-1):,.0f}** |",f"| **Math sizes (day 1.5, night 0.75, snapback 1.0)** | **${c((1+.75*s.night)*(1+s.big_day)*(1+2*s.snap)-1):,.0f}** |",f"| Bigger size (day 3x, night 1.5x) | ${c((1+s.big_night)*(1+s.big_day)-1):,.0f} |",f"| Day shift only | ${c(s.day):,.0f} |",f"| Night shift only | ${c(s.night):,.0f} |",f"| Just hold QQQ | ${c(s.qqq):,.0f} |",f"| Worst drop so far | {(eq/eq.cummax().clip(lower=1e4)-1).min()*100:.1f}% |",f"| Weeks up | {(wk>0).sum()} of {len(wk)} |",f"\nLast day: night {s.night.iloc[-1]*100:+.2f}%, day {s.day.iloc[-1]*100:+.2f}% (size {L:.1f}x): "+("; ".join(o) if o else "no trade")]
+        v,pd_,k=payday((1+.75*s.night)*(1+s.big_day)*(1+2*s.snap)-1); t+=[f"\nPayday test (math sizes, every 5 trading days take 75% of new profit): paid out ${pd_:,.0f} over {k} of {n//5} paydays, ${v:,.0f} left in the account."]
         s.assign(value=eq).round(6).to_csv(f"{P}/daily.csv")
     else: t+=[f"Starts {START}. History days loaded: {len(G[0])}."]
     if len(A):
