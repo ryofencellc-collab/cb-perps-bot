@@ -1,0 +1,22 @@
+name: gld-chain
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/gld-chain.yml"]
+permissions:
+  contents: write
+jobs:
+  chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install yfinance pandas && python scripts/fetch_gld_chain.py
+      - run: |
+          git config user.name "Dillon Harry"
+          git config user.email "ryofencellc-collab@users.noreply.github.com"
+          cp -r out /tmp/out && git checkout --orphan gx-chain && git rm -rfq . || true
+          mkdir -p gx && cp /tmp/out/* gx/ && git add gx && git commit -qm "GLD chain" && git push -f -q origin gx-chain

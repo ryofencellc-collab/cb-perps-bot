@@ -11,3 +11,7 @@ E. Crowded positions: money-manager net position / open interest, 3-year percent
    Uses Tuesday data only from the following Monday open. Reason: crowded trades unwind.
 Pass: positive after costs in 2015-2022 and 2023-2026 (and before 2015 where data exist), t above 2.5 because five ideas are tested,
 worst loss survivable on $10k.
+
+## Amendment (before running): C was start-day dependent (put side looked perfect on 1 of 21 start days). From now on every option result
+is the average of all 21 start days (a new 1/21 position each day). C2 two-sided: sell the 1sd/2sd put spread if gold is above its close
+60 days ago, the call spread if below. Volatility input haircut by 1 point (GVZ sits above at-the-money). Stats use non-overlapping months.
