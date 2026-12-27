@@ -476,3 +476,6 @@ Plan `reports/movers_prereg.md`; code `scripts/movers.py`, `movers_snap.py`, `fu
 - Skipping the QQQ night after a late rise on big days: better in 3 of 4 periods, mark was 4.
 - Adding the month-end trade: $81 to $84 a week, but not better in 2026 or 2017-22: not adopted.
 - Two Shifts + Snapback, average profit cut in half: about $42 a week per $10,000, 13% chance of a losing year.
+
+## Strictly math: sizing (Dec 26)
+Plan `reports/sizing_math_prereg.md`, rule `reports/math_sizes_rule.md`, code `scripts/sizing_math.py`, `scripts/sizing_doubt.py`. No new signals. After shrinking every edge for luck and later evidence, the best sizes give about $76 a week per $10,000 against $53 at base sizes, with a 4.5% chance of a 25% drop in a year. Paper traded from day 1.
