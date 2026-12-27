@@ -401,3 +401,11 @@ Plan and pass rules: `reports/gold_eastwest_prereg.md`. Scripts: `gold_eastwest`
 - Closest: long GLD nights only while the 60d trend is up: 5.8%/yr after 1 bp per trade, worst drop 33%. At 3 bps it falls to 2.6%/yr.
 - DOWNGRADE of the 60-day long/short trend rule: on 22 years of GLD it made 4.8%/yr with a 47% worst drop; its shorts lost 2.9%/yr. 2015-2026 alone flattered it.
 - CORRECTION: the prior-day sweep test in "Popular gold-trader setups" had a date bug and never traded. Fixed: 1R -0.13R, 2R -0.08R per trade.
+
+## Gold trades that do not need a direction call (Dec 26), plan in `reports/gold_structural_prereg.md`
+Nothing passed. Scripts: `gold_structural.py`, `gold_miners.py`, `gold_puts.py`. Data: branches `gx-*`.
+- Miners (GDX) long night / short day: +30%/-25% a year with official open prices is a data mirage. On real minute prices both sides after costs: -4.8 bp a day, -17% a year.
+- Iron condors on GLD: about zero (+0.65% of risk a month, t 0.3), negative 2023-26. An apparently perfect put-side result was one lucky start day out of 21.
+- Put spreads (all start days, marked daily): +25% of risk a year, worst drop 210% of risk; beyond plain gold exposure t 1.0; gone if option vol is 2 points lower. Model credit 1.48 vs real quotes 1.49-1.57 on Dec 24.
+- Shorting both leveraged funds: loses with a 5% borrow cost in 2023-26. Fading crowded futures positions: zero. Miners-vs-gold gaps: zero.
+- Confirmed on separate GLD minute data since 2017: nights +4.9 bp before costs (t 3.0, 8 of 10 years up), day session zero.
