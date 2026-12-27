@@ -435,3 +435,10 @@ Plan `reports/printers2026_prereg.md`; code `scripts/printers2026.py`, `printers
 - Hedged against the market the stack has no reliable edge (2.7%/yr, t 0.8): most of the return is the stock market plus leverage.
 - Crypto: trend long/short +10% in 2026 with a 72% past drop; leaders minus laggards -46%.
 - Stock tests use true members on each day, but prices are missing for 25% of 2016 members and 1% of 2026 members, so old stock results are flattered.
+
+## GitHub strategies (Dec 26): one real lead, the Nasdaq "noise area" day-trading rule
+Marks `reports/github_prereg.md`; code `scripts/noise_area.py`, `scripts/github_combo.py`; results `reports/noise_area.csv`. Rule: Zarattini, Aziz, Barbon 2024, rebuilt from the published description.
+- Nasdaq index 2015-26, max 4x, 0.5 bp a side: 15%/yr, worst drop 19%, per risk 1.05, 2026 +11%, long and short. Real QQQ prices since 2017 (max 2x): 17%/yr, drop 15%, day link 0.98.
+- Weaker since publication (May 2024): per risk 0.45 to 0.77 depending on size and prices; one minute late plus 1 bp cost it is about zero. S&P faded; fails on gold, silver, oil, copper after costs.
+- COMBO, fixed weights (noise max 2x + half gold rule + half TQQQ rule), real QQQ since 2017: 36%/yr, drop 17%, 2026 +5% (below SPY's 10%).
+- IBS dip buying at 3x: 21%/yr, drop 39%, no better than holding QQQ for the risk. NostalgiaForInfinity and other public crypto bots: only judged from intoApex's forward test.
