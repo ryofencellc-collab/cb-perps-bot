@@ -409,3 +409,7 @@ Nothing passed. Scripts: `gold_structural.py`, `gold_miners.py`, `gold_puts.py`.
 - Put spreads (all start days, marked daily): +25% of risk a year, worst drop 210% of risk; beyond plain gold exposure t 1.0; gone if option vol is 2 points lower. Model credit 1.48 vs real quotes 1.49-1.57 on Dec 24.
 - Shorting both leveraged funds: loses with a 5% borrow cost in 2023-26. Fading crowded futures positions: zero. Miners-vs-gold gaps: zero.
 - Confirmed on separate GLD minute data since 2017: nights +4.9 bp before costs (t 3.0, 8 of 10 years up), day session zero.
+
+## Best return on capital in gold (Dec 26), rule in `reports/gold_sized_trend_rule.md`
+- Works better than holding: long-or-cash gold sized by swings and by share of 20/60/120/250-day trends up. 12.7%/yr vs 9.8% (2005-26), and 7.3% vs 3.0% on untouched 1975-2004, where cash made 6.9%.
+- Failed: buying options with the trend (t 0.1), selling at-the-money spreads with the trend (t 0.2), 66 daily patterns (2 of 132 passed, about luck), January effect (3.7% avg since 2005, but up only 13 of 30 in 1975-2004).
