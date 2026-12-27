@@ -482,3 +482,7 @@ Plan `reports/sizing_math_prereg.md`, rule `reports/math_sizes_rule.md`, code `s
 
 ## Strictly math, part 2: paydays (Dec 26)
 Plan `reports/payout_math_prereg.md`, rule `reports/payday_rule.md`, code `scripts/payout_math.py`, `scripts/payout_days.py`. Taking 75% of new profit averages $67 a week per $10,000 against $22 for a fixed weekly amount at similar safety, but pays in only about 28% of weeks. Shrinking size after losses failed its mark. Payday tracked in the paper run from day 1.
+
+## Eight new causes (Dec 27): the JANUARY FUND TRADE passes, seven fail
+Plan and results `reports/causes_prereg.md`, rule `reports/january_rule.md`, code `scripts/causes.py`, `scripts/causes_local.py`, `scripts/cef_break.py`, `scripts/cef_lazy.py`. Passed: 20 most beaten-down closed-end funds from late December to late January, +2.7% hedged on average, 14 of 18 up. Paper run Dec 28 to Jan 25 in `paper/january/`.
+Failed: S&P 500 losers in January, Asian funds after home close, dividend chasers, earnings run-up / night / drift, Treasury auctions, leveraged-fund decay, VIX roll. A weekly closed-end fund trade makes about 10% a year before costs but fails after them (t 1.7 at 10 bp).

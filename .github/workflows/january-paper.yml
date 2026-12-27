@@ -1,0 +1,26 @@
+name: january-paper
+# Paper run of the January closed-end fund trade, once after each US close. No broker, no real money.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "12 23 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["scripts/january_paper.py", ".github/workflows/january-paper.yml"]
+permissions:
+  contents: write
+concurrency: january-paper
+jobs:
+  day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy yfinance && python scripts/january_paper.py
+      - run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add paper/january && git diff --cached --quiet || git commit -qm "January paper $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
