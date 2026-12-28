@@ -1,0 +1,18 @@
+# New information, not new formulas (marks set Dec 28 2026 before any of this data arrived)
+Price formulas are used up (see the math exam). Each idea here uses data never seen in this project and has a reason: someone is forced to trade, or knows more.
+## G Dealer positioning (SqueezeMetrics GEX and DIX, daily since 2011, known the evening before)
+Reason: dealers short gamma must buy rises and sell falls, which feeds trends; long gamma they do the opposite. Our day shift is a trend trade.
+G1 Day shift of Two Shifts: average on days when GEX is in the lower half of its past year against the upper half. Real only if the gap is positive in 2017-21 and 2022-26, t above 2, and survives inside high-VIX days and low-VIX days separately.
+G2 If G1 is real: day size 1.5x (max 3x) in the lower half, 0.5x in the upper half. Return per risk and weekly dollars must both rise in both eras.
+G3 DIX (hidden buying): S&P long when DIX is in the top fifth of its past year, short in the bottom fifth, held 5 days in slices. Alpha t above 2.5 for 2012-2026, positive in three eras and 2026.
+## F Short sellers (FINRA daily off-exchange short volume, Aug 2018 on)
+S&P 500 members. Short share of volume over 1, 5 or 20 days against the stock's own past 60 days. Long one fifth, short the other fifth, hold 1 or 5 days, next close, 5 bp a side. The direction is learned on Nov 2018-2021 (12 versions with direction), judged on 2022-2026: t above 2.5, positive in 2022-23, 2024-25 and 2026.
+## I Insiders (SEC Form 4, open-market buys by officers and directors)
+S&P 500 members at the time. Signal: 2 or more different insiders buy $200k or more in all within 30 days. Buy the close after the filing, hold 20 or 60 days, hedge with SPY, max 10% a stock, 5 bp a side. Positive in 2015-18, 2019-22, 2023-26 and t above 2.5.
+## L Forced sellers in crypto (Binance open interest every 5 minutes)
+Reason: when open interest collapses while price runs, positions are being liquidated by force and the push should snap back. BTC ETH SOL XRP DOGE.
+Event: open interest falls in 1 hour by more than its past-30-day 99.5% or 99.9% worst hour, and price moved over 2 normal hours. Take the other side one bar later, hold 1, 4 or 24 hours, one trade a coin. 8 bp round trip. 6 versions picked on 2022-2023, judged on 2024, 2025, 2026: all positive, t above 2.5 by day, 40+ trades a year.
+L2 Crowd fade: retail long/short account ratio against its past 30 days; bet against it daily, hold 1, 3 or 7 days. 3 versions, same years.
+## C Futures positions (CFTC weekly report, 2006 on)
+About 20 markets matched to funds. Follow commercial hedgers when their net position is in the top or bottom fifth of three years; trade the Monday close after the Friday release, hold until the next. Also the reverse. Picked on 2009-2016, judged on 2017-2026: alpha over holding everything t above 2.5, 2026 positive.
+Eleven ideas, about 35 versions in all. At this many, one or two will look good by luck, so anything that passes goes to paper only.

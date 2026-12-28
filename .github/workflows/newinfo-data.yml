@@ -1,0 +1,26 @@
+name: newinfo-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_newinfo.py", ".github/workflows/newinfo-data.yml"]
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [finra, insiders, oi, cot]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas pyarrow
+      - run: git clone -q --depth 1 https://github.com/fja05680/sp500.git sp500
+      - run: python scripts/fetch_newinfo.py ${{ matrix.part }}
+      - run: |
+          mkdir -p /tmp/o && cp -r out/* /tmp/o/ && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git checkout --orphan ni-${{ matrix.part }} && git rm -rfq . && rm -rf sp500 out && mkdir -p ni && cp /tmp/o/* ni/ && git add -f ni && git commit -qm "newinfo ${{ matrix.part }}" && git push -qf origin ni-${{ matrix.part }}
