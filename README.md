@@ -496,3 +496,6 @@ Plan and results `reports/flow_math_prereg.md`, code `scripts/flow_math.py`, `sc
 
 ## The math exam (Dec 28): 90 methods, no winner
 Rules and results `reports/math_exam_prereg.md`, grades `reports/math_exam_grades.csv` and `reports/math_exam_slow.csv`, code `scripts/math_exam.py`, `math_grade.py`, `math_more.py`, `math_last.py`. Eleven branches of math, 32 funds plus 68 fresh funds, 2017-2026 judged against holding everything and a luck line: 0 winners, 1 helped slightly, 54 hurt, 35 did nothing. Math forecasts the size of swings (30-46% a month ahead), not direction (under 0.5%). Trading costs kill the few real short-term signals. No betting system creates an edge.
+
+## New information (Dec 28): dealers, short sellers, open interest, futures positions, the crypto crowd
+Plan and results `reports/newinfo_prereg.md`, code `scripts/newinfo.py`, `scripts/gex_test.py`, `scripts/crowd_test.py`. No pass. Dealer gamma (data: SqueezeMetrics, https://squeezemetrics.com/monitor/dix) helps the day shift but misses its mark (t 1.8). FINRA short volume, forced crypto liquidations and CFTC positions fail. Betting against Binance's retail accounts is a real but small and fading effect: t 2.1 on 48 fresh coins, +6.5% a year, flat in 2024 and 2026.

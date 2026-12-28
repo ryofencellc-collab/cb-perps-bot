@@ -25,3 +25,9 @@ Coins: a list written from memory of what traded in 2021, dead ones included: BN
 Costs 8 bp a side (these coins are thinner than the first five), funding ignored here and checked after.
 Marks: t above 3 for 2022-2026, positive in at least 4 of 5 years and in 2026, profit left after removing the average coin (alpha t above 2.5), more than 60% of coins positive, and a one-day delay still positive.
 Controls: betting WITH the crowd must lose, and the same rule using the past 3-day price move instead of the crowd must do clearly worse (otherwise it is just a price reversal).
+
+## L3 result: FAILS its marks, but it is a real, small, fading effect
+Data note: the first download read the day's first crowd value instead of its last on about a third of days (stale, not peeking). Fixed and rerun; numbers below are the fixed run.
+48 fresh coins 2022-2026, after 8 bp a side: t 2.1 (needed 3), +6.5% a year, drop 10%, 75% of coins positive, link with the coin market zero. Years: +12.0, +15.7, -0.9, +6.9, -0.4%. Needed 4 of 5 years and 2026 positive: only 3 of 5.
+Evidence that it is real: t 2.7 before costs against a luck line of 1.6; betting with the crowd loses (t -3.2); a plain 3-day price reversal loses (t -1.1).
+Evidence that it is fading: nearly all of the profit is 2022-2023. Not sent to paper.
