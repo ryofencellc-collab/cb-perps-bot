@@ -1,0 +1,91 @@
+branch,method,A pick,A judge,A 26,B pick,B judge,B 26,both
+Statistics,"Average return, 20 days",-0.017,-0.146,-2.988,-0.196,0.031,0.971,-0.058
+Statistics,"Average return, 60 days",0.63,-0.459,-3.41,0.644,-0.291,-0.104,-0.375
+Statistics,"Average return, 250 days",-0.057,0.616,5.704,0.376,0.711,4.928,0.664
+Statistics,"Regression line, 60 days",0.39,-0.37,-2.861,0.337,-0.284,-0.847,-0.327
+Statistics,"Regression line, 120 days",0.7,-0.776,3.792,0.697,-0.814,3.912,-0.795
+Statistics,Exponential averages 16/64,-0.037,-0.372,-3.115,-0.407,-0.025,0.661,-0.198
+Statistics,Holt double smoothing,0.177,-1.056,-1.16,0.391,-1.139,-2.121,-1.098
+Statistics,"Autoregression, 1 day",-0.841,-2.119,0.959,-1.094,-0.779,0.569,-1.449
+Statistics,"Autoregression, 5 days",-2.515,-3.474,-1.837,-1.467,-1.421,-2.645,-2.447
+Statistics,Variance ratio test,-0.9,-1.591,1.673,-1.025,-0.724,1.931,-1.158
+Statistics,Hurst exponent,-0.767,-2.482,-1.008,-0.003,-1.644,-3.153,-2.063
+Statistics,Runs test,-1.624,-1.912,2.321,-0.631,-0.011,6.154,-0.962
+Statistics,"Reversal, 5 days",-0.77,-0.23,0.553,-0.328,-0.877,-1.775,-0.554
+Statistics,Bollinger z-score reversal,-0.519,-0.454,-0.112,-0.13,-0.541,-4.084,-0.498
+Statistics,Ornstein-Uhlenbeck pull,-0.861,-1.861,-2.747,-0.277,-1.437,-4.688,-1.649
+Statistics,Skewness (sell lottery),0.711,0.319,-4.121,0.77,0.896,-3.441,0.608
+Statistics,Kurtosis (fat tails),-1.305,0.705,13.812,0.302,0.099,5.57,0.402
+Statistics,"Median return, 120 days",0.881,0.873,5.59,0.732,1.069,11.044,0.971
+Statistics,Share of up days,0.844,1.007,4.777,0.711,1.011,9.46,1.009
+Signal processing,Fourier cycles,-0.424,-2.09,2.708,1.078,0.095,-5.797,-0.997
+Signal processing,Wavelet smoothing,0.374,-0.515,-5.039,0.372,-0.281,-2.875,-0.398
+Signal processing,Savitzky-Golay slope,-0.566,-0.28,-0.579,-0.341,-0.357,2.612,-0.318
+Signal processing,Hodrick-Prescott trend,0.005,-0.056,-3.24,-0.162,0.054,-0.14,-0.001
+Signal processing,Kalman filter trend,-0.191,-0.107,-1.88,-0.366,-0.054,1.612,-0.081
+Signal processing,"Band-pass cycle, 20 days",-0.92,-2.208,-5.976,-0.362,-1.049,-5.815,-1.628
+Signal processing,Singular spectrum forecast,-0.891,-0.394,2.812,-0.915,-0.753,2.075,-0.573
+Probability,Hidden Markov model,0.364,0.735,-0.462,-0.295,-0.542,-3.006,0.097
+Probability,Bayesian change point,0.338,0.267,-0.914,0.404,0.214,0.178,0.24
+Probability,"Markov chain, 3 days",0.09,-0.301,4.324,0.438,0.626,2.642,0.162
+Probability,CUSUM alarm,-0.659,0.293,-1.72,0.189,1.076,2.002,0.684
+Probability,Bayesian average (all history),0.388,0.798,0.007,1.103,1.55,6.647,1.174
+Probability,Day-of-week averages,-0.565,-1.895,-0.938,-0.488,-2.928,-0.988,-2.412
+Probability,Same month in past years,-1.615,-1.019,-2.113,0.534,-1.066,-5.351,-1.043
+Linear algebra,PCA leftovers snap back,0.109,0.394,7.35,-0.617,-3.057,-6.537,-1.332
+Linear algebra,PCA factor momentum,1.589,-0.569,6.202,0.7,-0.383,-1.844,-0.476
+Linear algebra,Rank by past year,0.78,1.146,3.422,2.767,1.74,-0.644,1.443
+Linear algebra,"Rank by past week, reversed",-1.193,-0.463,-1.993,-2.753,-1.766,-4.046,-1.115
+Linear algebra,Low beta over high beta,0.631,-0.065,1.623,-2.542,-1.723,-4.935,-0.894
+Linear algebra,Low swing over high swing,2.726,-0.959,-5.295,1.921,-1.632,-6.293,-1.296
+Linear algebra,Every market predicts every market,1.535,-0.088,3.012,0.257,-0.883,0.907,-0.485
+Linear algebra,Random matrix cleaned version,0.769,-0.735,1.534,-0.058,0.879,-1.302,0.072
+Linear algebra,Cointegrated pairs,0.0,-0.211,-4.802,-0.802,-1.024,-5.583,-0.617
+Linear algebra,Rough paths lead-lag,-1.293,-0.069,-3.01,-0.861,-0.429,-5.208,-0.249
+Chaos and information,"Low entropy, follow trend",-0.69,-1.353,-3.809,-1.355,-0.112,-7.62,-0.732
+Chaos and information,Fractal dimension,-0.328,-0.149,-4.0,-0.289,-0.061,2.277,-0.105
+Chaos and information,Nearest look-alike weeks,-1.503,-1.894,-0.988,0.2,-0.16,0.426,-1.027
+Chaos and information,Compression predictor,-0.074,0.254,2.647,1.246,0.87,2.941,0.562
+Chaos and information,Mutual information leader,0.853,-0.796,1.12,0.179,-0.885,-0.264,-0.841
+Chaos and information,"Bubble curvature, bet against",-0.951,0.606,-2.426,-0.9,0.437,-10.838,0.522
+Risk physics,Turbulence (Mahalanobis),0.398,1.427,1.083,0.737,0.577,0.185,1.002
+Risk physics,Absorption ratio,-0.552,0.603,-0.619,-0.163,-0.563,-2.303,0.02
+Risk physics,Hawkes shock clusters,-0.974,0.47,-0.088,-0.82,0.303,-1.556,0.386
+Risk physics,Extreme value tail index,-0.88,0.836,-4.093,0.065,1.062,1.082,0.949
+Risk physics,Topology (persistent holes),1.299,-1.629,-1.756,0.767,-1.089,-1.172,-1.359
+Risk physics,"Swing targeting, market-wide",0.156,1.221,-0.121,-0.244,0.785,-0.946,1.003
+Risk physics,Volatility premium timing,0.765,0.052,1.533,1.267,-0.262,0.063,-0.105
+Online learning,Exponentiated gradient,0.086,0.286,3.49,1.66,0.725,4.98,0.506
+Online learning,Passive-aggressive reversion,-1.473,-0.484,4.686,-0.547,1.05,5.241,0.283
+Online learning,Moving-average reversion (OLMAR),-1.742,-1.738,2.165,-1.435,-0.49,-3.32,-1.114
+Online learning,Follow the leader,0.392,1.385,-7.236,1.136,-1.027,-2.942,0.179
+Online learning,Multiplicative weights,0.544,0.295,1.39,0.584,0.267,2.89,0.281
+Online learning,Bandit (explore and exploit),-1.947,-1.211,-4.147,1.564,1.042,-2.267,-0.085
+Online learning,Q-learning,-1.937,-1.26,-1.755,-0.582,-0.651,-0.169,-0.956
+Online learning,Universal portfolio (Cover),-1.924,-0.199,3.725,-0.104,0.065,-0.584,-0.067
+Portfolio math,Equal weight,-2.028,-0.32,3.438,-0.336,0.055,-0.745,-0.133
+Portfolio math,Risk parity,-0.908,-1.807,4.318,1.102,-1.452,-2.091,-1.63
+Portfolio math,Minimum variance,1.037,-1.299,-6.116,0.623,-1.503,-8.432,-1.401
+Portfolio math,"Minimum variance, shrunk",2.0,-1.514,-2.341,0.097,-2.722,-8.463,-2.118
+Portfolio math,"Minimum variance, random matrix",2.103,-1.478,-7.897,1.111,-1.869,-10.366,-1.673
+Portfolio math,Hierarchical risk parity,1.412,-0.839,1.202,-0.491,-0.14,-8.961,-0.489
+Portfolio math,Markowitz best mix,1.14,0.653,1.619,0.947,2.535,2.737,1.594
+Portfolio math,Black-Litterman style,1.5,1.134,2.29,1.854,2.955,2.717,2.045
+Folk math,Fibonacci levels,-1.169,-0.667,-2.071,-0.163,-0.525,2.553,-0.596
+Folk math,Fibonacci averages 21/55,-0.535,0.02,-1.158,-0.661,0.068,3.357,0.044
+Folk math,Moon phase,-3.712,-2.856,-3.532,-3.146,-2.061,-3.644,-2.459
+Folk math,Gann 144-day square,-0.026,-2.319,-1.509,-0.076,-1.71,-0.624,-2.015
+Fake,Digits of pi,-3.731,-4.525,-0.026,-2.507,-5.071,-1.78,-4.798
+Machine learning,Ridge regression,-1.903,-0.851,3.408,-2.066,-1.921,-8.159,-1.386
+Machine learning,Lasso,-1.812,-1.794,-1.231,-1.269,-1.553,-2.735,-1.673
+Machine learning,Logistic regression,-1.973,-0.311,3.544,-1.785,-1.537,-3.41,-0.924
+Machine learning,Naive Bayes,-0.719,-1.121,1.488,-0.374,-0.366,2.01,-0.743
+Machine learning,Quadratic discriminant,-2.423,-1.214,-0.071,-1.441,-0.297,-0.784,-0.756
+Machine learning,Partial least squares,-2.043,-0.788,1.839,-1.772,-1.657,-8.042,-1.222
+Machine learning,Random forest,-1.518,-1.031,0.286,-1.259,-2.502,-5.382,-1.767
+Machine learning,Gradient boosting,-1.456,-1.816,-4.682,-0.693,-1.817,-4.178,-1.817
+Machine learning,Neural network,-1.533,-0.2,3.543,-0.404,-1.743,-2.66,-0.971
+Machine learning,Support vector machine,-1.457,0.489,1.77,-1.309,-1.07,-1.846,-0.29
+Machine learning,K nearest neighbours,-1.332,-0.412,5.187,-1.022,-0.432,0.033,-0.422
+Machine learning,Gaussian process,-1.591,0.58,2.887,-1.988,-2.089,-2.058,-0.754
+Machine learning,"Best of 3,000 random formulas",-1.795,-0.242,5.061,-1.399,0.252,3.62,0.005

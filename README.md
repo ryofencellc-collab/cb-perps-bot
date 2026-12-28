@@ -493,3 +493,6 @@ Snapback does not spread to other stocks with 2x funds, and over half its profit
 
 ## Flow math (Dec 28): order flow measured for the first time, not tradable
 Plan and results `reports/flow_math_prereg.md`, code `scripts/flow_math.py`, `scripts/fetch_flow.py`; 0DTE thesis notes `reports/zerodte_prereg.md`. Six years of signed crypto order flow, one-minute: a normal burst moves price 4 to 8 bp in the same minute and about zero after it. Trading models on flow, on nine markets for the Nasdaq, and on multi-day flow all fail after costs.
+
+## The math exam (Dec 28): 90 methods, no winner
+Rules and results `reports/math_exam_prereg.md`, grades `reports/math_exam_grades.csv` and `reports/math_exam_slow.csv`, code `scripts/math_exam.py`, `math_grade.py`, `math_more.py`, `math_last.py`. Eleven branches of math, 32 funds plus 68 fresh funds, 2017-2026 judged against holding everything and a luck line: 0 winners, 1 helped slightly, 54 hurt, 35 did nothing. Math forecasts the size of swings (30-46% a month ahead), not direction (under 0.5%). Trading costs kill the few real short-term signals. No betting system creates an edge.
