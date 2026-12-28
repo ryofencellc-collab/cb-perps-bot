@@ -1,0 +1,25 @@
+name: crowd-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_crowd.py", ".github/workflows/crowd-data.yml"]
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas pyarrow
+      - run: python scripts/fetch_crowd.py ${{ matrix.part }}
+      - run: |
+          mkdir -p /tmp/o && cp -r out/* /tmp/o/ && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git checkout --orphan cr-${{ matrix.part }} && git rm -rfq . && rm -rf sp500 out && mkdir -p cr && cp /tmp/o/* cr/ && git add -f cr && git commit -qm "crowd ${{ matrix.part }}" && git push -qf origin cr-${{ matrix.part }}

@@ -16,3 +16,12 @@ L2 Crowd fade: retail long/short account ratio against its past 30 days; bet aga
 ## C Futures positions (CFTC weekly report, 2006 on)
 About 20 markets matched to funds. Follow commercial hedgers when their net position is in the top or bottom fifth of three years; trade the Monday close after the Friday release, hold until the next. Also the reverse. Picked on 2009-2016, judged on 2017-2026: alpha over holding everything t above 2.5, 2026 positive.
 Eleven ideas, about 35 versions in all. At this many, one or two will look good by luck, so anything that passes goes to paper only.
+
+## Results: G fails (gap t 1.8, needed 2, mostly before 2022), F fails, L fails, C fails. I not tested: the SEC site refuses automated downloads and I did not work around it.
+L2 (crowd fade) misses its mark on five coins: 2024 +10%, 2025 +2%, 2026 +13%, t 1.4. But it was positive in every year, so it gets ONE fair retest.
+## L3 CROWD FADE ON 48 FRESH COINS (written before the data was requested)
+Rule frozen as picked: each day at 00:00 UTC, log of Binance's long/short ACCOUNT ratio against its past 30 days, clipped at 2; bet against it, held in 3 daily slices, each coin sized by its own 30-day swings. Prices from the next day on.
+Coins: a list written from memory of what traded in 2021, dead ones included: BNB ADA AVAX DOT LTC LINK MATIC LUNA FTM ATOM NEAR SAND MANA AXS GALA FIL EOS ETC BCH TRX XLM ALGO VET THETA ICP AAVE UNI SUSHI CRV COMP 1000SHIB FTT SRM RUNE WAVES ZEC DASH XMR IOTA NEO KSM EGLD HBAR ONE CHZ ENJ DYDX OMG.
+Costs 8 bp a side (these coins are thinner than the first five), funding ignored here and checked after.
+Marks: t above 3 for 2022-2026, positive in at least 4 of 5 years and in 2026, profit left after removing the average coin (alpha t above 2.5), more than 60% of coins positive, and a one-day delay still positive.
+Controls: betting WITH the crowd must lose, and the same rule using the past 3-day price move instead of the crowd must do clearly worse (otherwise it is just a price reversal).
