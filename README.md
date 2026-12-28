@@ -490,3 +490,6 @@ Failed: S&P 500 losers in January, Asian funds after home close, dividend chaser
 ## Same-day causes (Dec 27): eight tests, none pass, SNAPBACK DOWNGRADED
 Plan and results `reports/dayclock_prereg.md`, code `scripts/dayclock.py`, `scripts/inplay.py`, `scripts/snap_everywhere.py`, `scripts/snap_hedged.py`, `scripts/snap_demote.py`. Failed: opening-range breakout on stocks in play (1,500 stocks, last 60 days, and 42 stocks since 2021: loses before costs), Bitcoin fixing hour, stock twins, oil report, closed-end fund extremes, Treasury auction days.
 Snapback does not spread to other stocks with 2x funds, and over half its profit was market direction. Plan of record is Two Shifts alone, about $38 a week per $10,000; earlier numbers with Snapback ($76, $67) were too high.
+
+## Flow math (Dec 28): order flow measured for the first time, not tradable
+Plan and results `reports/flow_math_prereg.md`, code `scripts/flow_math.py`, `scripts/fetch_flow.py`; 0DTE thesis notes `reports/zerodte_prereg.md`. Six years of signed crypto order flow, one-minute: a normal burst moves price 4 to 8 bp in the same minute and about zero after it. Trading models on flow, on nine markets for the Nasdaq, and on multi-day flow all fail after costs.
