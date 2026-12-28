@@ -24,7 +24,9 @@ for c in C:
     def me(d):
         z=get(f"{B}daily/metrics/{s}/{s}-metrics-{d:%Y-%m-%d}.zip")
         if z is None: return None
-        x=pd.read_csv(z.open(z.namelist()[0])).iloc[-1]; return dict(d=d,stamp=str(x.create_time),crowd=x.count_long_short_ratio,topacc=x.count_toptrader_long_short_ratio,toppos=x.sum_toptrader_long_short_ratio,oi=x.sum_open_interest)
+        x=pd.read_csv(z.open(z.namelist()[0])); x=x[x.create_time.astype(str).str[:10]==f"{d:%Y-%m-%d}"].sort_values("create_time")
+        if not len(x): return None
+        x=x.iloc[-1]; return dict(d=d,stamp=str(x.create_time),crowd=x.count_long_short_ratio,topacc=x.count_toptrader_long_short_ratio,toppos=x.sum_toptrader_long_short_ratio,oi=x.sum_open_interest)
     with ThreadPoolExecutor(24) as e: M=[k for k in e.map(me,pd.date_range("2021-10-01","2026-12-27")) if k]
     if not K or not M: print(c,"no data",len(K),len(M)); continue
     k=pd.concat(K).drop_duplicates("d").set_index("d"); x=k.join(pd.DataFrame(M).set_index("d"),how="outer")
