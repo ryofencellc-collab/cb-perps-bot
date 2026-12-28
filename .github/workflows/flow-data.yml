@@ -1,0 +1,22 @@
+name: flow-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_flow.py", ".github/workflows/flow-data.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install yfinance pandas pyarrow && python scripts/fetch_flow.py
+      - run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          cp -r out /tmp/out && git checkout --orphan flow-data && git rm -rfq . || true
+          mkdir -p fd && cp /tmp/out/* fd/ && git add fd && git commit -qm "flow data" && git push -f -q origin flow-data
