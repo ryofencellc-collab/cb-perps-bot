@@ -1,5 +1,8 @@
 date,qty,price,shares,book
 2026-12-28,7,329.0129,7,"Rule, up to 2x"
+2026-12-29,-7,328.7671,0,"Rule, up to 2x"
 2026-12-28,7,329.0129,7,"Rule, no borrowing"
+2026-12-29,-7,328.7671,0,"Rule, no borrowing"
 2026-12-28,-29,328.9471,-29,Long and short
+2026-12-29,-1,328.7671,-30,Long and short
 2026-12-28,30,329.0129,30,Just hold GLD
