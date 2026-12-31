@@ -5,4 +5,5 @@ date,qty,price,shares,book
 2026-12-29,-7,328.7671,0,"Rule, no borrowing"
 2026-12-28,-29,328.9471,-29,Long and short
 2026-12-29,-1,328.7671,-30,Long and short
+2026-12-30,-1,324.3176,-31,Long and short
 2026-12-28,30,329.0129,30,Just hold GLD
