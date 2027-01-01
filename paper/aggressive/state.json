@@ -3,10 +3,10 @@
   "profile": "aggressive",
   "vol_target": 0.4,
   "started": "2026-12-19T20:37:49.023115+00:00",
-  "last_run": "2026-12-31T22:36:33.526308+00:00",
-  "last_decision_day": "2026-12-31",
+  "last_run": "2027-01-01T03:42:31.420532+00:00",
+  "last_decision_day": "2027-01-01",
   "peak": 1000.0,
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "day_start_equity": 1000.0,
   "halted": false,
   "legs": {
@@ -23,22 +23,22 @@
   },
   "last_plan": {
     "BTC": {
-      "signal": -0.0657,
-      "vol": 0.7771,
-      "price": 50973.49,
+      "signal": -0.0672,
+      "vol": 0.779,
+      "price": 49217.52,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-30"
+      "signal_day": "2026-12-31"
     },
     "ETH": {
-      "signal": -0.0525,
-      "vol": 0.7977,
-      "price": 1635.0,
+      "signal": 0.0189,
+      "vol": 0.7976,
+      "price": 1589.04,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-30"
+      "signal_day": "2026-12-31"
     }
   }
 }
