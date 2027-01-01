@@ -1,6 +1,6 @@
 {
  "started": "2026-12-19T20:42:06.547683+00:00",
- "runs": 54,
+ "runs": 55,
  "rug_cache": {
   "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump": {
    "checked": "2026-12-27T11:06:31.327377+00:00",
@@ -15,13 +15,13 @@
    "risks": []
   },
   "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": {
-   "checked": "2027-01-01T13:54:57.509025+00:00",
+   "checked": "2027-01-01T21:04:48.469953+00:00",
    "score": 1,
    "rugged": false,
    "risks": []
   },
   "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": {
-   "checked": "2027-01-01T13:54:57.509025+00:00",
+   "checked": "2027-01-01T21:04:48.469953+00:00",
    "score": 1,
    "rugged": false,
    "risks": []
@@ -62,7 +62,7 @@
    "risks": []
   },
   "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": {
-   "checked": "2027-01-01T13:54:57.509025+00:00",
+   "checked": "2027-01-01T21:04:48.469953+00:00",
    "score": 1,
    "rugged": false,
    "risks": []
@@ -155,7 +155,7 @@
    ]
   },
   "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC": {
-   "checked": "2027-01-01T13:54:57.509025+00:00",
+   "checked": "2027-01-01T21:04:48.469953+00:00",
    "score": 1,
    "rugged": false,
    "risks": []
@@ -192,7 +192,7 @@
    "risks": []
   },
   "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH": {
-   "checked": "2027-01-01T13:54:57.509025+00:00",
+   "checked": "2027-01-01T21:04:48.469953+00:00",
    "score": 77,
    "rugged": false,
    "risks": [
@@ -269,7 +269,7 @@
    ]
   },
   "6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh": {
-   "checked": "2027-01-01T13:54:57.509025+00:00",
+   "checked": "2027-01-01T21:04:48.469953+00:00",
    "score": 29,
    "rugged": false,
    "risks": [
@@ -299,118 +299,24 @@
      "level": "warn"
     }
    ]
+  },
+  "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": {
+   "checked": "2027-01-01T21:04:48.469953+00:00",
+   "score": 1,
+   "rugged": false,
+   "risks": []
   }
  },
  "rejects": [
-  {
-   "pool": "8hQmHW8rAgQ9DfkQGJVr7qTr9WgAUG5MazYw3963phL8",
-   "name": "AINN / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.0011478660147701079,
-   "min": 0.000756550032845488,
-   "max": 0.0015517864057071542,
-   "last": 0.000756550032845488
-  },
-  {
-   "pool": "C2RqLk5rsfWT9Wj5vrmmUS5NcFFaEedT1dTTtEQh3JWP",
-   "name": "SAM / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.0002614431698933314,
-   "min": 0.00017622616805047875,
-   "max": 0.00047588914278808974,
-   "last": 0.00047588914278808974
-  },
-  {
-   "pool": "GznGgu2kAVx38KE4NV22ykWKmjjsXWUi8533N4QUEjtc",
-   "name": "VIRUS / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 3.251698461147741e-05,
-   "min": 1.2257358941427631e-05,
-   "max": 3.251698461147741e-05,
-   "last": 2.480181686791369e-05
-  },
-  {
-   "pool": "GDYJ7L6dy6PgEfuer8pVN9MumoGMnhHJQzKDbxdD2i3N",
-   "name": "GABL / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.00023124759512829684,
-   "min": 3.0091717371981934e-05,
-   "max": 0.00023124759512829684,
-   "last": 3.0091717371981934e-05
-  },
-  {
-   "pool": "Bsxm5NEDzdFV3cdpv9Ak59Fzx2C1SSKf87R4gkx5c1Ja",
-   "name": "$LEANBOY / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.0005507425812262094,
-   "min": 0.0005500751758879736,
-   "max": 0.0008621306261783164,
-   "last": 0.0005500751758879736
-  },
-  {
-   "pool": "9CAHmwcvdawDY9dYeYttAAmgdjwAZdgJ4mrKiZkNr2D4",
-   "name": "Katniss / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 5.591314416742456e-05,
-   "min": 1.4044457265336223e-05,
-   "max": 5.591314416742456e-05,
-   "last": 1.4044457265336223e-05
-  },
-  {
-   "pool": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
-   "name": "TWO / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.0003950019624649731,
-   "min": 0.00037964534060070163,
-   "max": 0.0004069163302154558,
-   "last": 0.00037964534060070163
-  },
-  {
-   "pool": "DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB",
-   "name": "FIONA / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.00014861649609286174,
-   "min": 0.00011661431952454932,
-   "max": 0.00014864727806265042,
-   "last": 0.00011661431952454932
-  },
-  {
-   "pool": "Fex8CSkNXfaxAPRqQARKGchYAMVfwDg28sfmBXXGkNGX",
-   "name": "KET / SOL",
-   "reason": "liquidity",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 0.0004944476889472806,
-   "min": 0.0004908400302783195,
-   "max": 0.0005176388560430701,
-   "last": 0.0005176388560430701
-  },
-  {
-   "pool": "HNe6eKCfkk71DSLMY45o9bTwW5tQ9zmxP5rjgudv9pXi",
-   "name": "RUSH / USDC",
-   "reason": "rugcheck score 77",
-   "time": "2026-12-31T18:59:00.559506+00:00",
-   "px0": 128.95537250379013,
-   "min": 128.95537250379013,
-   "max": 143.4968504904831,
-   "last": 143.07723029990714
-  },
   {
    "pool": "Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN",
    "name": "2027 / SOL",
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 0.0004631602155412043,
-   "min": 0.00030913940910110607,
+   "min": 0.00018705558348869808,
    "max": 0.00047066249807374994,
-   "last": 0.00030913940910110607
+   "last": 0.00018705558348869808
   },
   {
    "pool": "BFbCEFmwkbJEwqM5aYCEpZFwX9kdtJ4zaGfsZ3jr9DnH",
@@ -418,9 +324,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 3.644051191102822e-05,
-   "min": 1.602938521509602e-05,
+   "min": 1.0893779023352112e-05,
    "max": 3.644051191102822e-05,
-   "last": 1.602938521509602e-05
+   "last": 1.0893779023352112e-05
   },
   {
    "pool": "HV9FJ8N1AGHwVtmaD8uAq4Q4EBkTAobWhzcmG6hsY1Gc",
@@ -428,9 +334,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 3.3088757726781096e-06,
-   "min": 2.3198382975852846e-06,
+   "min": 2.18296920592662e-06,
    "max": 3.3088757726781096e-06,
-   "last": 2.3198382975852846e-06
+   "last": 2.18296920592662e-06
   },
   {
    "pool": "5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
@@ -438,9 +344,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 9.855933823777822e-05,
-   "min": 9.855933823777822e-05,
+   "min": 9.765971547829218e-05,
    "max": 0.00011222845424535643,
-   "last": 0.00011222845424535643
+   "last": 9.765971547829218e-05
   },
   {
    "pool": "45u1SwF22mxyYjB7ZWStQtM6hiWKUj91z1q66u6cqzk8",
@@ -450,7 +356,7 @@
    "px0": 5.703467017413079e-06,
    "min": 4.954090051428675e-06,
    "max": 6.120476691271943e-06,
-   "last": 4.954090051428675e-06
+   "last": 5.209864941153129e-06
   },
   {
    "pool": "HJn5MoRVqFqsXrKqZPAVuWSmZTuCtF8zmPC9t3mMUxSG",
@@ -460,7 +366,7 @@
    "px0": 1.78956283438815e-05,
    "min": 1.4956464399542725e-05,
    "max": 3.387750494565068e-05,
-   "last": 3.387750494565068e-05
+   "last": 3.2829381802539014e-05
   },
   {
    "pool": "9h4BkZRRWzXpTAfGtPqxMG928FCxwB3jWX9qpvdEN8Cs",
@@ -468,9 +374,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 3.007712062725095e-06,
-   "min": 1.487680731662112e-06,
+   "min": 1.3845308053183028e-06,
    "max": 3.007712062725095e-06,
-   "last": 1.487680731662112e-06
+   "last": 1.3845308053183028e-06
   },
   {
    "pool": "XpV7NNaitfjDVNbgiQaj4ohS3ai9sLmA8XobxyhNpDD",
@@ -478,9 +384,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 7.718223814234283e-06,
-   "min": 4.737809813643441e-06,
+   "min": 3.6785396334945903e-06,
    "max": 7.718223814234283e-06,
-   "last": 4.737809813643441e-06
+   "last": 3.6785396334945903e-06
   },
   {
    "pool": "AYcyNmpjAjxwnkdfvBnhVYea1AyPCnjUgs3UeMNEvLbR",
@@ -488,9 +394,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 6.811754179843364e-05,
-   "min": 3.547132924758259e-05,
+   "min": 2.1357732820280836e-05,
    "max": 6.811754179843364e-05,
-   "last": 3.547132924758259e-05
+   "last": 2.1357732820280836e-05
   },
   {
    "pool": "2AQY8FQfVxeAJAT1fQkPGbBzqEDCjp9iVcgGxvfydvdL",
@@ -498,9 +404,9 @@
    "reason": "liquidity",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 0.00034250973735362267,
-   "min": 0.0003016202956871138,
+   "min": 0.00020672826660602932,
    "max": 0.0004366751463332638,
-   "last": 0.0004366751463332638
+   "last": 0.00020672826660602932
   },
   {
    "pool": "4YVVfuzJhdR5jGKvsgC8UFGotUwbD2kGPAQBfCVdDmB5",
@@ -508,9 +414,9 @@
    "reason": "too new",
    "time": "2026-12-31T23:59:16.675630+00:00",
    "px0": 2.6294907610687894,
-   "min": 1.0486948274725492,
+   "min": 0.07995985097821612,
    "max": 2.6294907610687894,
-   "last": 1.3725781078599
+   "last": 0.07995985097821612
   },
   {
    "pool": "3cv9D6evbZzEg7rar3hkr2erPKfDy5BhjeiG2dxeNJpn",
@@ -518,9 +424,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T05:35:35.799278+00:00",
    "px0": 0.00020068795856755187,
-   "min": 7.814847698279428e-05,
+   "min": 2.3225959746367627e-05,
    "max": 0.00020718997288508975,
-   "last": 7.814847698279428e-05
+   "last": 2.3225959746367627e-05
   },
   {
    "pool": "GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp",
@@ -530,7 +436,7 @@
    "px0": 0.0001292858505383043,
    "min": 0.00011056681590832861,
    "max": 0.0001294917869939606,
-   "last": 0.00011056681590832861
+   "last": 0.00011455009203189619
   },
   {
    "pool": "5eEGZpZmYsHp31AMfjEGpVCAjUngfHUDeaDgLyKCWozN",
@@ -538,9 +444,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T05:35:35.799278+00:00",
    "px0": 0.0001690035392064836,
-   "min": 5.465005275037495e-05,
+   "min": 2.288810813997634e-05,
    "max": 0.0001690035392064836,
-   "last": 5.465005275037495e-05
+   "last": 2.288810813997634e-05
   },
   {
    "pool": "A1FBefbwQvu61WqD4GUKJtQ1YgyNrNk5EEZb9AwzeGXL",
@@ -549,8 +455,8 @@
    "time": "2027-01-01T05:35:35.799278+00:00",
    "px0": 1.70552827053892e-05,
    "min": 1.2611974425401382e-05,
-   "max": 1.70552827053892e-05,
-   "last": 1.2611974425401382e-05
+   "max": 1.7702181797576648e-05,
+   "last": 1.7702181797576648e-05
   },
   {
    "pool": "J81fjAHABpapDEUAGqxj1PhwZY3vKzR4pR9Ba2svwRBA",
@@ -558,9 +464,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 0.00016037073413091503,
-   "min": 0.000158414554532904,
+   "min": 0.00010007049459201919,
    "max": 0.00016037073413091503,
-   "last": 0.000158414554532904
+   "last": 0.00010007049459201919
   },
   {
    "pool": "FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ",
@@ -568,9 +474,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 0.00029537031226992865,
-   "min": 0.00029537031226992865,
+   "min": 0.00026993468316557803,
    "max": 0.00029537031226992865,
-   "last": 0.00029537031226992865
+   "last": 0.00026993468316557803
   },
   {
    "pool": "Ggp7xz31wpVtz2fL74r6NMbWyDJtXkJvjLDdvjfFxMaA",
@@ -578,9 +484,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 2.576695999793653e-05,
-   "min": 2.576695999793653e-05,
+   "min": 1.5704237876191876e-05,
    "max": 2.576695999793653e-05,
-   "last": 2.576695999793653e-05
+   "last": 1.5704237876191876e-05
   },
   {
    "pool": "7qLbSHWB7qfRVPxJBYffyg4EQ6QDhVqiY2XPQHpHq1Mj",
@@ -588,9 +494,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 7.689014558178316e-05,
-   "min": 7.307072307528693e-05,
+   "min": 5.874840418525779e-05,
    "max": 7.689014558178316e-05,
-   "last": 7.307072307528693e-05
+   "last": 5.874840418525779e-05
   },
   {
    "pool": "2wpEKYCoZC9VSqLWPrsfFD8VKTm2n9KvWsBZDpwRgLP7",
@@ -598,9 +504,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 3.8846445279806646e-06,
-   "min": 3.8846445279806646e-06,
+   "min": 3.1200225510504636e-06,
    "max": 3.902069315047836e-06,
-   "last": 3.902069315047836e-06
+   "last": 3.1200225510504636e-06
   },
   {
    "pool": "9pvDYju3ytb24MX14z8YC8GGsbw1fiuFLxXhGLbWMgtq",
@@ -610,7 +516,7 @@
    "px0": 1.9991978693890706e-05,
    "min": 1.9991978693890706e-05,
    "max": 2.1215407567862742e-05,
-   "last": 2.1215407567862742e-05
+   "last": 2.0547555428414455e-05
   },
   {
    "pool": "AvbUGi9zj6jwN9s75hXDURD3zJaHUyAFy2fyXbeV4GhJ",
@@ -618,9 +524,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 6.308763624462624e-06,
-   "min": 6.308763624462624e-06,
+   "min": 3.784788470730864e-06,
    "max": 6.309466788032569e-06,
-   "last": 6.309466788032569e-06
+   "last": 3.784788470730864e-06
   },
   {
    "pool": "HEfCgvrxoHKZziu2kZL98oqQudbNBkFSHsUMyWMEW1xT",
@@ -628,9 +534,9 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 0.00018267854950278434,
-   "min": 0.00016872418613087314,
+   "min": 0.00016713699681685792,
    "max": 0.00018267854950278434,
-   "last": 0.00016872418613087314
+   "last": 0.00016713699681685792
   },
   {
    "pool": "6LyGuQnBXsbQKGpm1JCjixianWUpLcBirJmEW14v788N",
@@ -638,9 +544,139 @@
    "reason": "liquidity",
    "time": "2027-01-01T13:54:57.509025+00:00",
    "px0": 3.6101689438317337e-06,
-   "min": 3.6101689438317337e-06,
+   "min": 2.0670786886772294e-06,
    "max": 3.6562630506619343e-06,
-   "last": 3.6562630506619343e-06
+   "last": 2.0670786886772294e-06
+  },
+  {
+   "pool": "GGWswR4GS9ywAPwRggVTpH1fwyh955KtzCa7DuA2J1sB",
+   "name": "SX3 / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 0.000205505794439122,
+   "min": 0.000205505794439122,
+   "max": 0.0002065818556334333,
+   "last": 0.0002065818556334333
+  },
+  {
+   "pool": "DLQ3S9Mt8LWdmbrPHaAn8Ke9sdfXj1T5tQc6Yfw9oPg2",
+   "name": "faucet / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 9.908511560676119e-05,
+   "min": 9.908511560676119e-05,
+   "max": 0.0001045460501332599,
+   "last": 0.0001045460501332599
+  },
+  {
+   "pool": "EYKsrsLUYrBAXgDUooxSjvvCy1t1aM24Wa3cicQ5KVe",
+   "name": "Opium / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 0.00013218589600471923,
+   "min": 0.00013218589600471923,
+   "max": 0.00014101746651944721,
+   "last": 0.00014101746651944721
+  },
+  {
+   "pool": "C6bwL3MYWF9DycAu9djovrhRHJZhC9LeXeqEPyTd2b84",
+   "name": "LM / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 0.0003595474488230255,
+   "min": 0.0003391458381483885,
+   "max": 0.0003595474488230255,
+   "last": 0.0003391458381483885
+  },
+  {
+   "pool": "H1ZoFacvDmpErRgmXgGDvQfU5bxMMrS9nAQ29HypCjEs",
+   "name": "SSP / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 2.6122276708864706e-05,
+   "min": 2.5794820524312748e-05,
+   "max": 2.6122276708864706e-05,
+   "last": 2.5794820524312748e-05
+  },
+  {
+   "pool": "H8jkTwUbnYvX16VDhFmuVjTaU7zdra79VLS2Pi647Qut",
+   "name": "CHARMER / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 2.084673032358144e-05,
+   "min": 2.084673032358144e-05,
+   "max": 2.448638843297936e-05,
+   "last": 2.448638843297936e-05
+  },
+  {
+   "pool": "D2NAWFuLdsSd3zFG6qVGmpL3goPt6rJD9YLKve1eVLVa",
+   "name": "\u9f50\u590f / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 1.3679414496192956e-05,
+   "min": 1.3679414496192956e-05,
+   "max": 1.3679414496192956e-05,
+   "last": 1.3679414496192956e-05
+  },
+  {
+   "pool": "FKw9SX6JbhfTgTULAB4vre2srJ4SF2BHCq9jiiRdmGXm",
+   "name": "Ekko / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 4.622451323177084e-06,
+   "min": 4.622451323177084e-06,
+   "max": 4.622451323177084e-06,
+   "last": 4.622451323177084e-06
+  },
+  {
+   "pool": "CMsaLDspUGLJnVS8fCe3b5dYAv66xodSNhJFWR9n2UKa",
+   "name": "OBLIT / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 0.0004234984855906037,
+   "min": 0.0004234984855906037,
+   "max": 0.0004234984855906037,
+   "last": 0.0004234984855906037
+  },
+  {
+   "pool": "Eh2QwVLZThQLFx3sju7yn7QH6dvWQDECZ7RJnA2EfYGe",
+   "name": "GOD / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 3.745199596393307e-05,
+   "min": 3.745199596393307e-05,
+   "max": 3.8555521561921364e-05,
+   "last": 3.8555521561921364e-05
+  },
+  {
+   "pool": "HEk3pNc9GPPDDjomShiEAmPbZsxZb1SbAnvjy3FdKxC4",
+   "name": "2027SH / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 1.4964159043468097e-05,
+   "min": 1.4964159043468097e-05,
+   "max": 1.5047912210823588e-05,
+   "last": 1.5047912210823588e-05
+  },
+  {
+   "pool": "5JTt5C8V2RSNNAF1J1bxUx2WW8M9Ysu1f2fWK85r4iij",
+   "name": "Dex / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 1.7786984754511146e-06,
+   "min": 1.7786984754511146e-06,
+   "max": 1.7786984754511146e-06,
+   "last": 1.7786984754511146e-06
+  },
+  {
+   "pool": "7FZSueLX1r2T6vx8jzHyGfG4QH27JfYhrU7LehjVEbHS",
+   "name": "PLAY / SOL",
+   "reason": "liquidity",
+   "time": "2027-01-01T21:04:48.469953+00:00",
+   "px0": 0.0003622877040070271,
+   "min": 0.0003622877040070271,
+   "max": 0.0003622877040070271,
+   "last": 0.0003622877040070271
   }
  ],
  "variants": {
@@ -655,25 +691,10 @@
    "closed": 3
   },
   "random": {
-   "cash": 30.089289199999932,
-   "open": [
-    {
-     "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
-     "symbol": "CLAUDIA / SOL",
-     "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-     "entry_time": "2026-12-31T18:59:00.559506+00:00",
-     "cost": 20.1,
-     "tokens_raw": 3199821345,
-     "impact": 0.0,
-     "chg_h1": 0.013,
-     "chg_h24": -12.149,
-     "quote_source": "lite-api.jup.ag",
-     "no_route": 0,
-     "value": 18.60722018
-    }
-   ],
-   "closed": 23
+   "cash": 47.881078059999936,
+   "open": [],
+   "closed": 24
   }
  },
- "last_run": "2027-01-01T13:54:57.509025+00:00"
+ "last_run": "2027-01-01T21:04:48.469953+00:00"
 }
