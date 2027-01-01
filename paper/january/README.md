@@ -4,11 +4,11 @@ Buy the 20 funds in `list.csv` at the 2026-12-28 close, sell at the 2027-01-25 c
 
 | | Value |
 |---|---|
-| **Funds only** | **$9,866** |
-| **Funds with hedge** | **$9,955** |
-| Same money in SPY | $9,879 |
-| Funds up | 4 of 20 |
+| **Funds only** | **$9,875** |
+| **Funds with hedge** | **$10,096** |
+| Same money in SPY | $9,795 |
+| Funds up | 3 of 20 |
 
-Last day 2026-12-30. Missing prices: 0.
+Last day 2026-12-31. Missing prices: 1.
 
 Rule: `reports/january_rule.md`.
