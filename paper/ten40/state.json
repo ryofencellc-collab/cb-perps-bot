@@ -3,11 +3,11 @@
   "profile": "ten40",
   "vol_target": 0.4,
   "started": "2026-12-19T21:41:03.595390+00:00",
-  "last_run": "2027-01-01T20:47:30.092126+00:00",
-  "last_decision_day": "2027-01-01",
+  "last_run": "2027-01-02T01:55:03.288305+00:00",
+  "last_decision_day": "2027-01-02",
   "peak": 10013.073747794244,
-  "day": "2027-01-01",
-  "day_start_equity": 9992.806436347202,
+  "day": "2027-01-02",
+  "day_start_equity": 10000.797749835514,
   "halted": false,
   "legs": {
     "BTC": {
@@ -31,9 +31,9 @@
       "avg": 0.0
     },
     "DOGE": {
-      "cash": 1000.0,
-      "contracts": 0,
-      "avg": 0.0
+      "cash": 999.715625,
+      "contracts": -1,
+      "avg": 0.04375
     },
     "LINK": {
       "cash": 1000.0,
@@ -51,106 +51,106 @@
       "avg": 191.04
     },
     "AVAX": {
-      "cash": 1004.8030305384841,
+      "cash": 1004.7967764872169,
       "contracts": -2,
       "avg": 5.607
     },
     "LTC": {
-      "cash": 999.5937578596413,
+      "cash": 999.5824150773819,
       "contracts": -1,
       "avg": 39.416
     }
   },
   "last_plan": {
     "BTC": {
-      "signal": -0.0672,
-      "vol": 0.779,
-      "price": 49217.52,
+      "signal": -0.1201,
+      "vol": 0.7831,
+      "price": 47116.61,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "ETH": {
-      "signal": 0.0189,
-      "vol": 0.7976,
-      "price": 1589.04,
+      "signal": -0.0967,
+      "vol": 0.8012,
+      "price": 1546.49,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "XRP": {
-      "signal": -0.1824,
-      "vol": 0.6952,
-      "price": 0.74,
+      "signal": -0.1862,
+      "vol": 0.6995,
+      "price": 0.7203,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "SOL": {
-      "signal": -0.1138,
-      "vol": 0.8029,
-      "price": 59.95,
+      "signal": -0.124,
+      "vol": 0.8072,
+      "price": 58.09,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "DOGE": {
-      "signal": -0.1411,
-      "vol": 0.8427,
-      "price": 0.04609,
+      "signal": -0.1837,
+      "vol": 0.8523,
+      "price": 0.04375,
       "current": 0,
-      "target": 0,
-      "trade": false,
-      "signal_day": "2026-12-31"
+      "target": -1,
+      "trade": true,
+      "signal_day": "2027-01-01"
     },
     "LINK": {
-      "signal": -0.1699,
-      "vol": 0.7706,
-      "price": 7.374,
+      "signal": -0.1795,
+      "vol": 0.7789,
+      "price": 7.17,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "XLM": {
-      "signal": -0.1918,
-      "vol": 0.7558,
-      "price": 0.10605,
+      "signal": -0.1939,
+      "vol": 0.7603,
+      "price": 0.103152,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "BCH": {
-      "signal": -0.1106,
-      "vol": 0.7925,
-      "price": 184.0,
+      "signal": -0.1204,
+      "vol": 0.798,
+      "price": 177.9,
       "current": 0,
       "target": 0,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "AVAX": {
-      "signal": -0.1819,
-      "vol": 0.7302,
-      "price": 5.476,
+      "signal": -0.1864,
+      "vol": 0.7373,
+      "price": 5.344,
       "current": -2,
       "target": -2,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     },
     "LTC": {
-      "signal": -0.1572,
-      "vol": 0.8066,
-      "price": 39.855,
+      "signal": -0.1641,
+      "vol": 0.8147,
+      "price": 38.769,
       "current": -1,
       "target": -1,
       "trade": false,
-      "signal_day": "2026-12-31"
+      "signal_day": "2027-01-01"
     }
   }
 }
